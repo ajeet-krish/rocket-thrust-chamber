@@ -63,14 +63,14 @@ MATERIAL = {
 
 def body_material(name: str) -> str:
     if name == "Liner_GRCop42":
-        return "copper"
+        return "grcop42_copper"
     if name == "Jacket_Inconel625":
-        return "inconel"
+        return "inconel_gunmetal"
     if name.startswith("Transfer"):
-        return "steel316"
+        return "ss316l_polished"
     if name.startswith("oring"):
         return "epdm"
-    return "steel316_inj"
+    return "ss316l_polished"
 
 
 def nearest_name(vol: float, table: dict[str, float]) -> str:
@@ -115,7 +115,41 @@ def gmsh_begin(paths, size: float, min_size: float, drop_adapter: bool = False,
     return occ
 
 
-def mesh_solids(occ):
+def jacket_cnc_surface(typ: str, area: float, bb, com) -> bool:
+    """Classify machine-finished jacket interfaces (flange, pads, lugs, bosses, exit chamfer)."""
+    x0, y0, z0, x1, y1, z1 = bb
+    w, d = x1 - x0, y1 - y0
+    # 1. head-end flange rim and mating faces
+    if typ == "Plane" and (z1 - z0) < 0.02 and w > 170.0:
+        if abs(z0) < 0.02 or abs(z0 + 12.0) < 0.02 or abs(z0 - 1.5) < 0.02:
+            return True
+    if typ == "Cylinder" and w > 170.0:
+        if abs(z0 + 12.0) < 0.05 and abs(z1 - 1.5) < 0.05 and abs(x1 - 93.0) < 0.15:
+            return True
+        if abs(z0) < 0.05 and abs(z1 - 1.5) < 0.05 and abs(x1 - 90.0) < 0.15:
+            return True
+    # 2. forward (z = -38) and aft (z = -459) diamond port faces
+    if typ == "Plane" and area > 300.0 and abs(com[0]) > 90.0 and abs(com[1]) < 30.0:
+        if -70.0 < com[2] < -10.0 or -490.0 < com[2] < -430.0:
+            return True
+    # 3. TVC clevis lug faces and pin bores (az 45 / 135, z = -295)
+    if typ in ("Plane", "Cylinder"):
+        ax, ay = abs(com[0]), abs(com[1])
+        if 38.0 <= ax <= 72.0 and 38.0 <= ay <= 72.0 and -321.0 < z0 and z1 < -279.0 and w < 40.0 and d < 40.0:
+            return True
+    # 4. sensor boss faces and bores (az 105 / 285, z = -70)
+    if typ in ("Plane", "Cylinder"):
+        ax, ay = abs(com[0]), abs(com[1])
+        if 10.0 <= ax <= 30.0 and 62.0 <= ay <= 80.0 and -78.0 < z0 and z1 < -62.0 and w < 22.0 and d < 22.0:
+            return True
+    # 5. exit stiffening ring chamfer (cone r 74.6 to 83.15 at z -479.3 to -484)
+    if typ == "Cone" and abs(x1 - 83.15) < 0.25 and abs(x0 + 83.15) < 0.25:
+        if -484.3 < z0 < -479.0 and -484.3 < z1 < -479.0:
+            return True
+    return False
+
+
+def mesh_solids(occ, surface_classifier=None):
     """Triangulate and return per-solid vertex/triangle lists plus Y=0 face split."""
     gmsh.model.mesh.generate(2)
     node_tags, node_coords, _ = gmsh.model.mesh.getNodes()
@@ -131,8 +165,19 @@ def mesh_solids(occ):
         pts_map: dict[int, int] = {}
         pts: list = []
         tris: list = []
+        cnc_tris: list = []
         cut_tris: list = []
         for sd, st in bnds:
+            cnc = False
+            if surface_classifier is not None:
+                try:
+                    typ = gmsh.model.getType(sd, st)
+                    area = float(occ.getMass(sd, st))
+                    sb = [float(v) for v in gmsh.model.getBoundingBox(sd, st)]
+                    com = [float(v) for v in occ.getCenterOfMass(sd, st)]
+                    cnc = bool(surface_classifier(typ, area, sb, com))
+                except Exception:
+                    cnc = False
             _, en = gmsh.model.mesh.getElementsByType(2, st)
             if len(en) == 0:
                 continue
@@ -151,7 +196,12 @@ def mesh_solids(occ):
                         pts_map[nt] = idx
                         pts.append(c)
                     ids.append(idx)
-                (cut_tris if on_cut else tris).append(ids)
+                if cnc:
+                    cnc_tris.append(ids)
+                elif on_cut:
+                    cut_tris.append(ids)
+                else:
+                    tris.append(ids)
         solids.append(
             {
                 "tag": tag,
@@ -159,10 +209,36 @@ def mesh_solids(occ):
                 "bbox": bb,
                 "pts": np.asarray(pts, dtype=float),
                 "tris": tris,
+                "cnc_tris": cnc_tris,
                 "cut_tris": cut_tris,
             }
         )
     return solids
+
+
+def sub_poly_mask(poly, mask):
+    """Subset of triangle faces (same point array) with compact vertex remap."""
+    faces = np.asarray(poly.faces).reshape(-1, 4)[:, 1:4]
+    pts = np.asarray(poly.points)
+    ff = faces[mask]
+    if len(ff) == 0:
+        return None
+    used, inv = np.unique(ff, return_inverse=True)
+    f2 = inv.reshape(-1, 3).astype(np.int64)
+    flat = np.hstack([np.full((len(f2), 1), 3, dtype=np.int64), f2]).ravel()
+    return pv.PolyData(pts[used], flat)
+
+
+def split_bracket(poly: pv.PolyData):
+    """Split the transfer support bracket into the P-clamp ring and the arm/shoe."""
+    pts = np.asarray(poly.points)
+    faces = np.asarray(poly.faces).reshape(-1, 4)[:, 1:4]
+    c = pts[faces].mean(axis=1)
+    az = math.radians(15.0)
+    xc, yc = 150.0 * math.cos(az), 150.0 * math.sin(az)
+    rho = np.hypot(c[:, 0] - xc, c[:, 1] - yc)
+    ring = (rho < 17.6) & (c[:, 2] > 19.4) & (c[:, 2] < 30.6)
+    return sub_poly_mask(poly, ring), sub_poly_mask(poly, ~ring)
 
 
 def make_poly(pts, tris):
@@ -221,14 +297,22 @@ def save_mesh(manifest: list, name: str, poly: pv.PolyData | None, material: str
 def export_full(manifest):
     t0 = time.time()
     occ = gmsh_begin([TCA_STEP], size=2.0, min_size=0.30)
-    solids = mesh_solids(occ)
+    solids = mesh_solids(occ, surface_classifier=jacket_cnc_surface)
     gmsh.finalize()
     print("TCA full mesh", round(time.time() - t0, 1), "s", len(solids), "solids")
     for s in solids:
         name = nearest_name(s["volume"], TCA_FULL)
+        if name == "Jacket_Inconel625":
+            save_mesh(manifest, "Jacket_Inconel625", make_poly(s["pts"], s["tris"]), "inconel_gunmetal")
+            save_mesh(manifest, "Jacket_CNC_Machined", make_poly(s["pts"], s["cnc_tris"]), "inconel_machined")
+            continue
         poly = make_poly(s["pts"], s["tris"])
         if name == "TransferBracket_316L" and poly is not None:
             poly = open_bracket_bore(poly)
+            ring, arm = split_bracket(poly)
+            save_mesh(manifest, "TransferBracket_Ring", ring, "crimson")
+            save_mesh(manifest, "TransferBracket_ArmShoe", arm, "black_oxide_arm")
+            continue
         save_mesh(manifest, name, poly, body_material(name))
 
     t0 = time.time()
@@ -271,23 +355,62 @@ def export_cutaway(manifest, entries):
 
     t0 = time.time()
     mapping = {
-        "Liner_GRCop42": ("CUT_Liner", "copper", "copper_cut"),
-        "Jacket_Inconel625": ("CUT_Jacket", "inconel", "inconel_cut"),
-        "injector_faceplate": ("CUT_injector_faceplate", "steel316_inj", "steel316_cut"),
-        "baffle_plate": ("CUT_baffle_plate", "steel316_inj", "steel316_cut"),
-        "injector_dome": ("CUT_injector_dome", "steel316_inj", "steel316_cut"),
+        "Liner_GRCop42": ("CUT_Liner", "grcop42_copper", "copper_cut"),
+        "injector_faceplate": ("CUT_injector_faceplate", "ss316l_polished", "steel316_cut"),
+        "baffle_plate": ("CUT_baffle_plate", "ss316l_polished", "steel316_cut"),
+        "injector_dome": ("CUT_injector_dome", "ss316l_polished", "steel316_cut"),
         "oring_upper": ("CUT_oring_upper", "epdm", "epdm_cut"),
         "oring_lower": ("CUT_oring_lower", "epdm", "epdm_cut"),
     }
     by_name = {m["name"]: m for m in entries}
-    for src, (name, base_mat, cut_mat) in mapping.items():
+
+    def load_entry(src):
         e = by_name[src]
         raw = (OUT / e["file"]).read_bytes()
         nv, nt = e["n_verts"], e["n_tris"]
         pos = np.frombuffer(raw, dtype=np.float32, count=nv * 3).reshape(nv, 3).astype(np.float64) * 1e3
         idx = np.frombuffer(raw, dtype=np.uint32, offset=nv * 12, count=nt * 3).reshape(-1, 3).astype(np.int64)
         faces = np.hstack([np.full((nt, 1), 3, dtype=np.int64), idx]).ravel()
-        poly = pv.PolyData(pos, faces)
+        return pos, faces, pv.PolyData(pos, faces)
+
+    # Jacket: split zones share the same point array; clip each zone and cap the closed union.
+    pos, faces0, poly0 = load_entry("Jacket_Inconel625")
+    e1 = by_name["Jacket_CNC_Machined"]
+    raw1 = (OUT / e1["file"]).read_bytes()
+    idx1 = np.frombuffer(raw1, dtype=np.uint32, offset=e1["n_verts"] * 12, count=e1["n_tris"] * 3).reshape(-1, 3).astype(np.int64)
+    faces1 = np.hstack([np.full((len(idx1), 1), 3, dtype=np.int64), idx1]).ravel()
+    poly1 = pv.PolyData(pos.copy(), faces1)
+    allf = np.vstack([faces0.reshape(-1, 4), faces1.reshape(-1, 4)]).ravel()
+    merged = pv.PolyData(pos, allf)
+    plane = vtk.vtkPlane()
+    plane.SetOrigin(0.0, 0.0, 0.0)
+    plane.SetNormal(0.0, -1.0, 0.0)
+    planes = vtk.vtkPlaneCollection()
+    planes.AddItem(plane)
+    ccs = vtk.vtkClipClosedSurface()
+    ccs.SetInputData(merged)
+    ccs.SetClippingPlanes(planes)
+    ccs.SetGenerateFaces(True)
+    ccs.Update()
+    outm = pv.wrap(ccs.GetOutput()).triangulate()
+    ptsm = np.asarray(outm.points, dtype=float)
+    fm = np.asarray(outm.faces, dtype=np.int64).reshape(-1, 4)[:, 1:4].copy()
+    capmask = np.all(np.abs(ptsm[fm, 1]) < 1e-6, axis=1)
+    capf = fm[capmask].copy()
+    if len(capf):
+        p0, p1, p2 = ptsm[capf[:, 0]], ptsm[capf[:, 1]], ptsm[capf[:, 2]]
+        ny = np.cross(p1 - p0, p2 - p0)[:, 1]
+        capf[ny < 0.0] = capf[ny < 0.0][:, ::-1]
+    used = np.unique(capf)
+    cap_pts = ptsm[used]
+    cap_idx = np.searchsorted(used, capf).reshape(-1, 3).astype(np.int64)
+    capflat = np.hstack([np.full((len(cap_idx), 1), 3, dtype=np.int64), cap_idx]).ravel()
+    save_mesh(manifest, "CUT_Jacket", poly0.clip(normal=(0.0, 1.0, 0.0), origin=(0.0, 0.0, 0.0), inplace=False).triangulate(), "inconel_gunmetal")
+    save_mesh(manifest, "CUT_Jacket_CNC", poly1.clip(normal=(0.0, 1.0, 0.0), origin=(0.0, 0.0, 0.0), inplace=False).triangulate(), "inconel_machined")
+    save_mesh(manifest, "CUT_Jacket_face", pv.PolyData(cap_pts, capflat), "inconel_cut")
+
+    for src, (name, base_mat, cut_mat) in mapping.items():
+        pos, faces, poly = load_entry(src)
         plane = vtk.vtkPlane()
         plane.SetOrigin(0.0, 0.0, 0.0)
         plane.SetNormal(0.0, -1.0, 0.0)
@@ -396,9 +519,9 @@ def export_welds(manifest):
     pts: list[list[float]] = []
     tris: list[list[int]] = []
     n_u, n_v = 192, 18
-    r_major = 11.16
-    r_minor = 0.62
-    for zc in (39.68, 85.32):
+    r_major = 11.36
+    r_minor = 1.20
+    for zc in (39.70, 85.30):
         base = len(pts)
         for iu in range(n_u):
             u = 2.0 * math.pi * iu / n_u
@@ -408,7 +531,7 @@ def export_welds(manifest):
                 + 0.05 * math.sin(7.0 * u + 1.7)
                 + 0.03 * math.sin(13.0 * u)
             )
-            tilt = 0.16 * math.sin(2.0 * u + 0.6)
+            tilt = 0.10 * math.sin(2.0 * u + 0.6)
             for iv in range(n_v):
                 v = 2.0 * math.pi * iv / n_v
                 rad = r_major + r_minor * wob * math.cos(v)
@@ -453,7 +576,7 @@ def export_etch(manifest):
     H, Wp = m.shape
     height_mm = H / px_per_mm
     width_mm = Wp / px_per_mm
-    R = 93.0 + 0.08
+    R = 93.0 + 0.03
     z_bottom = 9.5 - height_mm / 2.0
     pts = []
     tris = []

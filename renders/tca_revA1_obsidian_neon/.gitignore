@@ -1,2 +1,4 @@
 source/*.blend
 source/mesh/
+.DS_Store
+checks/.DS_Store

@@ -1,4 +1,4 @@
-// Obsidian Neon portfolio scene builder for the locked Rev A.1 TCA.
+// LPBF Gunmetal + Stealth-Red scene builder for the locked Rev A.1 TCA.
 // Run through Baku: ba --session tca_render script build_scene.js --params '{"scene":"hero"}'
 // Reads derived triangle buffers from ./mesh (built by scripts/prep_tca_render_meshes.py).
 
@@ -34,9 +34,18 @@ function tryset(ob, key, val) {
   try { ob[key] = val; } catch (e) { /* optional property */ }
 }
 
-// ---------------------------------------------------------------- mesh objects
-const _posCache = {};
+function hexlin(h) {
+  const n = parseInt(h.slice(1), 16);
+  const raw = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => v / 255);
+  return raw.map(v => (v <= 0.04045) ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+}
 
+// Color temperatures (linear RGB): 5500K neutral white, 6500K cool white, 3800K warm.
+const K5500 = [1.0, 0.948, 0.882];
+const K6500 = [0.86, 0.92, 1.0];
+const K3800 = [1.0, 0.725, 0.505];
+
+// ---------------------------------------------------------------- mesh objects
 async function addMeshObject(objName, meshName, mat, opt = {}) {
   const e = MESH[meshName];
   if (!e) throw new Error('unknown mesh ' + meshName);
@@ -65,7 +74,8 @@ function makeSurface(name, s) {
   const nt = mat.node_tree;
   const bsdf = nt.nodes.get('Principled BSDF');
   const inp = (n) => bsdf.inputs.get(n);
-  inp('Base Color').default_value = [s.base[0], s.base[1], s.base[2], 1];
+  const base = hexlin(s.hex);
+  inp('Base Color').default_value = [base[0], base[1], base[2], 1];
   inp('Metallic').default_value = s.metal ?? 1.0;
   inp('Roughness').default_value = s.rough ?? 0.4;
   inp('Specular IOR Level').default_value = s.spec ?? 0.5;
@@ -79,8 +89,8 @@ function makeSurface(name, s) {
       nt.links.new(t.outputs.get('Tangent'), inp('Tangent'));
     }
   }
-  const tc = nt.nodes.new('ShaderNodeTexCoord');
   if (s.bump) {
+    const tc = nt.nodes.new('ShaderNodeTexCoord');
     const n = nt.nodes.new('ShaderNodeTexNoise');
     n.inputs.get('Scale').default_value = s.bump.scale;
     n.inputs.get('Detail').default_value = s.bump.detail ?? 3;
@@ -92,183 +102,130 @@ function makeSurface(name, s) {
     nt.links.new(n.outputs[0], bump.inputs.get('Height'));
     nt.links.new(bump.outputs.get('Normal'), inp('Normal'));
   }
-  if (s.roughVar) {
-    const n2 = nt.nodes.new('ShaderNodeTexNoise');
-    n2.inputs.get('Scale').default_value = s.roughVar.scale;
-    n2.inputs.get('Detail').default_value = 2.0;
-    nt.links.new(tc.outputs.get('Object'), n2.inputs.get('Vector'));
-    const mr = nt.nodes.new('ShaderNodeMapRange');
-    mr.inputs.get('From Min').default_value = 0.28;
-    mr.inputs.get('From Max').default_value = 0.72;
-    mr.inputs.get('To Min').default_value = s.roughVar.min;
-    mr.inputs.get('To Max').default_value = s.roughVar.max;
-    nt.links.new(n2.outputs[0], mr.inputs.get('Value'));
-    nt.links.new(mr.outputs.get('Result'), inp('Roughness'));
-  }
-  if (s.emission) {
-    inp('Emission Color').default_value = [s.emission.color[0], s.emission.color[1], s.emission.color[2], 1];
-    inp('Emission Strength').default_value = s.emission.strength;
-  }
   return mat;
 }
 
-function makeWeld() {
-  const mat = D.materials.new('M_Weld_HeatTint');
+// TIG weld heat tint on the two collar beads: amber core, straw, faint violet edges.
+function makeWeldMat() {
+  const mat = D.materials.new('M_TIG_Weld_HeatTint');
   mat.use_nodes = true;
   const nt = mat.node_tree;
   const bsdf = nt.nodes.get('Principled BSDF');
   bsdf.inputs.get('Metallic').default_value = 1.0;
-  bsdf.inputs.get('Roughness').default_value = 0.27;
-  const tc = nt.nodes.new('ShaderNodeTexCoord');
-  const noise = nt.nodes.new('ShaderNodeTexNoise');
-  noise.inputs.get('Scale').default_value = 42.0;
-  noise.inputs.get('Detail').default_value = 3.0;
-  nt.links.new(tc.outputs.get('Object'), noise.inputs.get('Vector'));
+  bsdf.inputs.get('Roughness').default_value = 0.24;
+  const geo = nt.nodes.new('ShaderNodeNewGeometry');
+  const sep = nt.nodes.new('ShaderNodeSeparateXYZ');
+  nt.links.new(geo.outputs.get('Position'), sep.inputs.get('Vector'));
+  const z = sep.outputs.get('Z');
+  const mk = (op, b) => {
+    const m = nt.nodes.new('ShaderNodeMath');
+    m.operation = op;
+    nt.links.new(z, m.inputs[0]);
+    m.inputs[1].default_value = b;
+    return m;
+  };
+  const d1 = mk('SUBTRACT', 0.03970);
+  const d2 = mk('SUBTRACT', 0.08530);
+  const a1 = nt.nodes.new('ShaderNodeMath'); a1.operation = 'ABSOLUTE'; nt.links.new(d1.outputs[0], a1.inputs[0]);
+  const a2 = nt.nodes.new('ShaderNodeMath'); a2.operation = 'ABSOLUTE'; nt.links.new(d2.outputs[0], a2.inputs[0]);
+  const mn = nt.nodes.new('ShaderNodeMath'); mn.operation = 'MINIMUM'; nt.links.new(a1.outputs[0], mn.inputs[0]); nt.links.new(a2.outputs[0], mn.inputs[1]);
+  const mr = nt.nodes.new('ShaderNodeMapRange');
+  mr.clamp = true;
+  mr.inputs.get('From Min').default_value = 0.0;
+  mr.inputs.get('From Max').default_value = 0.0016;
+  mr.inputs.get('To Min').default_value = 0.0;
+  mr.inputs.get('To Max').default_value = 1.0;
+  nt.links.new(mn.outputs[0], mr.inputs.get('Value'));
   const ramp = nt.nodes.new('ShaderNodeValToRGB');
   const el = ramp.color_ramp.elements;
-  el[0].position = 0.30;
-  el[0].color = [0.74, 0.43, 0.14, 1];
-  el[1].position = 0.74;
-  el[1].color = [0.14, 0.24, 0.60, 1];
-  const mid = el.new(0.53);
-  mid.color = [0.44, 0.20, 0.58, 1];
-  nt.links.new(noise.outputs[0], ramp.inputs.get('Factor'));
+  const cAmber = hexlin('#b86b3a'), cStraw = hexlin('#d4b475'), cViolet = hexlin('#5a4b78');
+  el[0].position = 0.0; el[0].color = [cAmber[0], cAmber[1], cAmber[2], 1];
+  el[1].position = 1.0; el[1].color = [cViolet[0], cViolet[1], cViolet[2], 1];
+  const eMid = el.new(0.40); eMid.color = [cStraw[0], cStraw[1], cStraw[2], 1];
+  nt.links.new(mr.outputs.get('Result'), ramp.inputs.get('Factor'));
   nt.links.new(ramp.outputs.get('Color'), bsdf.inputs.get('Base Color'));
-  const n2 = nt.nodes.new('ShaderNodeTexNoise');
-  n2.inputs.get('Scale').default_value = 520.0;
-  n2.inputs.get('Detail').default_value = 3.0;
-  nt.links.new(tc.outputs.get('Object'), n2.inputs.get('Vector'));
-  const bump = nt.nodes.new('ShaderNodeBump');
-  bump.inputs.get('Strength').default_value = 0.3;
-  bump.inputs.get('Distance').default_value = 0.0004;
-  nt.links.new(n2.outputs[0], bump.inputs.get('Height'));
-  nt.links.new(bump.outputs.get('Normal'), bsdf.inputs.get('Normal'));
   return mat;
 }
 
 const MAT = {
-  // Clean satin GRCop-42 copper (liner, bell interior)
-  copper: makeSurface('M_GRCop42_Copper', {
-    base: [0.952, 0.612, 0.478], metal: 1.0, rough: 0.26, aniso: 0.30, tangent: 'radialZ',
-    bump: { scale: 1800, detail: 2, rough: 0.5, strength: 0.018, distance: 0.00015 },
+  // GRCop-42 internal liner: deep aerospace rose-copper
+  copper: makeSurface('M_GRCop42_SatinCopper', {
+    hex: '#c46d45', metal: 0.96, rough: 0.25, aniso: 0.22, tangent: 'radialZ',
   }),
-  copper_cut: makeSurface('M_GRCop42_Copper_Cut', {
-    base: [0.975, 0.640, 0.505], metal: 1.0, rough: 0.30, aniso: 0.20, tangent: 'radialZ',
+  copper_cut: makeSurface('M_GRCop42_Cut', {
+    hex: '#cf7a52', metal: 0.96, rough: 0.27, aniso: 0.18, tangent: 'radialZ',
   }),
-  // Bead-blasted dark grey Inconel 625 jacket (uniform matte)
-  inconel: makeSurface('M_Inconel625_BeadBlast', {
-    base: [0.075, 0.080, 0.092], metal: 1.0, rough: 0.56,
-    bump: { scale: 3200, detail: 2, rough: 0.5, strength: 0.05, distance: 0.00012 },
+  // Inconel 625 jacket: raw LPBF gunmetal + CNC-machined interfaces
+  inconel: makeSurface('M_Inconel625_LPBF_Gunmetal', {
+    hex: '#363b42', metal: 0.85, rough: 0.55,
+    bump: { scale: 800, detail: 3, rough: 0.60, strength: 0.04, distance: 0.0005 },
+  }),
+  inconel_machined: makeSurface('M_Inconel625_CNC_Machined', {
+    hex: '#b8c0c8', metal: 0.92, rough: 0.22,
   }),
   inconel_cut: makeSurface('M_Inconel625_Cut', {
-    base: [0.52, 0.545, 0.58], metal: 1.0, rough: 0.28, aniso: 0.25, tangent: 'radialZ',
+    hex: '#b8c0c8', metal: 0.92, rough: 0.28,
   }),
-  // Clean satin 316L stainless (transfer line, injector, hardware)
-  steel316: makeSurface('M_316L_Transfer', {
-    base: [0.62, 0.64, 0.665], metal: 1.0, rough: 0.25,
-    bump: { scale: 2200, detail: 2, rough: 0.5, strength: 0.020, distance: 0.00012 },
+  // 316L polished stainless (transfer tubes, reducer cap, lower flange, baffle)
+  steel: makeSurface('M_316L_Polished', {
+    hex: '#d6dce2', metal: 0.96, rough: 0.16,
   }),
-  steel316_inj: makeSurface('M_316L_Injector', {
-    base: [0.62, 0.64, 0.665], metal: 1.0, rough: 0.28, aniso: 0.32, tangent: 'radialZ',
-    bump: { scale: 2400, detail: 2, rough: 0.5, strength: 0.018, distance: 0.00012 },
+  // Injector dome / faceplate: slight brushed anisotropy
+  steel_aniso: makeSurface('M_316L_Polished_Brushed', {
+    hex: '#d6dce2', metal: 0.96, rough: 0.16, aniso: 0.25, tangent: 'radialZ',
   }),
   steel316_cut: makeSurface('M_316L_Cut', {
-    base: [0.70, 0.72, 0.75], metal: 1.0, rough: 0.30, aniso: 0.2, tangent: 'radialZ',
+    hex: '#d6dce2', metal: 0.96, rough: 0.20,
   }),
-  // Matte black elastomer seals and P-clamp cushion
+  // Bellows: mirror-bright stainless
+  bellows: makeSurface('M_316L_Bellows', {
+    hex: '#e2e7ed', metal: 0.98, rough: 0.10,
+  }),
+  // Stealth-red anodized accent hardware (clamp rings, union collar, P-clamp ring)
+  crimson: makeSurface('M_Anodized_Crimson_StealthRed', {
+    hex: '#9e1318', metal: 0.85, rough: 0.26,
+  }),
+  // Matte charcoal elastomer (P-clamp cushion) and EPDM seals
+  elastomer: makeSurface('M_EPDM_Charcoal_Cushion', {
+    hex: '#1c1f24', metal: 0.0, rough: 0.82, spec: 0.30,
+  }),
   epdm: makeSurface('M_EPDM_Seal', {
-    base: [0.016, 0.016, 0.017], metal: 0.0, rough: 0.62, spec: 0.30,
+    hex: '#16181c', metal: 0.0, rough: 0.70, spec: 0.30,
   }),
   epdm_cut: makeSurface('M_EPDM_Cut', {
-    base: [0.024, 0.024, 0.026], metal: 0.0, rough: 0.68, spec: 0.30,
+    hex: '#1c1f24', metal: 0.0, rough: 0.75, spec: 0.30,
   }),
-  rubber: makeSurface('M_EPDM_PClamp_Cushion', {
-    base: [0.012, 0.012, 0.012], metal: 0.0, rough: 0.78, spec: 0.22,
+  // Black-oxide hardware
+  black_oxide: makeSurface('M_BlackOxide_Steel', {
+    hex: '#1c1f24', metal: 0.82, rough: 0.42,
   }),
-  // Dark satin A-286 socket-head cap screws
-  bolt: makeSurface('M_A286_Bolt', {
-    base: [0.30, 0.31, 0.33], metal: 1.0, rough: 0.28,
+  black_oxide_arm: makeSurface('M_BlackOxide_BracketArm', {
+    hex: '#20242a', metal: 0.80, rough: 0.42,
   }),
-  etch: makeSurface('M_LaserEtch_FrostedLilac', {
-    base: [0.80, 0.74, 1.0], metal: 0.15, rough: 0.55, spec: 0.4,
-    emission: { color: [0.55, 0.36, 1.0], strength: 0.35 },
-    bump: { scale: 3000, detail: 2, rough: 0.5, strength: 0.10, distance: 0.0002 },
+  // Fiber-laser annealed part marking: dark flush etch
+  etch: makeSurface('M_LaserAnneal_Marking', {
+    hex: '#262a30', metal: 0.65, rough: 0.32,
+    bump: { scale: 4000, detail: 2, rough: 0.5, strength: 0.02, distance: 0.0002 },
   }),
-  weld: makeWeld(),
+  weld: makeWeldMat(),
 };
 
 // ---------------------------------------------------------------- studio cove
 function makeCoveMat() {
-  const mat = D.materials.new('M_Obsidian_Cyclorama');
+  const mat = D.materials.new('M_Graphite_Cyclorama');
   mat.use_nodes = true;
   const nt = mat.node_tree;
-  const out = nt.nodes.get('Material Output');
   const bsdf = nt.nodes.get('Principled BSDF');
-  bsdf.inputs.get('Base Color').default_value = [0.004, 0.0045, 0.007, 1];
-  bsdf.inputs.get('Roughness').default_value = 0.24;
-  bsdf.inputs.get('Specular IOR Level').default_value = 0.30;
+  const base = hexlin('#111419');
+  bsdf.inputs.get('Base Color').default_value = [base[0], base[1], base[2], 1];
+  bsdf.inputs.get('Roughness').default_value = 0.58;
+  bsdf.inputs.get('Specular IOR Level').default_value = 0.18;
   bsdf.inputs.get('Metallic').default_value = 0.0;
-
-  const tc = nt.nodes.new('ShaderNodeTexCoord');
-  const sep = nt.nodes.new('ShaderNodeSeparateXYZ');
-  nt.links.new(tc.outputs.get('Object'), sep.inputs.get('Vector'));
-  const comb = nt.nodes.new('ShaderNodeCombineXYZ');
-  nt.links.new(sep.outputs.get('X'), comb.inputs.get('X'));
-  nt.links.new(sep.outputs.get('Y'), comb.inputs.get('Y'));
-  comb.inputs.get('Z').default_value = 0.0;
-  const vlen = nt.nodes.new('ShaderNodeVectorMath');
-  vlen.operation = 'LENGTH';
-  nt.links.new(comb.outputs.get('Vector'), vlen.inputs[0]);
-
-  // floor pool radial falloff
-  const pool = nt.nodes.new('ShaderNodeMapRange');
-  pool.clamp = true;
-  pool.inputs.get('From Min').default_value = 0.05;
-  pool.inputs.get('From Max').default_value = 0.52;
-  pool.inputs.get('To Min').default_value = 1.0;
-  pool.inputs.get('To Max').default_value = 0.0;
-  nt.links.new(vlen.outputs.get('Value'), pool.inputs.get('Value'));
-  const powr = nt.nodes.new('ShaderNodeMath');
-  powr.operation = 'POWER';
-  nt.links.new(pool.outputs.get('Result'), powr.inputs[0]);
-  powr.inputs[1].default_value = 2.3;
-  const pamp = nt.nodes.new('ShaderNodeMath');
-  pamp.operation = 'MULTIPLY';
-  nt.links.new(powr.outputs[0], pamp.inputs[0]);
-  pamp.inputs[1].default_value = 0.42;
-
-  const em1 = nt.nodes.new('ShaderNodeEmission');
-  em1.inputs.get('Color').default_value = [0.105, 0.032, 0.62, 1];
-  nt.links.new(pamp.outputs[0], em1.inputs.get('Strength'));
-
-  // faint indigo veil on the cove wall
-  const wall = nt.nodes.new('ShaderNodeMapRange');
-  wall.clamp = true;
-  wall.inputs.get('From Min').default_value = 0.2;
-  wall.inputs.get('From Max').default_value = 2.6;
-  wall.inputs.get('To Min').default_value = 0.0;
-  wall.inputs.get('To Max').default_value = 1.0;
-  nt.links.new(sep.outputs.get('Z'), wall.inputs.get('Value'));
-  const wamp = nt.nodes.new('ShaderNodeMath');
-  wamp.operation = 'MULTIPLY';
-  nt.links.new(wall.outputs.get('Result'), wamp.inputs[0]);
-  wamp.inputs[1].default_value = 0.10;
-  const em2 = nt.nodes.new('ShaderNodeEmission');
-  em2.inputs.get('Color').default_value = [0.075, 0.035, 0.34, 1];
-  nt.links.new(wamp.outputs[0], em2.inputs.get('Strength'));
-
-  const add1 = nt.nodes.new('ShaderNodeAddShader');
-  nt.links.new(bsdf.outputs.get('BSDF'), add1.inputs[0]);
-  nt.links.new(em1.outputs.get('Emission'), add1.inputs[1]);
-  const add2 = nt.nodes.new('ShaderNodeAddShader');
-  nt.links.new(add1.outputs.get('Shader'), add2.inputs[0]);
-  nt.links.new(em2.outputs.get('Emission'), add2.inputs[1]);
-  nt.links.new(add2.outputs.get('Shader'), out.inputs.get('Surface'));
   return mat;
 }
 
 async function buildStudio(azCam) {
-  // cyclorama: 16 m wide seamless cove, wall faces away from camera
+  // 32 m wide seamless cyclorama, graphite cove wall faces away from camera
   const R = 1.6, W = 16.0;
   const prof = [];
   for (let i = 0; i <= 8; i++) prof.push([-11.0 + 12.6 * i / 8, 0.0]);
@@ -303,12 +260,12 @@ async function buildStudio(azCam) {
   ob.location = [0, 0, FLOOR_Z];
   ob.rotation_euler[2] = (azCam + 90.0) * RAD;
 
-  // world: near-black obsidian ambient
-  const world = D.worlds.new('World_Obsidian');
+  // world: near-black neutral ambient
+  const world = D.worlds.new('World_Studio');
   C.scene.world = world;
   world.use_nodes = true;
   const bg = world.node_tree.nodes.get('Background');
-  bg.inputs.get('Color').default_value = [0.0015, 0.0015, 0.003, 1];
+  bg.inputs.get('Color').default_value = [0.0025, 0.0027, 0.003, 1];
   bg.inputs.get('Strength').default_value = 1.0;
   return ob;
 }
@@ -327,10 +284,18 @@ function addArea(name, loc, target, opt) {
   return ob;
 }
 
+let SCENE_EXPOSURE = 0.0;
+
 function buildLights(cfg) {
-  const az = cfg.azCam, f = cfg.focus, k = cfg.k ?? 1.0, e = cfg.e ?? 1.0;
-  const at = f;
-  // Light-linking collection: colored rims light only the engine, never the cyclorama.
+  const az = cfg.azCam, at = cfg.focus, k = cfg.k ?? 1.0, e = cfg.e ?? 1.0;
+  const keyMul = cfg.keyMul ?? 1.0;
+  const keyW = cfg.keyW ?? 3.0, keyH = cfg.keyH ?? 4.0;
+  const keyAz = cfg.keyAz ?? 30.0, keyEl = cfg.keyEl ?? 42.0, keyDist = cfg.keyDist ?? 2.6;
+  const keySpread = cfg.keySpread ?? 170;
+  const topMul = cfg.topMul ?? 1.0, fillMul = cfg.fillMul ?? 1.0;
+  const rimMul = cfg.rimMul ?? 1.0, warmMul = cfg.warmMul ?? 1.0;
+  SCENE_EXPOSURE = cfg.exposure ?? 0.0;
+  // Engine-only receiver collection keeps the edge and warm rims off the cyclorama.
   let eng = null;
   try { eng = D.collections.get('LL_Engine'); } catch (e1) { eng = null; }
   if (!eng) {
@@ -340,20 +305,24 @@ function buildLights(cfg) {
     }
   }
   const link = (ob) => { try { ob.light_linking.receiver_collection = eng; } catch (e2) {} };
-  const key = addArea('L_Key_Softbox', orb(at, az + 32, 44, 2.6 * k), at, { w: 1.4, h: 2.0, power: 170 * e, color: [1.0, 0.955, 0.90], spread: 85 });
-  const top = addArea('L_Top_Strip', orb(at, az + 6, 62, 2.1 * k), at, { w: 0.28, h: 2.2, power: 90 * e, color: [0.90, 0.93, 1.0], spread: 75 });
-  link(key); link(top);
-  addArea('L_Fill_Front', orb(at, az - 44, 8, 2.9 * k), at, { w: 2.6, h: 2.6, power: 12 * e, color: [0.82, 0.88, 1.0] });
-  const rims = [
-    ['L_Rim_Violet', az + 162, 20, 1.45, 0.12, 1.6, 520, [0.27, 0.125, 1.0], 120],
-    ['L_Rim_Magenta', az - 162, 16, 1.45, 0.12, 1.4, 470, [1.0, 0.048, 0.338], 120],
-    ['L_Rim_CopperWarm', az - 112, 6, 1.55, 0.14, 1.1, 240, [1.0, 0.46, 0.17], 120],
-    ['L_Back_Low_Violet', az + 172, 2, 1.5, 0.9, 0.5, 30, [0.20, 0.09, 1.0], 120],
-  ];
-  for (const [name, a, el, d, w, h, p, c, sp] of rims) {
-    const ob = addArea(name, orb(at, a, el, d * k), at, { w, h, power: p * e, color: c, spread: sp });
-    link(ob);
-  }
+
+  // Neutral-white 5500K large softbox key: low peak radiance keeps polished highlights unclipped
+  addArea('L_Key_Softbox', orb(at, az + keyAz, keyEl, keyDist * k), at,
+    { w: keyW * k, h: keyH * k, power: 300 * e * keyMul, color: K5500, spread: keySpread });
+  // Soft overhead strip for top form and background falloff
+  addArea('L_Top_Strip', orb(at, az + 4, 62, 2.1 * k), at,
+    { w: 0.50 * k, h: 2.2 * Math.min(k, 1.6), power: 26 * e * topMul, color: K5500, spread: 170 });
+  // Low neutral front fill (lights engine and cyclorama)
+  addArea('L_Fill_Front', orb(at, az - 42, 6, 3.0 * k), at,
+    { w: 3.0 * k, h: 3.0 * k, power: 30 * e * fillMul, color: [0.90, 0.94, 1.0], spread: 175 });
+  // Crisp cool-white 6500K edge rims on the stainless and Inconel profile
+  link(addArea('L_EdgeRim_Cool_L', orb(at, az + 152, 24, 1.65 * k), at,
+    { w: 0.55 * k, h: 1.8 * k, power: 30 * e * rimMul, color: K6500, spread: 165 }));
+  link(addArea('L_EdgeRim_Cool_R', orb(at, az - 150, 18, 1.65 * k), at,
+    { w: 0.55 * k, h: 1.6 * k, power: 26 * e * rimMul, color: K6500, spread: 165 }));
+  // Restrained warm 3800K fill rim for the GRCop-42 copper and TIG heat tint
+  link(addArea('L_WarmRim_Fill', orb(at, az - 106, 2, 1.7 * k), at,
+    { w: 0.80 * k, h: 1.05 * k, power: 22 * e * warmMul, color: K3800, spread: 160 }));
 }
 
 // ---------------------------------------------------------------- erupt props
@@ -367,7 +336,7 @@ async function addBolts(azList, zBearing, prefix = 'Bolt') {
     const az = azList[i] * RAD;
     const x = 0.081 * Math.cos(az), y = 0.081 * Math.sin(az);
     if (!prototype) {
-      prototype = await addMeshObject(prefix + '_00_M8', 'M8_SHCS_Bolt', MAT.bolt, { loc: [x, y, zBearing], rotZ: az, sharp: 32 });
+      prototype = await addMeshObject(prefix + '_00_M8', 'M8_SHCS_Bolt', MAT.black_oxide, { loc: [x, y, zBearing], rotZ: az, sharp: 32 });
       out.push(prototype);
     } else {
       const ob = D.objects.new(prefix + '_' + String(i).padStart(2, '0') + '_M8', prototype.data);
@@ -381,7 +350,7 @@ async function addBolts(azList, zBearing, prefix = 'Bolt') {
 }
 
 async function addEtch(azCenterDeg, zCenter) {
-  // Render-only laser etch decal: 'Ajeet Krishnasamy' wrapped on the Ø186 flange rim.
+  // Fiber-laser annealed part marking: 'Ajeet Krishnasamy' flush on the Ø186 flange rim.
   return await addMeshObject('FlangeEtch_Ajeet', 'Etch_Flange_Ajeet', MAT.etch, {
     loc: [0, 0, zCenter], rotZ: azCenterDeg * RAD, sharp: 60,
   });
@@ -409,6 +378,8 @@ function addCamera(spec) {
     } else {
       cd.dof.focus_distance = spec.dist;
     }
+  } else {
+    cd.dof.use_dof = false;
   }
   C.scene.camera = cam;
   return cam;
@@ -421,10 +392,12 @@ function setupRender() {
   sc.cycles.device = 'GPU';
   sc.cycles.samples = 256;
   sc.cycles.use_adaptive_sampling = true;
-  sc.cycles.adaptive_threshold = 0.02;
-  sc.cycles.adaptive_min_samples = 16;
+  sc.cycles.adaptive_threshold = 0.015;
+  sc.cycles.adaptive_min_samples = 24;
   sc.cycles.use_denoising = true;
   sc.cycles.denoiser = 'OPENIMAGEDENOISE';
+  tryset(sc.cycles, 'denoising_input_passes', 'RGB_ALBEDO_NORMAL');
+  tryset(sc.cycles, 'denoising_prefilter', 'ACCURATE');
   sc.cycles.max_bounces = 8;
   sc.cycles.diffuse_bounces = 4;
   sc.cycles.glossy_bounces = 6;
@@ -444,30 +417,41 @@ function setupRender() {
   sc.render.filter_size = 1.5;
   sc.view_settings.view_transform = 'AgX';
   sc.view_settings.look = 'AgX - Medium High Contrast';
-  sc.view_settings.exposure = 0.0;
+  sc.view_settings.exposure = SCENE_EXPOSURE;
   sc.view_settings.gamma = 1.0;
   sc.render.use_persistent_data = true;
 }
 
 // ---------------------------------------------------------------- scene builders
+const FULL_BODIES = [
+  ['Liner_GRCop42', 'copper'],
+  ['Jacket_Inconel625', 'inconel'],
+  ['Jacket_CNC_Machined', 'inconel_machined'],
+  ['TransferBracket_Ring', 'crimson'],
+  ['TransferBracket_ArmShoe', 'black_oxide_arm'],
+  ['TransferUpperCap_316L', 'steel'],
+  ['TransferUpperClamp_316L', 'crimson'],
+  ['TransferLowerCollar_316L', 'crimson'],
+  ['TransferLowerFlange_316L', 'steel'],
+  ['TransferBellows_316L', 'bellows'],
+  ['TransferTubeUpper_316L', 'steel'],
+  ['TransferTubeLower_316L', 'steel'],
+  ['injector_dome', 'steel_aniso'],
+  ['injector_faceplate', 'steel_aniso'],
+  ['baffle_plate', 'steel'],
+  ['oring_upper', 'epdm'],
+  ['oring_lower', 'epdm'],
+];
+
 async function buildHero() {
   const azCam = -62.0;
-  const bodies = [
-    ['Liner_GRCop42', MAT.copper], ['Jacket_Inconel625', MAT.inconel],
-    ['TransferBracket_316L', MAT.steel316], ['TransferUpperCap_316L', MAT.steel316],
-    ['TransferUpperClamp_316L', MAT.steel316], ['TransferLowerCollar_316L', MAT.steel316],
-    ['TransferLowerFlange_316L', MAT.steel316], ['TransferBellows_316L', MAT.steel316],
-    ['TransferTubeUpper_316L', MAT.steel316], ['TransferTubeLower_316L', MAT.steel316],
-    ['injector_dome', MAT.steel316_inj], ['injector_faceplate', MAT.steel316_inj],
-    ['baffle_plate', MAT.steel316_inj], ['oring_upper', MAT.epdm], ['oring_lower', MAT.epdm],
-  ];
-  for (const [name, mat] of bodies) await addMeshObject('Hero_' + name, name, mat, { sharp: 36 });
+  for (const [name, m] of FULL_BODIES) await addMeshObject('Hero_' + name, name, MAT[m], { sharp: 36 });
   await addBolts(BOLT_AZ, 0.018);
-  await addMeshObject('Hero_PClamp_Cushion', 'PClamp_RubberLiner', MAT.rubber, { sharp: 50 });
+  await addMeshObject('Hero_PClamp_Cushion', 'PClamp_RubberLiner', MAT.elastomer, { sharp: 50 });
   await addMeshObject('Hero_WeldBeads', 'Weld_Beads', MAT.weld, { sharp: 80 });
   await addEtch(azCam, 0.0);
   await buildStudio(azCam);
-  buildLights({ azCam, focus: [0.02, 0.0, -0.14], k: 1.0, e: 1.0 });
+  buildLights({ azCam, focus: [0.02, 0.0, -0.14], k: 1.0, e: 1.0, exposure: -0.55, rimMul: 0.60, warmMul: 0.65, topMul: 0.82 });
   addCamera({ target: [0.025, 0.0, -0.158], az: azCam, el: -3.0, dist: 1.95, lens: 85, fstop: 11, focusPoint: [0.01, 0, -0.12] });
 }
 
@@ -477,72 +461,70 @@ async function buildExploded() {
   const rad = 0.175;
   const tr = { loc: [er[0] * rad, er[1] * rad, 0.520] };
   const items = [
-    ['Liner_GRCop42', MAT.copper, { loc: [0, 0, 0] }],
-    ['Jacket_Inconel625', MAT.inconel, { loc: [0, 0, 0.520] }],
-    ['TransferBracket_316L', MAT.steel316, tr], ['TransferUpperCap_316L', MAT.steel316, tr],
-    ['TransferUpperClamp_316L', MAT.steel316, tr], ['TransferLowerCollar_316L', MAT.steel316, tr],
-    ['TransferLowerFlange_316L', MAT.steel316, tr], ['TransferBellows_316L', MAT.steel316, tr],
-    ['TransferTubeUpper_316L', MAT.steel316, tr], ['TransferTubeLower_316L', MAT.steel316, tr],
-    ['PClamp_RubberLiner', MAT.rubber, tr],
-    ['Weld_Beads', MAT.weld, tr],
-    ['oring_lower', MAT.epdm, { loc: [0, 0, 0.612] }],
-    ['injector_faceplate', MAT.steel316_inj, { loc: [0, 0, 0.640] }],
-    ['oring_upper', MAT.epdm, { loc: [0, 0, 0.690] }],
-    ['baffle_plate', MAT.steel316_inj, { loc: [0, 0, 0.712] }],
-    ['injector_dome', MAT.steel316_inj, { loc: [0, 0, 0.745] }],
+    ['Liner_GRCop42', 'copper', { loc: [0, 0, 0] }],
+    ['Jacket_Inconel625', 'inconel', { loc: [0, 0, 0.520] }],
+    ['Jacket_CNC_Machined', 'inconel_machined', { loc: [0, 0, 0.520] }],
+    ['TransferBracket_Ring', 'crimson', tr],
+    ['TransferBracket_ArmShoe', 'black_oxide_arm', tr],
+    ['TransferUpperCap_316L', 'steel', tr],
+    ['TransferUpperClamp_316L', 'crimson', tr],
+    ['TransferLowerCollar_316L', 'crimson', tr],
+    ['TransferLowerFlange_316L', 'steel', tr],
+    ['TransferBellows_316L', 'bellows', tr],
+    ['TransferTubeUpper_316L', 'steel', tr],
+    ['TransferTubeLower_316L', 'steel', tr],
+    ['PClamp_RubberLiner', 'elastomer', tr],
+    ['Weld_Beads', 'weld', tr],
+    ['oring_lower', 'epdm', { loc: [0, 0, 0.612] }],
+    ['injector_faceplate', 'steel_aniso', { loc: [0, 0, 0.640] }],
+    ['oring_upper', 'epdm', { loc: [0, 0, 0.690] }],
+    ['baffle_plate', 'steel', { loc: [0, 0, 0.712] }],
+    ['injector_dome', 'steel_aniso', { loc: [0, 0, 0.745] }],
   ];
-  for (const [name, mat, opt] of items) {
+  for (const [name, m, opt] of items) {
     const sharp = name === 'Weld_Beads' ? 80 : (name === 'PClamp_RubberLiner' ? 50 : 36);
-    await addMeshObject('Exp_' + name, name, mat, { loc: opt.loc, sharp });
+    await addMeshObject('Exp_' + name, name, MAT[m], { loc: opt.loc, sharp });
   }
   await addBolts(BOLT_AZ, 0.688, 'BoltExp');
   await addEtch(azCam, 0.640);
   await buildStudio(azCam);
-  buildLights({ azCam, focus: [0.09, 0.02, 0.18], k: 1.55, e: 2.3 });
+  buildLights({ azCam, focus: [0.09, 0.02, 0.18], k: 1.55, e: 2.6, exposure: -0.45, rimMul: 0.80 });
   addCamera({ target: [0.115, 0.015, 0.182], az: azCam, el: 2.5, dist: 3.55, lens: 85, fstop: 14, focusPoint: [0.02, 0, 0.15] });
 }
 
 async function buildCutaway() {
   const azCam = 116.0;
   const bodies = [
-    ['CUT_Liner', MAT.copper], ['CUT_Jacket', MAT.inconel],
-    ['CUT_injector_dome', MAT.steel316_inj], ['CUT_injector_faceplate', MAT.steel316_inj],
-    ['CUT_baffle_plate', MAT.steel316_inj], ['CUT_oring_upper', MAT.epdm], ['CUT_oring_lower', MAT.epdm],
+    ['CUT_Liner', 'copper'], ['CUT_Jacket', 'inconel'], ['CUT_Jacket_CNC', 'inconel_machined'],
+    ['CUT_injector_dome', 'steel'], ['CUT_injector_faceplate', 'steel_aniso'],
+    ['CUT_baffle_plate', 'steel'], ['CUT_oring_upper', 'epdm'], ['CUT_oring_lower', 'epdm'],
   ];
   const faces = [
-    ['CUT_Liner_face', MAT.copper_cut], ['CUT_Jacket_face', MAT.inconel_cut],
-    ['CUT_injector_dome_face', MAT.steel316_cut], ['CUT_injector_faceplate_face', MAT.steel316_cut],
-    ['CUT_baffle_plate_face', MAT.steel316_cut], ['CUT_oring_upper_face', MAT.epdm_cut], ['CUT_oring_lower_face', MAT.epdm_cut],
+    ['CUT_Liner_face', 'copper_cut'], ['CUT_Jacket_face', 'inconel_cut'],
+    ['CUT_injector_dome_face', 'steel316_cut'], ['CUT_injector_faceplate_face', 'steel316_cut'],
+    ['CUT_baffle_plate_face', 'steel316_cut'], ['CUT_oring_upper_face', 'epdm_cut'], ['CUT_oring_lower_face', 'epdm_cut'],
   ];
-  for (const [name, mat] of bodies) await addMeshObject('Cut_' + name, name, mat, { sharp: 36 });
-  for (const [name, mat] of faces) await addMeshObject('Cut_' + name, name, mat, { sharp: 30 });
+  for (const [name, m] of bodies) await addMeshObject('Cut_' + name, name, MAT[m], { sharp: 36 });
+  for (const [name, m] of faces) await addMeshObject('Cut_' + name, name, MAT[m], { sharp: 30 });
   await addBolts([210, 240, 270, 300, 330], 0.018, 'BoltCut');
   await buildStudio(azCam);
-  buildLights({ azCam, focus: [0.0, -0.03, -0.14], k: 1.0, e: 1.0 });
+  // Larger, softer key at lower power so the convergent copper throat keeps rich shading.
+  buildLights({ azCam, focus: [0.0, -0.03, -0.14], k: 1.0, e: 1.0, keyMul: 0.75, keyW: 3.4, keyH: 4.0, keyAz: 28, keyEl: 36, keyDist: 2.7, rimMul: 0.70, warmMul: 0.35, exposure: 0.0 });
   addCamera({ target: [-0.01, -0.03, -0.192], az: azCam, el: 3.0, dist: 1.74, lens: 85, fstop: 11, focusPoint: [0, 0, -0.15] });
 }
 
 async function buildMacro() {
   const azCam = 6.0;
-  const bodies = [
-    ['Liner_GRCop42', MAT.copper], ['Jacket_Inconel625', MAT.inconel],
-    ['TransferBracket_316L', MAT.steel316], ['TransferUpperCap_316L', MAT.steel316],
-    ['TransferUpperClamp_316L', MAT.steel316], ['TransferLowerCollar_316L', MAT.steel316],
-    ['TransferLowerFlange_316L', MAT.steel316], ['TransferBellows_316L', MAT.steel316],
-    ['TransferTubeUpper_316L', MAT.steel316], ['TransferTubeLower_316L', MAT.steel316],
-    ['injector_dome', MAT.steel316_inj], ['injector_faceplate', MAT.steel316_inj],
-    ['baffle_plate', MAT.steel316_inj], ['oring_upper', MAT.epdm], ['oring_lower', MAT.epdm],
-  ];
-  for (const [name, mat] of bodies) await addMeshObject('Mac_' + name, name, mat, { sharp: 36 });
+  for (const [name, m] of FULL_BODIES) await addMeshObject('Mac_' + name, name, MAT[m], { sharp: 36 });
   await addBolts(BOLT_AZ, 0.018, 'BoltMac');
-  await addMeshObject('Mac_PClamp_Cushion', 'PClamp_RubberLiner', MAT.rubber, { sharp: 50 });
+  await addMeshObject('Mac_PClamp_Cushion', 'PClamp_RubberLiner', MAT.elastomer, { sharp: 50 });
   await addMeshObject('Mac_WeldBeads', 'Weld_Beads', MAT.weld, { sharp: 80 });
   await addEtch(-14.0, 0.0);
   await buildStudio(azCam);
-  buildLights({ azCam, focus: [0.09, 0.03, -0.02], k: 0.70, e: 0.50 });
+  // Key down ~35 percent; no shallow DoF so bellows, clamp, engraving and reducer stay sharp.
+  buildLights({ azCam, focus: [0.09, 0.03, -0.02], k: 0.70, e: 0.42, keyMul: 0.61, rimMul: 0.33, warmMul: 0.33, topMul: 0.80, exposure: -0.18 });
   addCamera({
     target: [0.088, 0.035, -0.033], az: azCam, el: 16.5, dist: 1.06, lens: 105,
-    fstop: 4.5, focusPoint: [0.145, 0.039, 0.030],
   });
 }
 
@@ -567,5 +549,5 @@ return {
   cameras: D.cameras.length,
   ms: Date.now() - t0,
   saved: typeof saved !== 'undefined' ? saved : null,
-  frame: proj.objects ? proj.objects.map(o => o.name + ':' + (o.in_frame ? 'in' : 'OUT') + ' ' + (o.pixels ? o.pixels.map(v => Math.round(v)).join(',') : '')).slice(0, 40) : null,
+  frame: proj.objects ? proj.objects.map(o => o.name + ':' + (o.in_frame ? 'in' : 'OUT') + ' ' + (o.pixels ? o.pixels.map(v => Math.round(v)).join(',') : '')).slice(0, 60) : null,
 };
