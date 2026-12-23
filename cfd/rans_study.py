@@ -110,7 +110,7 @@ def wall_from_vtu(vtu_path: Path, edge: dict | None = None) -> dict:
     i_throat = float(np.interp(S_THROAT, s, hg_raw))
     q_throat = float(np.interp(S_THROAT, s, q))
     yp_throat = float(np.interp(S_THROAT, s, yp))
-    q_raw_kw = float(2.0 * math.pi * np.trapezoid(q * r, s) * 1e-9)
+    q_raw_kw = _integrate_curve(s, r, q, 0.0, L_MM)
     return {
         "mesh": str(vtu_path),
         "s_mm": s,
@@ -142,11 +142,21 @@ def wall_from_vtu(vtu_path: Path, edge: dict | None = None) -> dict:
 
 
 def _integrate_curve(s_nodes, r_nodes, y_nodes, a: float, b: float) -> float:
+    """Integrate a wall-flux curve over the true frustum wetted area.
+
+    dA = 2*pi*r_mid*sqrt(ds^2 + dr^2), with s and r in mm and y in W/m2.
+    Returns kW.
+    """
     inside = (s_nodes > a) & (s_nodes < b)
     sg = np.concatenate(([a], s_nodes[inside], [b]))
     rg = np.interp(sg, s_nodes, r_nodes)
     yg = np.interp(sg, s_nodes, y_nodes)
-    return float(2.0 * math.pi * np.trapezoid(yg * rg, sg) * 1e-9)
+    ds_m = np.diff(sg) * 1e-3
+    dr_m = np.diff(rg) * 1e-3
+    r_mid_m = 0.5 * (rg[1:] + rg[:-1]) * 1e-3
+    dA = 2.0 * math.pi * r_mid_m * np.sqrt(ds_m * ds_m + dr_m * dr_m)
+    q_mid = 0.5 * (yg[1:] + yg[:-1])
+    return float(np.sum(q_mid * dA)) / 1000.0
 
 
 def clamp_profile(w: dict) -> dict:
@@ -285,8 +295,8 @@ def quick_snapshot_metrics(vtu: Path, edge: dict) -> dict:
     m = (s >= BARREL_LO_MM) & (s <= BARREL_HI_MM)
     const = float(np.mean(hg[m]))
     q_clamped = np.where(s < CLAMP_CUT_MM, const, hg) * (taw - TW)
-    q_clamped_kw = float(2.0 * math.pi * np.trapezoid(q_clamped * r, s) * 1e-9)
-    q_raw_kw = float(2.0 * math.pi * np.trapezoid(q * r, s) * 1e-9)
+    q_clamped_kw = _integrate_curve(s, r, q_clamped, 0.0, L_MM)
+    q_raw_kw = _integrate_curve(s, r, q, 0.0, L_MM)
     c0, c1 = cols[0], cols[-1]
     mi = float(2.0 * math.pi * np.trapezoid((rho * u * y)[c0], y[c0]))
     mo = float(2.0 * math.pi * np.trapezoid((rho * u * y)[c1], y[c1]))

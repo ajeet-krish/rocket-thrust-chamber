@@ -418,7 +418,7 @@ remains documented as an experimental module. Evidence is in
 | Gate: mass conservation | PASS: Euler design/under/over maximum imbalance 0.033 percent (threshold 0.5 percent); RANS fine boundary-flux imbalance 0.051 percent (SU2 MARKER_ANALYZE, threshold 0.10 percent); 1D choked mass flow 5.230 kg/s against 5.201 kg/s Euler |
 | Gate: isentropic comparison | Axial M(z) and p_g(z)/Pc tabulated against 1D; throat mass flux, throat pressure, exit Mach and exit pressure compared; deviations explained in the validation tables |
 | Gate: Bartz comparison | Throat fine-mesh h_g 8,882 W/m2K against modified Bartz 14,051 W/m2K (-36.8 percent, outside the +/-20 percent target, reported as measured); Pr_t 0.85 raises h_g 2.25 percent |
-| Gate: RANS convergence and resolution | Energy residual drop 6.76 decades; density residual drop 5.44 decades on a steady floor with a 0.145-decade final-1000 ripple (flagged for review under the residual-floor clause); throat y+ 0.70 and max y+ 0.72 for s >= 10 mm; throat h_g and Q_total vary 0.000 percent over the final 1000 iterations; medium-to-fine h_g +1.18 percent, Q_total +0.98 percent |
+| Gate: RANS convergence and resolution | Energy residual drop 6.76 decades; density residual drop 5.44 decades on a steady floor with a 0.145-decade final-1000 ripple (flagged for review under the residual-floor clause); throat y+ 0.70 and max y+ 0.72 for s >= 10 mm; throat h_g and Q_total vary 0.000 percent over the final 1000 iterations; medium-to-fine h_g +1.18 percent, Q_total +1.00 percent |
 | Validation status | Solution-verified only; no test data |
 
 The Bartz reference is the standard modified correlation using chamber total
@@ -438,15 +438,15 @@ Mach 2.690 (1D matched thrust 13,844 N). The tightened RANS three-mesh study
 throat h_g = 8,882 W/m2K against modified Bartz 14,051 W/m2K (-36.8 percent);
 the modified Bartz value without the sigma factor is 10,241 W/m2K (-13.3
 percent), the medium and coarse meshes give 8,778 and 8,501 W/m2K, and the
-medium-to-fine changes are +1.18 percent (h_g) and +0.98 percent (clamped
+medium-to-fine changes are +1.18 percent (h_g) and +1.00 percent (clamped
 Q_total). The fine RANS boundary-flux mass imbalance is 0.051 percent, throat
 y+ is 0.70 (0.72 maximum for s >= 10 mm), and throat h_g and Q_total vary by
 less than 0.01 percent over the final 1000 iterations. Energy residual drops
 6.76 decades; density drops 5.44 decades and sits on a steady floor with a
 0.145-decade final-1000 ripple (flagged for review under the residual-floor
-clause). The integrated clamped gas-side wall heat load is 2,034 kW (barrel
-1,454 kW, convergent + throat 282 kW, bell 297 kW) against modified Bartz
-2,428 kW. Pr_t 0.85 on the medium mesh changes throat h_g by +2.25 percent and
+clause). The integrated clamped gas-side wall heat load on the true frustum
+wetted area is 2,082 kW (barrel 1,454 kW, convergent + throat 314 kW, bell
+314 kW) against modified Bartz 2,502 kW. Pr_t 0.85 on the medium mesh changes throat h_g by +2.25 percent and
 Q_total by +1.29 percent, so Pr_t accounts for +1.40 percentage points of the
 vs-Bartz offset; the rest is boundary-layer history, SST mixing and the
 empirical sigma factor. The Phase 3 CHT wall boundary-condition table is
@@ -659,7 +659,7 @@ general tolerance note ISO 2768-mK.
 - The v1 nozzle CFD repository test environment currently fails test collection because of missing optional dependencies; the new repo imports adapted modules and does not rely on that environment.
 - The external transfer line is not part of the strength or modal model.
 - The locked Rev B injector is a single-manifold assembly representing the fuel/coolant circuit and the mechanical head-end load path; separate LOX manifolding is outside scope.
-- The revised 1.0 to 1.6 MW heat-load estimate drives the LCH4 bulk across the pseudo-critical band near 210 K at 80 bar to estimated outlet densities of 54 to 31 kg/m3. At 18 mm transfer-line ID the bulk velocity would be about 87 to 151 m/s at those densities; this is a Phase 3 line-sizing check using the real bulk outlet state, with a larger 24 mm ID / 28 mm OD fallback recorded if pressure drop or two-phase margin fails. The Phase 2 clamped RANS integrates to 2,034 kW (raw 2,081 kW; 11.1 percent of jet power), above this screening range; the zonal split is barrel 1,454 kW, convergent + throat 282 kW, bell 297 kW (modified Bartz 2,428 kW). Phase 3 must use the exported `analysis/results/phase2_cht_wall_bc.csv` profile (h_g for s < 15 mm clamped to 6,749 W/m2K, the mean raw value over s = 15 to 25 mm) and re-check the outlet state and line sizing. The Pr_t sensitivity (+2.25 percent h_g, +1.29 percent Q_total from 0.90 to 0.85) is smaller than the -36.8 percent offset of the modified Bartz correlation.
+- The revised 1.0 to 1.6 MW heat-load estimate drives the LCH4 bulk across the pseudo-critical band near 210 K at 80 bar to estimated outlet densities of 54 to 31 kg/m3. At 18 mm transfer-line ID the bulk velocity would be about 87 to 151 m/s at those densities; this is a Phase 3 line-sizing check using the real bulk outlet state, with a larger 24 mm ID / 28 mm OD fallback recorded if pressure drop or two-phase margin fails. The Phase 2 clamped RANS integrates to 2,082 kW on the true frustum wetted area (raw 2,129 kW; 11.4 percent of jet power), above this screening range; the zonal split is barrel 1,454 kW, convergent + throat 314 kW, bell 314 kW (modified Bartz 2,502 kW). Phase 3 must use the exported `analysis/results/phase2_cht_wall_bc.csv` profile (h_g for s < 15 mm clamped to 6,749 W/m2K, the mean raw value over s = 15 to 25 mm) and re-check the outlet state and line sizing. The Pr_t sensitivity (+2.25 percent h_g, +1.29 percent Q_total from 0.90 to 0.85) is smaller than the -36.8 percent offset of the modified Bartz correlation.
 - Bolt preload changes with temperature through the CTE mismatch between A-286, Inconel 625 and 316L; the NASA-STD-5020B audit includes this delta at the hot-fire interface temperature.
 
 ---
@@ -736,7 +736,7 @@ the delivered Phase 2 solver. Axisymmetric Euler cases (design, 70,900 Pa and
 mesh (throat y+ 0.70) beside the 160x56 coarse and 200x80 medium references;
 the fine throat h_g is 8,882 W/m2K against 14,051 W/m2K modified Bartz (-36.8
 percent), the fine boundary-flux mass imbalance is 0.051 percent, and the
-medium-to-fine changes are +1.18 percent (h_g) and +0.98 percent (Q_total).
+medium-to-fine changes are +1.18 percent (h_g) and +1.00 percent (Q_total).
 Energy residual drops 6.76 decades and density 5.44 decades on a steady floor
 with a 0.145-decade ripple (flagged for review; see
 `analysis/results/phase2_cfd_validation.json`). The table, clamped CHT

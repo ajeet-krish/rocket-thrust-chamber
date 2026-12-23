@@ -165,25 +165,12 @@ def fig_cumulative_load():
     h_cl = np.where(sg < RS.CLAMP_CUT_MM, const, h_raw)
     q_cl = h_cl * (tg - RS.TW)  # W/m2
     q_b = h_b * (tg - RS.TW)
-    ds = np.diff(sg) * 1e-3
-    dQ_cl = (
-        2.0
-        * math.pi
-        * 0.5
-        * (q_cl[1:] * rg[1:] + q_cl[:-1] * rg[:-1])
-        * 1e-3
-        * ds
-        / 1000.0
-    )
-    dQ_b = (
-        2.0
-        * math.pi
-        * 0.5
-        * (q_b[1:] * rg[1:] + q_b[:-1] * rg[:-1])
-        * 1e-3
-        * ds
-        / 1000.0
-    )
+    ds_m = np.diff(sg) * 1e-3
+    dr_m = np.diff(rg) * 1e-3
+    r_mid_m = 0.5 * (rg[1:] + rg[:-1]) * 1e-3
+    dA = 2.0 * math.pi * r_mid_m * np.sqrt(ds_m * ds_m + dr_m * dr_m)
+    dQ_cl = 0.5 * (q_cl[1:] + q_cl[:-1]) * dA / 1000.0
+    dQ_b = 0.5 * (q_b[1:] + q_b[:-1]) * dA / 1000.0
     Q_cl = np.concatenate([[0.0], np.cumsum(dQ_cl)])
     Q_b = np.concatenate([[0.0], np.cumsum(dQ_b)])
     fig, ax = plt.subplots(figsize=(10.5, 4.8))
@@ -259,7 +246,7 @@ def fig_convergence_grid():
     ax2.set_xticklabels(labels)
     ax2.set_ylabel("throat h_g (W/m2K)", color="tab:blue")
     ax2.tick_params(axis="y", labelcolor="tab:blue")
-    ax2.set_ylim(min(hg) - 35.0, max(hg) + 50.0)
+    ax2.set_ylim(min(hg) - 45.0, max(hg) + 50.0)
     ax2.set_title("(b) Three-mesh convergence")
     ax2.grid(alpha=0.25)
     ax2b = ax2.twinx()
@@ -268,8 +255,12 @@ def fig_convergence_grid():
     ax2b.set_ylabel("clamped Q_total (kW)", color="tab:green")
     ax2b.tick_params(axis="y", labelcolor="tab:green")
     for xi, (h, q) in enumerate(zip(hg, qt)):
-        ax2.annotate(f"{h:.0f}", (xi, h), textcoords="offset points", xytext=(0, 9), ha="center", fontsize=7.3, color="tab:blue")
-        ax2b.annotate(f"{q:.0f}", (xi, q), textcoords="offset points", xytext=(0, -14), ha="center", fontsize=7.3, color="tab:green")
+        if xi == 0:
+            off_h, off_q = (0, -15), (0, 10)
+        else:
+            off_h, off_q = (0, 9), (0, -14)
+        ax2.annotate(f"{h:.0f}", (xi, h), textcoords="offset points", xytext=off_h, ha="center", fontsize=7.3, color="tab:blue")
+        ax2b.annotate(f"{q:.0f}", (xi, q), textcoords="offset points", xytext=off_q, ha="center", fontsize=7.3, color="tab:green")
     ax2.text(
         0.98,
         0.04,

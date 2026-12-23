@@ -198,7 +198,11 @@ def main() -> int:
         rdir = RUNS / CASES["fine"]["dir"]
         w = RS.wall_from_vtu(rdir / "flow.vtu", edge)
         c = RS.clamp_profile(w)
-        RS.write_cht_csv(w, c, RES / "phase2_cht_wall_bc.csv")
+        cht_csv = RES / "phase2_cht_wall_bc.csv"
+        if not cht_csv.exists():
+            RS.write_cht_csv(w, c, cht_csv)
+        else:
+            print("phase2_cht_wall_bc.csv exists; left untouched")
         RS.save_json(
             RES / "phase2_cht_export.json",
             {
@@ -234,7 +238,7 @@ def main() -> int:
             },
         )
         print(
-            f"wrote phase2_cht_wall_bc.csv: clamp={c['clamp_value_w_m2k']:.1f} W/m2K, "
+            f"CHT export: clamp={c['clamp_value_w_m2k']:.1f} W/m2K, "
             f"Q_clamped={c['Q_clamped_kw']:.1f} kW, Q_bartz={c['Q_bartz_kw']:.1f} kW"
         )
 
