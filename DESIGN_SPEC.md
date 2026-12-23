@@ -388,6 +388,39 @@ empirical sigma factor. The Phase 3 CHT wall boundary-condition table is
 `analysis/results/phase2_cht_wall_bc.csv` with the s < 15 mm singularity
 clamped to 6,749 W/m2K (mean raw h_g over 15 to 25 mm).
 
+Phase 2B outcome (2026-12-23, external plume add-on to the locked Phase 2
+delivery): a three-block axisymmetric mesh (55,284 nodes, 54,574 cells: internal
+nozzle 240 x 56, external upstream 20 x 62, plume 327 x 122) extends the locked
+Rev A.1 contour (s = 0 to 488.11 mm, r_exit = 71.94 mm) to s = 1700 mm and
+r = 500 mm with a 5.0 mm blunt lip from s = 445 mm. Single-species exhaust gas
+gamma = 1.22 and R = 356 J/kgK everywhere (no ambient gamma = 1.4 species mixing
+or afterburning); inlet 30 bar / 3550 K; ambient M = 0.04 at 300 K and p_back;
+nozzle wall isothermal 800 K, lip adiabatic. Three cases: overexpanded
+150.0 kPa (NPR 20.0), sea level 101.325 kPa (NPR 29.6) and high altitude
+30.0 kPa (NPR 100.0). SU2 8.4.0 RANS SST-2003m, Roe + MUSCL Venkatakrishnan
+0.05, implicit Euler, FGMRES/ILU(1); 3,500 iterations per case, initialized from
+the verified Phase 2 fine RANS nozzle field mapped to the internal block with
+energy recomputed for gamma = 1.22 and ambient external blocks. The ambient
+entrainment boundaries (s = 445 mm outer face and r = 500 mm top boundary) are
+total-condition inlets at the ambient total pressure; MARKER_FAR was rejected
+because it produced spurious supersonic inflow once warm plume gas reached the
+boundary, and a steady free-jet Euler stage was rejected because the inviscid
+shear layer is unsteady. Delivered nozzle inlet mass flow is 5.351 kg/s in all
+three cases (exit-plane nodal integral 5.409 to 5.430 kg/s): +2.9 percent on the
+Phase 2 Euler 5.2006 kg/s, +0.6 percent on the Phase 2 RANS boundary-flux
+5.3195 kg/s and -0.2 percent on the gamma = 1.22 one-dimensional choked value
+5.360 kg/s. Final-snapshot shock features: overexpanded L_cell/D_e 0.78 with
+subsonic-pocket starts at 836, 934, 1107 and 1269 mm; sea level 1.08 with
+733, 1013, 1107 and 1348 mm; high altitude 1.00 with 937, 955, 1269 and
+1532 mm (subsonic pocket starts).
+Status is PARTIAL and flagged: the density residual floors at -1.27, -1.54 and
+-1.75, and over the final 1,000 iterations the centerline still changes by up to
+3.2 to 5.4 in Mach number and 9.5 to 21 in p/p_back between 200-iteration
+snapshots, so the shock-cell pattern has not stabilized. Evidence is in
+`analysis/results/phase2b_plume_validation.json`,
+`phase2b_plume_tables.md`, `plume_mesh_info.json`,
+`analysis/figures/phase2b_plume_*.png` and `cfd/plume_runs/`.
+
 ---
 
 ## 7. Thermal basis (Phase 3)
@@ -678,6 +711,18 @@ with a 0.145-decade ripple (flagged for review; see
 boundary-condition CSV, zonal heat loads, Pr_t sensitivity and figures are in
 `phase2_cfd_tables.md`, `phase2_cht_wall_bc.csv` and `phase2_*.png`. Phase 3
 thermal work has not started.
+
+Phase 2B plume delivery (2026-12-23): the external plume and shock-cell add-on
+is delivered as PARTIAL and flagged. The nozzle mass flow is steady at
+5.351 kg/s (matching the gamma = 1.22 one-dimensional choked value 5.360 kg/s
+and the Phase 2 RANS 5.3195 kg/s within 0.6 percent); the steady RANS plume
+centerline has not stabilized, with Mach changes up to 3.2 to 5.4 and p/p_back
+changes up to 9.5 to 21 between 200-iteration snapshots over the final 1,000
+iterations. The three figures are `phase2b_plume_sealevel_hero.png`,
+`phase2b_plume_altitude_sweep.png` and `phase2b_plume_centerline.png`; the
+tables and flags are in `phase2b_plume_tables.md` and
+`phase2b_plume_validation.json`. The locked Rev A.1 CAD, the Phase 2 Euler and
+RANS results and `phase2_cht_wall_bc.csv` are unchanged.
 
 ### Rev A confirmed decisions
 

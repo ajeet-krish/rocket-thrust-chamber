@@ -1,0 +1,815 @@
+{
+  "generated_utc": "2026-12-23T23:21:59.040219+00:00",
+  "phase": "2B",
+  "status": "PARTIAL_MASS_FLOW_CONFIRMED_CENTERLINE_UNSTEADY_FLAGGED",
+  "status_note": "Nozzle mass flow is steady and confirmed against the gamma = 1.22 one-dimensional choked value; the steady RANS external plume keeps a jittering shock-cell pattern, so the centerline has not reached a time-independent state and the shock-cell locations are reported with the snapshot spread in window_snapshots.",
+  "solver": {
+    "code": "SU2 8.4.0",
+    "model": "axisymmetric compressible RANS SST-2003m",
+    "discretization": "Roe upwind, MUSCL with Venkatakrishnan limiter 0.05, implicit Euler time integration, FGMRES/ILU(1) linear solver",
+    "initialization": "internal nozzle block mapped from the verified Phase 2 fine RANS solution (gamma 1.14) with energy recomputed for gamma 1.22; external blocks ambient co-flow; exit profile extruded to s = 600 mm in the plume block",
+    "boundary_conditions": {
+      "inlet": "( inlet, T0 = 3550 K, P0 = 30 bar, +x )",
+      "wall_nozzle": "isothermal 800 K",
+      "wall_lip": "adiabatic (zero heat flux), 5.0 mm blunt lip from s = 445 mm and base at s = 488.11 mm",
+      "farfield_left": "ambient entrainment total-condition inlet (300 K, ambient total pressure, +x)",
+      "farfield_top": "ambient entrainment total-condition inlet (300 K, ambient total pressure, -y)",
+      "outlet": "static pressure p_back at s = 1700 mm",
+      "symmetry": "axis r = 0 (nozzle block and plume block)",
+      "note": "The farfield markers use total-condition inlets with the ambient total pressure matching M = 0.04 rather than MARKER_FAR: with the warm plume crossing the r = 500 mm boundary the characteristic farfield condition produced spurious supersonic inflow and blew up."
+    }
+  },
+  "gas_model": {
+    "gamma": 1.22,
+    "R_J_kgK": 356.0,
+    "P0_pa": 3000000.0,
+    "T0_k": 3550.0,
+    "ambient_M": 0.04,
+    "ambient_T_k": 300.0,
+    "note": "Single-species exhaust gas gamma = 1.22 and R = 356 J/kgK everywhere, including the ambient co-flow; no ambient gamma = 1.4 species mixing, no afterburning. Nozzle wall isothermal 800 K; lip wall adiabatic."
+  },
+  "mesh": {
+    "path": "cfd/meshes/tca_plume.su2",
+    "nodes": 55284,
+    "elements": 54574,
+    "blocks": {
+      "A_internal": {
+        "cells": 13440,
+        "nx": 240,
+        "nr": 56
+      },
+      "B_external_upstream": {
+        "cells": 1240,
+        "nx": 20,
+        "nr": 62
+      },
+      "C_plume": {
+        "cells": 39894,
+        "nx": 327,
+        "nr": 122
+      }
+    },
+    "markers": {
+      "inlet": 56,
+      "wall_nozzle": 240,
+      "symmetry": 567,
+      "wall_lip": 24,
+      "farfield_left": 62,
+      "farfield_top": 347,
+      "outlet": 122
+    },
+    "min_quad_area_m2": 4.325062192070406e-10,
+    "max_quad_area_m2": 0.0011297124683963267,
+    "r_exit_mm": 71.93910249213091,
+    "r_lip_exit_mm": 76.93910249213091,
+    "s_lip_start_mm": 445.0,
+    "s_end_mm": 1700.0,
+    "r_end_mm": 500.0,
+    "first_cell_wall_exit_mm": 0.0015796558915184278,
+    "first_cell_wall_throat_mm": 0.000687401561226153,
+    "exit_core_radial_spacing_max_mm": 1.5732066546333723,
+    "plume_axial_spacing_488_to_1500_mm": [
+      2.8098521544256982,
+      3.608247422680506
+    ],
+    "plume_core_radial_spacing_mm": [
+      0.02776136286864528,
+      2.002174910995336
+    ],
+    "axial_block_c": {
+      "n_cells_seg1_488_to_800": 111,
+      "spacing_seg1_mm": 2.809852154425727,
+      "n_cells_seg2_800_to_1500": 194,
+      "spacing_seg2_mm": 3.6082474226804124,
+      "n_cells_seg3_1500_to_1700": 22,
+      "growth_seg3": 1.0801428197906695
+    },
+    "outer_radial_growth": [
+      1.3880681434321371,
+      1.2010090042430877
+    ],
+    "outer_radial_cells": 62,
+    "n_cells_lip_base": 4
+  },
+  "nozzle_massflow_reference": {
+    "phase2_euler_kg_s": 5.2006,
+    "phase2_rans_marker_kg_s": 5.3195,
+    "choked_1d_gamma122_kg_s": 5.36,
+    "note": "Phase 2B uses gamma = 1.22 throughout; the 1D choked mass flow for gamma = 1.22 is 5.360 kg/s against 5.230 kg/s for the Phase 2 gamma = 1.14."
+  },
+  "cases": {
+    "overexpanded": {
+      "p_back_pa": 150000.0,
+      "NPR": 20.0,
+      "final_vtu": "cfd/plume_runs/overexpanded/flow_rans.vtu",
+      "rans_history": "cfd/plume_runs/overexpanded/history_rans_s2.csv",
+      "rans_total_iterations": 3500,
+      "rans_iterations_in_last_stage": 2000,
+      "rans_final_rms_rho": -1.267616725,
+      "rans_final_rms_rhoe": 4.863118925,
+      "inlet_marker_massflow_kg_s": 5.3513317,
+      "downstream_outlet_marker_massflow_kg_s": 92.30721502,
+      "nozzle_massflows": {
+        "inlet_plane_kg_s": 5.350054159247672,
+        "exit_plane_kg_s": 5.430219743117175,
+        "exit_plane_abs_kg_s": 5.430219743117175
+      },
+      "nozzle_massflow_vs_phase2_euler_pct": 4.415254838233577,
+      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5983964658332658,
+      "centerline": {
+        "mach_max_plume": 4.087695598602295,
+        "mach_min_plume": 0.019080346450209618,
+        "p_back_ratio_at_1500": 0.8476730729166667,
+        "s_range_mm": [
+          350.0,
+          1550.0
+        ]
+      },
+      "stability": {
+        "monitor_file": "cfd/plume_runs/overexpanded/monitor_rans_s2.csv",
+        "n_samples_total": 10,
+        "n_samples_last_1000": 6,
+        "last_iteration": 1999,
+        "last_max_abs_dM": 2.0877175111859416,
+        "last_max_rel_dp": 9.53711199235381,
+        "last_rms_dM": 0.7016964735083646,
+        "last_rms_rel_dp": 1.934592606848142,
+        "window_max_abs_dM": 3.204123026094573,
+        "window_max_rel_dp": 9.53711199235381,
+        "window_mean_abs_dM": 2.736929444012605,
+        "window_mean_rel_dp": 4.8249981376284135,
+        "peak1_drift_mm": 33.71820068359375,
+        "first_spacing_drift_mm": 28.0985107421875,
+        "exit_mdot_last_kg_s": 5.430219743117175,
+        "exit_mdot_drift_kg_s": 0.015537742198384663,
+        "stabilized": false
+      },
+      "shock_features": {
+        "pressure_peaks": [
+          {
+            "s_mm": 620.16943359375,
+            "p_pa": 1314493.625,
+            "p_over_pback": 8.763290833333333
+          },
+          {
+            "s_mm": 676.3665161132812,
+            "p_pa": 1881445.75,
+            "p_over_pback": 12.542971666666666
+          },
+          {
+            "s_mm": 846.9072265625,
+            "p_pa": 857717.0625,
+            "p_over_pback": 5.71811375
+          },
+          {
+            "s_mm": 969.587646484375,
+            "p_pa": 992807.0625,
+            "p_over_pback": 6.61871375
+          },
+          {
+            "s_mm": 1110.3092041015625,
+            "p_pa": 261389.59375,
+            "p_over_pback": 1.7425972916666668
+          },
+          {
+            "s_mm": 1182.4742431640625,
+            "p_pa": 228759.25,
+            "p_over_pback": 1.5250616666666668
+          },
+          {
+            "s_mm": 1272.680419921875,
+            "p_pa": 217838.875,
+            "p_over_pback": 1.4522591666666667
+          },
+          {
+            "s_mm": 1485.5670166015625,
+            "p_pa": 140726.375,
+            "p_over_pback": 0.9381758333333333
+          }
+        ],
+        "mach_peaks": [
+          {
+            "s_mm": 566.7822875976562,
+            "mach": 4.087695598602295
+          },
+          {
+            "s_mm": 606.1202392578125,
+            "mach": 3.1250202655792236
+          },
+          {
+            "s_mm": 832.4742431640625,
+            "mach": 2.6950042247772217
+          },
+          {
+            "s_mm": 1070.6185302734375,
+            "mach": 1.5462768077850342
+          },
+          {
+            "s_mm": 1247.4227294921875,
+            "mach": 1.4753016233444214
+          },
+          {
+            "s_mm": 1362.8865966796875,
+            "mach": 0.5040130615234375
+          },
+          {
+            "s_mm": 1453.0927734375,
+            "mach": 0.8137291669845581
+          },
+          {
+            "s_mm": 1609.298828125,
+            "mach": 1.7451140880584717
+          }
+        ],
+        "cell_spacings_mm": [
+          56.19708251953125,
+          170.54071044921875,
+          122.680419921875,
+          140.7215576171875,
+          72.1650390625,
+          90.2061767578125,
+          212.8865966796875
+        ],
+        "subsonic_pockets": [
+          {
+            "s_start_mm": 836.0824584960938,
+            "s_end_mm": 868.5567016601562,
+            "mach_min": 0.024789633229374886,
+            "s_mach_min_mm": 843.2989501953125
+          },
+          {
+            "s_start_mm": 933.5051879882812,
+            "s_end_mm": 1020.1030883789062,
+            "mach_min": 0.019080346450209618,
+            "s_mach_min_mm": 973.1958618164062
+          },
+          {
+            "s_start_mm": 1106.7010498046875,
+            "s_end_mm": 1204.123779296875,
+            "mach_min": 0.323435515165329,
+            "s_mach_min_mm": 1146.3917236328125
+          },
+          {
+            "s_start_mm": 1269.0721435546875,
+            "s_end_mm": 1532.1361083984375,
+            "mach_min": 0.4190264046192169,
+            "s_mach_min_mm": 1323.1959228515625
+          }
+        ],
+        "L_cell_mean_mm": 112.4609619140625,
+        "L_cell_over_De": 0.7816400123032121,
+        "mach_disk_s_mm": [
+          836.0824584960938,
+          933.5051879882812,
+          1106.7010498046875,
+          1269.0721435546875
+        ],
+        "window_snapshots": [
+          {
+            "snapshot": "flow_001000.vtu",
+            "n_pressure_peaks": 10,
+            "L_cell_mean_mm": 94.9878662109375,
+            "L_cell_over_De": 0.6601963530287842,
+            "mach_disk_s_mm": [
+              589.2611083984375,
+              631.4088745117188,
+              919.0721435546875
+            ]
+          },
+          {
+            "snapshot": "flow_001200.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 156.00252685546874,
+            "L_cell_over_De": 1.084267953388306,
+            "mach_disk_s_mm": [
+              608.9300537109375,
+              628.5990600585938,
+              1023.7113037109375
+            ]
+          },
+          {
+            "snapshot": "flow_001400.vtu",
+            "n_pressure_peaks": 9,
+            "L_cell_mean_mm": 137.24583740234374,
+            "L_cell_over_De": 0.9539029029265164,
+            "mach_disk_s_mm": [
+              637.028564453125,
+              987.62890625,
+              1059.7938232421875
+            ]
+          },
+          {
+            "snapshot": "flow_001600.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 135.80255126953125,
+            "L_cell_over_De": 0.9438715980949725,
+            "mach_disk_s_mm": [
+              681.9862060546875,
+              904.63916015625,
+              1005.6700439453125,
+              1449.484619140625
+            ]
+          },
+          {
+            "snapshot": "flow_001800.vtu",
+            "n_pressure_peaks": 9,
+            "L_cell_mean_mm": 96.11180419921875,
+            "L_cell_over_De": 0.6680080851003943,
+            "mach_disk_s_mm": [
+              875.773193359375,
+              962.37109375,
+              1196.9071044921875
+            ]
+          },
+          {
+            "snapshot": "flow_001999.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 112.4609619140625,
+            "L_cell_over_De": 0.7816400123032121,
+            "mach_disk_s_mm": [
+              836.0824584960938,
+              933.5051879882812,
+              1106.7010498046875,
+              1269.0721435546875
+            ]
+          }
+        ]
+      }
+    },
+    "sealevel": {
+      "p_back_pa": 101325.0,
+      "NPR": 29.607698001480387,
+      "final_vtu": "cfd/plume_runs/sealevel/flow_rans.vtu",
+      "rans_history": "cfd/plume_runs/sealevel/history_rans_s2.csv",
+      "rans_total_iterations": 3500,
+      "rans_iterations_in_last_stage": 2000,
+      "rans_final_rms_rho": -1.540028218,
+      "rans_final_rms_rhoe": 4.747081793,
+      "inlet_marker_massflow_kg_s": 5.351268648,
+      "downstream_outlet_marker_massflow_kg_s": 89.31225434,
+      "nozzle_massflows": {
+        "inlet_plane_kg_s": 5.3499910763333505,
+        "exit_plane_kg_s": 5.4195119909801015,
+        "exit_plane_abs_kg_s": 5.4195119909801015
+      },
+      "nozzle_massflow_vs_phase2_euler_pct": 4.209360284969078,
+      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5972111664630115,
+      "centerline": {
+        "mach_max_plume": 4.087035179138184,
+        "mach_min_plume": 0.00924159586429596,
+        "p_back_ratio_at_1500": 1.3306869911176906,
+        "s_range_mm": [
+          350.0,
+          1550.0
+        ]
+      },
+      "stability": {
+        "monitor_file": "cfd/plume_runs/sealevel/monitor_rans_s2.csv",
+        "n_samples_total": 10,
+        "n_samples_last_1000": 6,
+        "last_iteration": 1999,
+        "last_max_abs_dM": 1.6950479301146484,
+        "last_max_rel_dp": 9.587468984932505,
+        "last_rms_dM": 0.6966744470988153,
+        "last_rms_rel_dp": 1.4699819087364272,
+        "window_max_abs_dM": 4.016101975002137,
+        "window_max_rel_dp": 9.587468984932505,
+        "window_mean_abs_dM": 2.9214530538957173,
+        "window_mean_rel_dp": 6.498758989032453,
+        "peak1_drift_mm": 0.0,
+        "first_spacing_drift_mm": 36.528076171875,
+        "exit_mdot_last_kg_s": 5.4195119909801015,
+        "exit_mdot_drift_kg_s": 0.016940633667767102,
+        "stabilized": false
+      },
+      "shock_features": {
+        "pressure_peaks": [
+          {
+            "s_mm": 586.4512329101562,
+            "p_pa": 78833.3515625,
+            "p_over_pback": 0.778024688502344
+          },
+          {
+            "s_mm": 696.0354614257812,
+            "p_pa": 626898.4375,
+            "p_over_pback": 6.187006538366642
+          },
+          {
+            "s_mm": 738.1832885742188,
+            "p_pa": 876779.25,
+            "p_over_pback": 8.653138415988156
+          },
+          {
+            "s_mm": 1023.7113037109375,
+            "p_pa": 295698.0625,
+            "p_over_pback": 2.9183129780409574
+          },
+          {
+            "s_mm": 1142.7835693359375,
+            "p_pa": 555448.0,
+            "p_over_pback": 5.481845546508759
+          },
+          {
+            "s_mm": 1366.494873046875,
+            "p_pa": 133187.8125,
+            "p_over_pback": 1.314461509992598
+          },
+          {
+            "s_mm": 1463.91748046875,
+            "p_pa": 154117.0625,
+            "p_over_pback": 1.5210171477917591
+          },
+          {
+            "s_mm": 1516.2254638671875,
+            "p_pa": 182608.296875,
+            "p_over_pback": 1.8022037688132249
+          },
+          {
+            "s_mm": 1649.4283447265625,
+            "p_pa": 159949.640625,
+            "p_over_pback": 1.5785802183567728
+          }
+        ],
+        "mach_peaks": [
+          {
+            "s_mm": 566.7822875976562,
+            "mach": 4.087035179138184
+          },
+          {
+            "s_mm": 642.6482543945312,
+            "mach": 3.172844409942627
+          },
+          {
+            "s_mm": 732.5635375976562,
+            "mach": 2.287827968597412
+          },
+          {
+            "s_mm": 1009.2783203125,
+            "mach": 3.199004650115967
+          },
+          {
+            "s_mm": 1319.587646484375,
+            "mach": 1.6496357917785645
+          },
+          {
+            "s_mm": 1492.7835693359375,
+            "mach": 0.7274892926216125
+          }
+        ],
+        "cell_spacings_mm": [
+          109.584228515625,
+          42.1478271484375,
+          285.52801513671875,
+          119.072265625,
+          223.7113037109375,
+          97.422607421875,
+          52.3079833984375,
+          133.202880859375
+        ],
+        "subsonic_pockets": [
+          {
+            "s_start_mm": 732.5635375976562,
+            "s_end_mm": 769.0916137695312,
+            "mach_min": 0.00924159586429596,
+            "s_mach_min_mm": 743.802978515625
+          },
+          {
+            "s_start_mm": 1012.8866577148438,
+            "s_end_mm": 1045.36083984375,
+            "mach_min": 0.10178591310977936,
+            "s_mach_min_mm": 1027.319580078125
+          },
+          {
+            "s_start_mm": 1106.7010498046875,
+            "s_end_mm": 1200.5155029296875,
+            "mach_min": 0.010777031071484089,
+            "s_mach_min_mm": 1146.3917236328125
+          },
+          {
+            "s_start_mm": 1348.45361328125,
+            "s_end_mm": 1587.2628173828125,
+            "mach_min": 0.07137101888656616,
+            "s_mach_min_mm": 1398.968994140625
+          }
+        ],
+        "L_cell_mean_mm": 156.00872802734375,
+        "L_cell_over_De": 1.0843110535359322,
+        "mach_disk_s_mm": [
+          732.5635375976562,
+          1012.8866577148438,
+          1106.7010498046875,
+          1348.45361328125
+        ],
+        "window_snapshots": [
+          {
+            "snapshot": "flow_001000.vtu",
+            "n_pressure_peaks": 7,
+            "L_cell_mean_mm": 135.80255126953125,
+            "L_cell_over_De": 0.9438715980949725,
+            "mach_disk_s_mm": [
+              693.2256469726562
+            ]
+          },
+          {
+            "snapshot": "flow_001200.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 145.90562744140624,
+            "L_cell_over_De": 1.014091240972642,
+            "mach_disk_s_mm": [
+              814.4329833984375,
+              1186.08251953125
+            ]
+          },
+          {
+            "snapshot": "flow_001400.vtu",
+            "n_pressure_peaks": 10,
+            "L_cell_mean_mm": 111.26646728515625,
+            "L_cell_over_De": 0.7733378887881398,
+            "mach_disk_s_mm": [
+              1038.1444091796875,
+              1139.17529296875,
+              1153.608154296875,
+              1272.680419921875
+            ]
+          },
+          {
+            "snapshot": "flow_001600.vtu",
+            "n_pressure_peaks": 9,
+            "L_cell_mean_mm": 123.53450927734374,
+            "L_cell_over_De": 0.8586047434415561,
+            "mach_disk_s_mm": [
+              777.5211791992188,
+              1175.2576904296875,
+              1481.958740234375
+            ]
+          },
+          {
+            "snapshot": "flow_001800.vtu",
+            "n_pressure_peaks": 10,
+            "L_cell_mean_mm": 104.77159423828125,
+            "L_cell_over_De": 0.7281964231465199,
+            "mach_disk_s_mm": [
+              1016.494873046875,
+              1121.134033203125
+            ]
+          },
+          {
+            "snapshot": "flow_001999.vtu",
+            "n_pressure_peaks": 9,
+            "L_cell_mean_mm": 156.00872802734375,
+            "L_cell_over_De": 1.0843110535359322,
+            "mach_disk_s_mm": [
+              732.5635375976562,
+              1012.8866577148438,
+              1106.7010498046875,
+              1348.45361328125
+            ]
+          }
+        ]
+      }
+    },
+    "highaltitude": {
+      "p_back_pa": 30000.0,
+      "NPR": 100.0,
+      "final_vtu": "cfd/plume_runs/highaltitude/flow_rans.vtu",
+      "rans_history": "cfd/plume_runs/highaltitude/history_rans_s2.csv",
+      "rans_total_iterations": 3500,
+      "rans_iterations_in_last_stage": 2000,
+      "rans_final_rms_rho": -1.753420579,
+      "rans_final_rms_rhoe": 4.882296904,
+      "inlet_marker_massflow_kg_s": 5.351213713,
+      "downstream_outlet_marker_massflow_kg_s": -11.49184602,
+      "nozzle_massflows": {
+        "inlet_plane_kg_s": 5.349936245609501,
+        "exit_plane_kg_s": 5.409321850927963,
+        "exit_plane_abs_kg_s": 5.409321850927963
+      },
+      "nozzle_massflow_vs_phase2_euler_pct": 4.013418661846005,
+      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5961784566218677,
+      "centerline": {
+        "mach_max_plume": 4.750240802764893,
+        "mach_min_plume": 0.010294230654835701,
+        "p_back_ratio_at_1500": 1.5032614583333332,
+        "s_range_mm": [
+          350.0,
+          1550.0
+        ]
+      },
+      "stability": {
+        "monitor_file": "cfd/plume_runs/highaltitude/monitor_rans_s2.csv",
+        "n_samples_total": 10,
+        "n_samples_last_1000": 6,
+        "last_iteration": 1999,
+        "last_max_abs_dM": 4.579520628824913,
+        "last_max_rel_dp": 19.87611454664823,
+        "last_rms_dM": 1.0619272326062303,
+        "last_rms_rel_dp": 4.701591165420187,
+        "window_max_abs_dM": 5.38154995431909,
+        "window_max_rel_dp": 21.072448385309183,
+        "window_mean_abs_dM": 4.529733414204891,
+        "window_mean_rel_dp": 12.880921701420467,
+        "peak1_drift_mm": 0.0,
+        "first_spacing_drift_mm": 0.0,
+        "exit_mdot_last_kg_s": 5.409321850927963,
+        "exit_mdot_drift_kg_s": 0.007654671399225599,
+        "stabilized": false
+      },
+      "shock_features": {
+        "pressure_peaks": [
+          {
+            "s_mm": 586.4512329101562,
+            "p_pa": 78726.3125,
+            "p_over_pback": 2.6242104166666667
+          },
+          {
+            "s_mm": 681.9862060546875,
+            "p_pa": 129365.1640625,
+            "p_over_pback": 4.312172135416667
+          },
+          {
+            "s_mm": 940.7216186523438,
+            "p_pa": 47418.765625,
+            "p_over_pback": 1.5806255208333333
+          },
+          {
+            "s_mm": 1002.0618286132812,
+            "p_pa": 60842.12109375,
+            "p_over_pback": 2.028070703125
+          },
+          {
+            "s_mm": 1081.443359375,
+            "p_pa": 364118.6875,
+            "p_over_pback": 12.137289583333333
+          },
+          {
+            "s_mm": 1308.762939453125,
+            "p_pa": 154818.921875,
+            "p_over_pback": 5.160630729166667
+          },
+          {
+            "s_mm": 1409.7938232421875,
+            "p_pa": 105548.5,
+            "p_over_pback": 3.518283333333333
+          },
+          {
+            "s_mm": 1635.00830078125,
+            "p_pa": 148062.1875,
+            "p_over_pback": 4.93540625
+          }
+        ],
+        "mach_peaks": [
+          {
+            "s_mm": 566.7822875976562,
+            "mach": 4.087024211883545
+          },
+          {
+            "s_mm": 645.4581298828125,
+            "mach": 3.171628713607788
+          },
+          {
+            "s_mm": 929.8969116210938,
+            "mach": 4.750240802764893
+          },
+          {
+            "s_mm": 1048.968994140625,
+            "mach": 1.5979808568954468
+          },
+          {
+            "s_mm": 1178.8660888671875,
+            "mach": 1.9232714176177979
+          },
+          {
+            "s_mm": 1330.412353515625,
+            "mach": 0.36274784803390503
+          },
+          {
+            "s_mm": 1442.26806640625,
+            "mach": 2.400986433029175
+          },
+          {
+            "s_mm": 1587.2628173828125,
+            "mach": 0.8297925591468811
+          }
+        ],
+        "cell_spacings_mm": [
+          95.53497314453125,
+          258.73541259765625,
+          61.3402099609375,
+          79.38153076171875,
+          227.319580078125,
+          101.0308837890625,
+          225.2144775390625
+        ],
+        "subsonic_pockets": [
+          {
+            "s_start_mm": 937.1134033203125,
+            "s_end_mm": 955.1546630859375,
+            "mach_min": 0.010294230654835701,
+            "s_mach_min_mm": 947.9381713867188
+          },
+          {
+            "s_start_mm": 955.1546630859375,
+            "s_end_mm": 1009.2783203125,
+            "mach_min": 0.06561718881130219,
+            "s_mach_min_mm": 980.412353515625
+          },
+          {
+            "s_start_mm": 1269.0721435546875,
+            "s_end_mm": 1406.185546875,
+            "mach_min": 0.016387222334742546,
+            "s_mach_min_mm": 1362.8865966796875
+          },
+          {
+            "s_start_mm": 1532.1361083984375,
+            "s_end_mm": 1700.0,
+            "mach_min": 0.05294319614768028,
+            "s_mach_min_mm": 1665.00390625
+          }
+        ],
+        "L_cell_mean_mm": 144.46234130859375,
+        "L_cell_over_De": 1.004059936141098,
+        "mach_disk_s_mm": [
+          937.1134033203125,
+          955.1546630859375,
+          1269.0721435546875,
+          1532.1361083984375
+        ],
+        "window_snapshots": [
+          {
+            "snapshot": "flow_001000.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 156.73038330078126,
+            "L_cell_over_De": 1.0893267907945146,
+            "mach_disk_s_mm": [
+              1085.051513671875,
+              1110.3092041015625,
+              1258.247314453125,
+              1326.80419921875
+            ]
+          },
+          {
+            "snapshot": "flow_001200.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 148.07059326171876,
+            "L_cell_over_De": 1.0291384527483889,
+            "mach_disk_s_mm": [
+              1074.226806640625,
+              1207.73193359375,
+              1269.0721435546875,
+              1587.2628173828125
+            ]
+          },
+          {
+            "snapshot": "flow_001400.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 153.84376220703126,
+            "L_cell_over_De": 1.0692638417601854,
+            "mach_disk_s_mm": [
+              951.54638671875,
+              1153.608154296875,
+              1373.7113037109375
+            ]
+          },
+          {
+            "snapshot": "flow_001600.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 143.74068603515624,
+            "L_cell_over_De": 0.9990441988825157,
+            "mach_disk_s_mm": [
+              962.37109375,
+              1532.1361083984375
+            ]
+          },
+          {
+            "snapshot": "flow_001800.vtu",
+            "n_pressure_peaks": 7,
+            "L_cell_mean_mm": 162.50355224609376,
+            "L_cell_over_De": 1.129452179806311,
+            "mach_disk_s_mm": [
+              919.0721435546875,
+              1106.7010498046875,
+              1146.3917236328125
+            ]
+          },
+          {
+            "snapshot": "flow_001999.vtu",
+            "n_pressure_peaks": 8,
+            "L_cell_mean_mm": 144.46234130859375,
+            "L_cell_over_De": 1.004059936141098,
+            "mach_disk_s_mm": [
+              937.1134033203125,
+              955.1546630859375,
+              1269.0721435546875,
+              1532.1361083984375
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "figures": [
+    "analysis/figures/phase2b_plume_sealevel_hero.png",
+    "analysis/figures/phase2b_plume_altitude_sweep.png",
+    "analysis/figures/phase2b_plume_centerline.png"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "path": "cfd/meshes/tca_plume.su2",
+  "nodes": 55284,
+  "elements": 54574,
+  "blocks": {
+    "A_internal": {
+      "cells": 13440,
+      "nx": 240,
+      "nr": 56
+    },
+    "B_external_upstream": {
+      "cells": 1240,
+      "nx": 20,
+      "nr": 62
+    },
+    "C_plume": {
+      "cells": 39894,
+      "nx": 327,
+      "nr": 122
+    }
+  },
+  "markers": {
+    "inlet": 56,
+    "wall_nozzle": 240,
+    "symmetry": 567,
+    "wall_lip": 24,
+    "farfield_left": 62,
+    "farfield_top": 347,
+    "outlet": 122
+  },
+  "min_quad_area_m2": 4.325062192070406e-10,
+  "max_quad_area_m2": 0.0011297124683963267,
+  "r_exit_mm": 71.93910249213091,
+  "r_lip_exit_mm": 76.93910249213091,
+  "s_lip_start_mm": 445.0,
+  "s_end_mm": 1700.0,
+  "r_end_mm": 500.0,
+  "first_cell_wall_exit_mm": 0.0015796558915184278,
+  "first_cell_wall_throat_mm": 0.000687401561226153,
+  "exit_core_radial_spacing_max_mm": 1.5732066546333723,
+  "plume_axial_spacing_488_to_1500_mm": [
+    2.8098521544256982,
+    3.608247422680506
+  ],
+  "plume_core_radial_spacing_mm": [
+    0.02776136286864528,
+    2.002174910995336
+  ],
+  "axial_block_c": {
+    "n_cells_seg1_488_to_800": 111,
+    "spacing_seg1_mm": 2.809852154425727,
+    "n_cells_seg2_800_to_1500": 194,
+    "spacing_seg2_mm": 3.6082474226804124,
+    "n_cells_seg3_1500_to_1700": 22,
+    "growth_seg3": 1.0801428197906695
+  },
+  "outer_radial_growth": [
+    1.3880681434321371,
+    1.2010090042430877
+  ],
+  "outer_radial_cells": 62,
+  "n_cells_lip_base": 4
+}

@@ -1,12 +1,10 @@
 # Regeneratively Cooled LOX/Methane Thrust Chamber Assembly
 
-*A locked 13.8 kN sea-level rocket chamber with a 60-channel GRCop-42 liner, LPBF Inconel 625 jacket, Rao bell nozzle, and supported 316L coolant transfer line: design basis, drawing package, and hot-gas CFD*
+*A 13.8 kN sea-level rocket chamber with a 60-channel GRCop-42 liner, LPBF Inconel 625 jacket, Rao bell nozzle, and supported 316L coolant transfer line: design basis, drawing package, and hot-gas CFD*
 
-| Document status | Configuration | Drawings | Hot-gas CFD | Thermal / structural analysis | Experimental validation |
-|---|---|---|---|---|---|
-| **Locked** | Locked 2026-12-23 | Released, 5 sheets | Working results | Deferred | Not yet performed |
+## Abstract
 
-**Abstract.** This report documents a regeneratively cooled thrust chamber assembly for a pump-fed or pressure-fed liquid oxygen / liquid methane engine sized for 30 bar chamber pressure and 13.84 kN sea-level thrust. The hot-gas wall is a laser powder-bed fused GRCop-42 copper-alloy liner built from 60 longitudinal, self-supporting teardrop cooling channels; a 4 mm Inconel 625 structural jacket carries the pressure loads, manifolds, thrust-vector-control ring, sensor bosses, and port interfaces. An external 316L coolant transfer line with a five-convolution bellows and a P-clamp support routes methane from the forward outlet port to the injector. The mated assembly is 652 mm long and has a calculated mass of 22.39 kg. The geometry is locked, checked for watertightness, interference, and mass consistency, and released as a five-sheet engineering drawing package. Axisymmetric hot-gas CFD has been run for the design point and two off-design back pressures; the thermal and structural analyses are defined but deferred. The project is solution-verified and not yet test-validated.
+This report documents a regeneratively cooled thrust chamber assembly for a pump-fed or pressure-fed liquid oxygen / liquid methane engine sized for 30 bar chamber pressure and 13.84 kN sea-level thrust. The hot-gas wall is a laser powder-bed fused GRCop-42 copper-alloy liner built from 60 longitudinal, self-supporting teardrop cooling channels; a 4 mm Inconel 625 structural jacket carries the pressure loads, manifolds, thrust-vector-control ring, sensor bosses, and port interfaces. An external 316L coolant transfer line with a five-convolution bellows and a P-clamp support routes methane from the forward outlet port to the injector. The mated assembly is 652 mm long and has a calculated mass of 22.39 kg. The geometry is locked, checked for watertightness, interference, and mass consistency, and released as a five-sheet engineering drawing package. Axisymmetric hot-gas CFD has been run for the design point and two off-design back pressures; the thermal and structural analyses are defined but deferred. The project is solution-verified and not yet test-validated.
 
 ## Visual Summary
 
@@ -39,7 +37,7 @@
   </tr>
 </table>
 
-**Hot-gas CFD at a glance (working results).** Axisymmetric Euler and Reynolds-averaged Navier-Stokes results are shown in full in the hot-gas CFD section.
+**Hot-gas CFD at a glance (working results).** Axisymmetric Euler and Reynolds-averaged Navier-Stokes results for the thrust chamber are shown in full in the hot-gas CFD section. Section 5.6 adds the Phase 2B external plume study of the exhaust into ambient air at three back pressures (overexpanded, sea level, high altitude).
 
 <table>
   <tr>
@@ -215,6 +213,37 @@ The clamped gas-side wall heat load is 2,082 kW (2,129 kW raw before clamping th
 - Wall resolution is adequate (throat y-plus 0.70), grid convergence is within 1.2 percent, and the density residual floor remains the single flagged convergence item.
 - The predicted 2,082 kW wall heat load exceeds the 1.0 to 1.6 MW screening range; coolant-side pressure drop, wall temperature, and line sizing must be assessed in the thermal analysis.
 
+### 5.6 External plume and shock-cell study (Phase 2B)
+
+**Status: partial, flagged.** The multi-block plume mesh, the three back-pressure cases and the steady nozzle mass flow are delivered. The steady RANS plume keeps a jittering shock-cell pattern, so the centerline has not settled to a time-independent state and the shock-cell locations below carry that flag. This is an add-on to the locked Phase 2 delivery; it does not change the Phase 2 Euler fields, the Phase 2 RANS solution or `analysis/results/phase2_cht_wall_bc.csv`.
+
+**Method.** SU2 8.4.0 axisymmetric compressible RANS with the SST-2003m closure, Roe upwind with MUSCL and the Venkatakrishnan limiter (0.05), implicit Euler time integration and FGMRES/ILU(1). The gas is a single-species exhaust gas with gamma = 1.22 and R = 356 J/(kg K) everywhere, including the ambient co-flow; there is no ambient gamma = 1.4 species mixing and no afterburning. Inlet total conditions are 30 bar and 3550 K. Ambient co-flow is Mach 0.04 at 300 K with static pressure equal to p_back. The nozzle wall is isothermal at 800 K; the 5.0 mm blunt lip (outer surface from s = 445 mm, base at s = 488.11 mm) is adiabatic.
+
+- **Mesh.** Three conformal structured blocks in one quad mesh: 55,284 nodes and 54,574 cells (A internal nozzle 240 x 56, B external upstream 20 x 62, C plume 327 x 122). The internal block keeps the locked Rev A.1 contour from s = 0 to 488.11 mm (r_exit = 71.94 mm). The external domain reaches s = 1700 mm and r = 500 mm; the plume core has axial spacing 2.81 to 3.61 mm from s = 488 to 1500 mm and radial spacing at most 2.0 mm to r = 140 mm (exit core 1.57 mm).
+- **Cases.** Overexpanded p_back = 150.0 kPa (NPR 20.0), sea-level p_back = 101.325 kPa (NPR 29.6) and high-altitude underexpanded p_back = 30.0 kPa (NPR 100.0); downstream outlet plane at p_back.
+- **Boundary conditions.** Ambient entrainment at the s = 445 mm outer face and the r = 500 mm top boundary is set as total-condition inlets at the ambient total pressure (matching M = 0.04) rather than `MARKER_FAR`: with warm plume gas reaching the r = 500 mm boundary, the characteristic far-field condition produced spurious supersonic inflow and diverged.
+- **Initialization and solver path.** A steady free-jet Euler stage on this mesh is unsteady in the inviscid shear layer (it diverged after about 1500 to 2000 iterations), so the RANS internal nozzle block is initialized from the verified Phase 2 fine RANS solution mapped in normalized radius with energy recomputed for gamma = 1.22, and the external blocks start as ambient co-flow. 3,500 RANS iterations per case: 1,500 at fixed CFL 1.0 and 2,000 at fixed CFL 1.5.
+
+| Case | p_back (kPa) | NPR | Inlet marker mdot (kg/s) | Exit-plane mdot (kg/s) | Final rms[Rho] | Pressure peaks | L_cell / D_e | Mach-disk / subsonic pocket starts (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---|
+| Overexpanded | 150.0 | 20.0 | 5.351 | 5.430 | -1.27 | 8 | 0.78 | 836, 934, 1107, 1269 |
+| Sea level | 101.325 | 29.6 | 5.351 | 5.420 | -1.54 | 9 | 1.08 | 733, 1013, 1107, 1348 |
+| High altitude | 30.0 | 100.0 | 5.351 | 5.409 | -1.75 | 8 | 1.00 | 937, 955, 1269, 1532 |
+
+The inlet marker mass flow is 5.351 kg/s in all three cases: +2.9 percent on the Phase 2 Euler 5.2006 kg/s, +0.6 percent on the Phase 2 RANS boundary-flux value 5.3195 kg/s, and -0.2 percent on the one-dimensional choked value 5.360 kg/s for gamma = 1.22 (the gamma change from 1.14 to 1.22 raises the one-dimensional choked flow from 5.230 to 5.360 kg/s). The exit-plane nodal integral is 5.41 to 5.43 kg/s, about 1.3 percent above the boundary-flux marker. The centerline pressure peaks in the final snapshot are the shock-cell peaks (prominence 5 percent of p_back, minimum spacing 0.35 D_e); L_cell / D_e is the mean of the first five cell spacings against D_e = 143.878 mm; across the final six snapshots (200-iteration spacing) the identified spacing varies between 0.67 and 1.08 (overexpanded), 0.73 and 1.08 (sea level) and 1.00 and 1.13 (high altitude).
+
+**Flagged item.** Over the final 1,000 iterations the boundary-flux nozzle mass flow is stable (drift 0.008 to 0.017 kg/s), but the centerline does not settle: the maximum change between successive 200-iteration snapshots is 3.2 to 5.4 in Mach number and 9.5 to 21 in p/p_back. The density residual floors at -1.27, -1.54 and -1.75. A first-order run at CFL 1.0 lowered the residual to -2.17 over 1,200 iterations but diffused the shock cells and was also still drifting, so the second-order stage-2 fields are delivered. A steady plume solution would need a longer external domain, a time-accurate (URANS) run, or a dissipation-controlled startup; the shock-cell spacing and Mach-disk locations are therefore reported as snapshot values with the spread above.
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="analysis/figures/phase2b_plume_sealevel_hero.png" alt="Sea-level plume: mirrored Mach number, static temperature and numerical schlieren" width="100%"/><br/><em>Figure 5.9: sea-level exhaust plume mirrored about r = 0; Mach number, static temperature and numerical schlieren.</em></td>
+    <td width="50%" align="center"><img src="analysis/figures/phase2b_plume_centerline.png" alt="Plume centerline Mach number and static pressure ratio for the three back pressures" width="100%"/><br/><em>Figure 5.10: plume centerline Mach number and p/p_back from the nozzle exit for the three back pressures.</em></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="analysis/figures/phase2b_plume_altitude_sweep.png" alt="Mirrored altitude sweep: Mach number on the top half and numerical schlieren on the bottom half for the three back pressures" width="88%"/><br/><em>Figure 5.11: altitude sweep, top half Mach number and bottom half numerical schlieren, with shock-cell peaks and Mach disks marked.</em></td>
+  </tr>
+</table>
+
 ## 6. Thermal and Structural Analyses (Basis and Status)
 
 **Status: deferred.** The thermal and structural cases below are defined from the locked design basis; no solution has been executed, and no wall temperature, pressure drop, stress, fatigue life, or modal frequency is claimed.
@@ -253,7 +282,7 @@ The clamped gas-side wall heat load is 2,082 kW (2,129 kW raw before clamping th
 ## 7. Limitations, Risks and Next Steps
 
 - **No test data.** Hot-fire, cold-flow, proof-pressure, vibration, and thermal tests have not been performed; all reported numbers are computed or closed-form estimates.
-- **Hot-gas CFD is working, not final.** The density residual floor needs review, the turbulent heat transfer coefficient is 36.8 percent below the modified Bartz estimate, and the integrated 2,082 kW heat load exceeds the screening range. There is no experimental validation.
+- **Hot-gas CFD is working, not final.** The density residual floor needs review, the turbulent heat transfer coefficient is 36.8 percent below the modified Bartz estimate, and the integrated 2,082 kW heat load exceeds the screening range. The Phase 2B external plume study adds a flagged item: the nozzle mass flow is steady, but the steady RANS shock-cell pattern on the plume centerline has not settled (3.2 to 5.4 Mach change between snapshots), so the shock-cell spacing and Mach-disk locations are snapshot values. There is no experimental validation.
 - **Thermal analysis is deferred.** No wall temperature, coolant pressure drop, or coking margin exists yet; the 18 mm transfer-line bore implies 87 to 151 m/s bulk coolant velocity at hot density, so the 24 mm bore fallback should be evaluated if pressure drop or phase margin is short.
 - **Structural analysis is deferred.** The closed-form throat bending check excludes thermal gradient, stress concentration, and biaxial constraint and is a sanity check only. Bolted-joint thermal preload and lug margins are pending.
 - **Multi-material printing.** The GRCop-42 to Inconel 625 interface is assumed perfectly bonded. Process qualification, residual stress, anisotropy, hot isostatic pressing distortion, and internal powder removal require qualification builds, CT inspection, and mechanical testing.
@@ -265,7 +294,8 @@ The clamped gas-side wall heat load is 2,082 kW (2,129 kW raw before clamping th
 1. Review the flagged density residual floor; carry the delivered wall heat-load profile into the one-dimensional coolant march and the 30 deg sector conjugate heat-transfer model.
 2. Execute the coolant march and conjugate heat-transfer analysis to close wall temperature, pressure drop, and outlet state; re-check transfer-line bore choice against the velocity finding.
 3. Execute the quarter-sector thermo-structural and cold proof cases, the full assembly joint and lug check, and the modal analysis.
-4. Qualify the LPBF GRCop-42 and Inconel 625 processes, depowdering, and CT acceptance, then plan cold proof and hot-fire testing to move the design from solution verification to validation.
+4. Resolve the flagged Phase 2B plume centerline unsteadiness before using the shock-cell spacing or Mach-disk locations for design: options are a longer external domain, a URANS plume run, or a dissipation-controlled startup with a settled steady state.
+5. Qualify the LPBF GRCop-42 and Inconel 625 processes, depowdering, and CT acceptance, then plan cold proof and hot-fire testing to move the design from solution verification to validation.
 
 ## 8. References
 
@@ -301,6 +331,8 @@ The clamped gas-side wall heat load is 2,082 kW (2,129 kW raw before clamping th
 | Studio render set | `renders/tca_revA1_obsidian_neon/masters/`, `social/`, `square/`, `checks/` | 2400 x 3000 masters, 1080 x 1350 and 1080 x 1080 social outputs, 64-sample inspection passes |
 | Hot-gas CFD data | `analysis/results/phase2_cfd_tables.md`, `phase2_cfd_validation.json`, `phase2_cht_wall_bc.csv`, `analysis/results/cfd_*.json` | Gate summary, case tables, wall heat-load profile, raw case data |
 | Hot-gas CFD figures | `analysis/figures/phase2_*.png` | Eight plots reproduced in Section 5 |
+| Plume study (Phase 2B) data | `analysis/results/phase2b_plume_validation.json`, `phase2b_plume_tables.md`, `plume_mesh_info.json`, `cfd/plume_runs/` | Partial, flagged: mass flow confirmed, centerline unsteady; mesh, cases, monitor and shock-feature data |
+| Plume study (Phase 2B) figures | `analysis/figures/phase2b_plume_sealevel_hero.png`, `phase2b_plume_altitude_sweep.png`, `phase2b_plume_centerline.png` | Three plots reproduced in Section 5.6 |
 | Verification records | `analysis/results/cad_verification.json`, `phase1_lock.json`, `assembly_pairwise.json`, `channel_plot_crosscheck.json`, `build/drawings/qa_final.json` | CAD checks, configuration freeze, interference matrix, channel cross-check, drawing gate |
 | Analysis and build scripts | `src/`, `scripts/`, `cfd/` | Parametric design source, drawing and render builders, CFD cases and post-processing |
 
