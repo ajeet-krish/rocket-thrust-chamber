@@ -1,0 +1,204 @@
+{
+  "label": "medium",
+  "run_dir": "cfd/runs/rans_medium",
+  "mesh": "200x80",
+  "prandtl_turb": 0.9,
+  "turbulence_settings": {
+    "turbulence_model": "SST-2003m",
+    "frestream_turbulence_intensity": 0.05,
+    "freestream_turb2lam_viscosity_ratio": 10.0,
+    "prandtl_turb": 0.9,
+    "wall_bc": "( wall, 800.0 )",
+    "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+    "mach_number": "0.15",
+    "cfl_number": "1.0",
+    "cfl_adapt": "YES",
+    "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+    "linear_solver": "FGMRES",
+    "linear_solver_prec": "ILU",
+    "linear_solver_iter": "10",
+    "newton_krylov": "NO",
+    "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_medium.su2",
+    "iter": "12000"
+  },
+  "mass_in_kg_s": 5.299784824499545,
+  "mass_out_kg_s": 5.32092754313884,
+  "mass_imbalance": 0.0010751983932152185,
+  "mass_imbalance_metric": "SU2 MARKER_ANALYZE boundary flux",
+  "mass_imbalance_nodal": 0.003989354160485459,
+  "marker_massflow": {
+    "label": "medium",
+    "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+    "inlet_massflow_kg_s": 5.332722813,
+    "outlet_massflow_kg_s": -5.338456548,
+    "inlet_abs_kg_s": 5.332722813,
+    "outlet_abs_kg_s": 5.338456548,
+    "mass_imbalance": 0.0010751983932152185,
+    "returncode": 0,
+    "elapsed_s": 0.68
+  },
+  "thrust_n": 13471.085722417602,
+  "p_exit_pa": 105965.546893994,
+  "m_exit": 2.6523274681193043,
+  "throat": {
+    "s_mm": 366.78743859050627,
+    "q_w_w_m2": 23863389.679481246,
+    "h_g_cfd_w_m2k": 8777.95712457385,
+    "bartz_hg_w_m2k": 14050.995184096913,
+    "y_plus": 1.5304353906550923,
+    "t_aw_k": 3518.532828460374
+  },
+  "y_plus_max": 3.743892192840576,
+  "y_plus_max_s_ge_10mm": 1.5777411460876465,
+  "s_at_y_plus_max_mm": 0.0,
+  "Q_raw_kw": 2062.112555805949,
+  "clamp": {
+    "value_w_m2k": 6636.117122422715,
+    "window_mm": [
+      15.0,
+      25.0
+    ],
+    "cut_mm": 15.0,
+    "Q_clamped_kw": 2014.4141233869418,
+    "Q_bartz_kw": 2428.333916960758,
+    "zones": {
+      "barrel": {
+        "s_mm": [
+          0.0,
+          313.0
+        ],
+        "Q_clamped_kw": 1442.1023095924186,
+        "Q_bartz_kw": 1517.8145429575654,
+        "pct_clamped": 71.58916792976686,
+        "pct_bartz": 62.504358743925316
+      },
+      "convergent_throat": {
+        "s_mm": [
+          313.0,
+          380.0
+        ],
+        "Q_clamped_kw": 278.2938721551186,
+        "Q_bartz_kw": 429.5538532253349,
+        "pct_clamped": 13.815127134196631,
+        "pct_bartz": 17.689241591739318
+      },
+      "bell": {
+        "s_mm": [
+          380.0,
+          488.1064108587443
+        ],
+        "Q_clamped_kw": 294.01790569525775,
+        "Q_bartz_kw": 480.9658076841519,
+        "pct_clamped": 14.595703151689078,
+        "pct_bartz": 19.80641147927945
+      }
+    }
+  },
+  "residuals": {
+    "n_iterations": 20000,
+    "last_iteration": 19999,
+    "window": 1000,
+    "rms[Rho]": {
+      "initial": -0.9886679922,
+      "final": -6.425391972,
+      "drop_decades": 5.4367239798,
+      "window_min": -6.45704676,
+      "window_max": -6.386970273,
+      "window_range": 0.07007648699999969,
+      "window_endpoint_change": -0.005245094000000172
+    },
+    "rms[RhoE]": {
+      "initial": 6.69489638,
+      "final": 0.432102214,
+      "drop_decades": 6.262794166,
+      "window_min": 0.3669081232,
+      "window_max": 0.5086885764,
+      "window_range": 0.1417804532,
+      "window_endpoint_change": -0.016449690399999994
+    },
+    "rms[RhoU]": {
+      "initial": 1.633492205,
+      "final": -3.317770157,
+      "drop_decades": 4.951262362,
+      "window_min": -3.328298027,
+      "window_max": -3.251745802,
+      "window_range": 0.07655222500000036,
+      "window_endpoint_change": -0.02735090299999987
+    },
+    "rms[RhoV]": {
+      "initial": -32.0,
+      "final": -3.912727907,
+      "drop_decades": -28.087272093,
+      "window_min": -3.92229456,
+      "window_max": -3.832992393,
+      "window_range": 0.08930216700000004,
+      "window_endpoint_change": -0.07095814499999964
+    },
+    "rms[k]": {
+      "initial": 1.82002919,
+      "final": -2.228803709,
+      "drop_decades": 4.048832899000001,
+      "window_min": -2.229721642,
+      "window_max": -2.200484757,
+      "window_range": 0.02923688499999999,
+      "window_endpoint_change": -0.02831895200000023
+    },
+    "rms[w]": {
+      "initial": 5.261213702,
+      "final": 1.83391656,
+      "drop_decades": 3.427297142,
+      "window_min": 1.778254817,
+      "window_max": 1.89393488,
+      "window_range": 0.11568006299999989,
+      "window_endpoint_change": -0.01705218899999994
+    },
+    "cfl_final": 0.5,
+    "cfl_min_window": 0.5,
+    "cfl_max_window": 0.5
+  },
+  "monitor_summary": {
+    "window": 1000,
+    "last_iteration": 19999,
+    "n_samples_window": 11,
+    "h_g_throat_w_m2k": {
+      "final": 8777.95712457385,
+      "window_min": 8777.937260909892,
+      "window_max": 8777.96448148643,
+      "window_mean": 8777.95111740896,
+      "window_range_pct": 0.0003101017102241988
+    },
+    "Q_clamped_kw": {
+      "final": 2014.6425490588642,
+      "window_min": 2014.6416703795503,
+      "window_max": 2014.642726345896,
+      "window_mean": 2014.6421879550323,
+      "window_range_pct": 5.2414585186185265e-05
+    },
+    "mass_imbalance": {
+      "final": 0.003989354160485459,
+      "window_min": 0.003988840595977988,
+      "window_max": 0.00399120945588064,
+      "window_mean": 0.003989899779872077,
+      "window_range_pct": 0.0593714136531142
+    },
+    "Q_raw_kw": {
+      "final": 2062.112555805949,
+      "window_min": 2062.111171976374,
+      "window_max": 2062.112555805949,
+      "window_mean": 2062.1118833509727,
+      "window_range_pct": 6.710739538947906e-05
+    }
+  },
+  "n_monitor_samples": 200,
+  "gates": {
+    "residual_drop_or_floor": false,
+    "residual_six_decade_drop": false,
+    "residual_clean_floor": false,
+    "mass_imbalance_below_0p10pct": false,
+    "h_g_throat_window_variation_lt_0p5pct": true,
+    "Q_total_window_variation_lt_0p5pct": true,
+    "y_plus_throat_le_0p8": false,
+    "y_plus_le_1p0_for_s_ge_10mm": false
+  },
+  "profile_csv": "analysis/results/rans_medium_wall.csv"
+}

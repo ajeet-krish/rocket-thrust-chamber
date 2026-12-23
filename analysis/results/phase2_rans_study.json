@@ -1,0 +1,423 @@
+{
+  "cases": {
+    "coarse": {
+      "label": "coarse",
+      "run_dir": "cfd/runs/rans_coarse",
+      "mesh": "160x56",
+      "prandtl_turb": 0.9,
+      "mass_in_kg_s": 5.303697714562509,
+      "mass_out_kg_s": 5.349728985718412,
+      "mass_imbalance": 0.004223449734287936,
+      "mass_imbalance_metric": "SU2 MARKER_ANALYZE boundary flux",
+      "mass_imbalance_nodal": 0.008679090256126966,
+      "marker_massflow": {
+        "label": "coarse",
+        "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+        "inlet_massflow_kg_s": 5.354859516,
+        "outlet_massflow_kg_s": -5.377475496,
+        "inlet_abs_kg_s": 5.354859516,
+        "outlet_abs_kg_s": 5.377475496,
+        "mass_imbalance": 0.004223449734287936,
+        "returncode": 0,
+        "elapsed_s": 1.26
+      },
+      "thrust_n": 13543.28794106086,
+      "p_exit_pa": 106691.04537356645,
+      "m_exit": 2.649771320115606,
+      "throat": {
+        "s_mm": 366.78743859050627,
+        "q_w_w_m2": 23111584.962517373,
+        "h_g_cfd_w_m2k": 8501.036178359467,
+        "bartz_hg_w_m2k": 14050.995184096913,
+        "y_plus": 5.405232087572182,
+        "t_aw_k": 3518.637072506566
+      },
+      "y_plus_max": 8.996363639831543,
+      "y_plus_max_s_ge_10mm": 5.51115083694458,
+      "s_at_y_plus_max_mm": 0.0,
+      "Q_raw_kw": 1986.9392074254486,
+      "clamp": {
+        "value_w_m2k": 6416.1790700127785,
+        "window_mm": [
+          15.0,
+          25.0
+        ],
+        "cut_mm": 15.0,
+        "Q_clamped_kw": 1938.8926519880802,
+        "Q_bartz_kw": 2428.3790554979773,
+        "zones": {
+          "barrel": {
+            "s_mm": [
+              0.0,
+              313.0
+            ],
+            "Q_clamped_kw": 1395.8884710651034,
+            "Q_bartz_kw": 1517.8132223601945,
+            "pct_clamped": 71.9941080613103,
+            "pct_bartz": 62.50314253550268
+          },
+          "convergent_throat": {
+            "s_mm": [
+              313.0,
+              380.0
+            ],
+            "Q_clamped_kw": 263.4240061828802,
+            "Q_bartz_kw": 429.58256837077056,
+            "pct_clamped": 13.586312058729678,
+            "pct_bartz": 17.690095267383118
+          },
+          "bell": {
+            "s_mm": [
+              380.0,
+              488.1064108587443
+            ],
+            "Q_clamped_kw": 279.58021462246563,
+            "Q_bartz_kw": 480.9838327641578,
+            "pct_clamped": 14.419581936926358,
+            "pct_bartz": 19.806785587084736
+          }
+        }
+      },
+      "n_monitor_samples": 160,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "profile_csv": "analysis/results/rans_coarse_wall.csv"
+    },
+    "medium": {
+      "label": "medium",
+      "run_dir": "cfd/runs/rans_medium",
+      "mesh": "200x80",
+      "prandtl_turb": 0.9,
+      "mass_in_kg_s": 5.299784824499545,
+      "mass_out_kg_s": 5.32092754313884,
+      "mass_imbalance": 0.0010751983932152185,
+      "mass_imbalance_metric": "SU2 MARKER_ANALYZE boundary flux",
+      "mass_imbalance_nodal": 0.003989354160485459,
+      "marker_massflow": {
+        "label": "medium",
+        "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+        "inlet_massflow_kg_s": 5.332722813,
+        "outlet_massflow_kg_s": -5.338456548,
+        "inlet_abs_kg_s": 5.332722813,
+        "outlet_abs_kg_s": 5.338456548,
+        "mass_imbalance": 0.0010751983932152185,
+        "returncode": 0,
+        "elapsed_s": 0.68
+      },
+      "thrust_n": 13471.085722417602,
+      "p_exit_pa": 105965.546893994,
+      "m_exit": 2.6523274681193043,
+      "throat": {
+        "s_mm": 366.78743859050627,
+        "q_w_w_m2": 23863389.679481246,
+        "h_g_cfd_w_m2k": 8777.95712457385,
+        "bartz_hg_w_m2k": 14050.995184096913,
+        "y_plus": 1.5304353906550923,
+        "t_aw_k": 3518.532828460374
+      },
+      "y_plus_max": 3.743892192840576,
+      "y_plus_max_s_ge_10mm": 1.5777411460876465,
+      "s_at_y_plus_max_mm": 0.0,
+      "Q_raw_kw": 2062.112555805949,
+      "clamp": {
+        "value_w_m2k": 6636.117122422715,
+        "window_mm": [
+          15.0,
+          25.0
+        ],
+        "cut_mm": 15.0,
+        "Q_clamped_kw": 2014.4141233869418,
+        "Q_bartz_kw": 2428.333916960758,
+        "zones": {
+          "barrel": {
+            "s_mm": [
+              0.0,
+              313.0
+            ],
+            "Q_clamped_kw": 1442.1023095924186,
+            "Q_bartz_kw": 1517.8145429575654,
+            "pct_clamped": 71.58916792976686,
+            "pct_bartz": 62.504358743925316
+          },
+          "convergent_throat": {
+            "s_mm": [
+              313.0,
+              380.0
+            ],
+            "Q_clamped_kw": 278.2938721551186,
+            "Q_bartz_kw": 429.5538532253349,
+            "pct_clamped": 13.815127134196631,
+            "pct_bartz": 17.689241591739318
+          },
+          "bell": {
+            "s_mm": [
+              380.0,
+              488.1064108587443
+            ],
+            "Q_clamped_kw": 294.01790569525775,
+            "Q_bartz_kw": 480.9658076841519,
+            "pct_clamped": 14.595703151689078,
+            "pct_bartz": 19.80641147927945
+          }
+        }
+      },
+      "n_monitor_samples": 200,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "profile_csv": "analysis/results/rans_medium_wall.csv"
+    },
+    "fine": {
+      "label": "fine",
+      "run_dir": "cfd/runs/rans_fine",
+      "mesh": "240x100",
+      "prandtl_turb": 0.9,
+      "mass_in_kg_s": 5.295135576525496,
+      "mass_out_kg_s": 5.30927100737203,
+      "mass_imbalance": 0.0005117439045440778,
+      "mass_imbalance_metric": "SU2 MARKER_ANALYZE boundary flux",
+      "mass_imbalance_nodal": 0.0026695125445322866,
+      "marker_massflow": {
+        "label": "fine",
+        "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+        "inlet_massflow_kg_s": 5.319504494,
+        "outlet_massflow_kg_s": -5.322226718,
+        "inlet_abs_kg_s": 5.319504494,
+        "outlet_abs_kg_s": 5.322226718,
+        "mass_imbalance": 0.0005117439045440778,
+        "returncode": 0,
+        "elapsed_s": 0.29
+      },
+      "thrust_n": 13437.796633484513,
+      "p_exit_pa": 105649.38636467954,
+      "m_exit": 2.653231333379247,
+      "throat": {
+        "s_mm": 366.78743859050627,
+        "q_w_w_m2": 24148962.054898527,
+        "h_g_cfd_w_m2k": 8881.851580340328,
+        "bartz_hg_w_m2k": 14050.995184096913,
+        "y_plus": 0.7021618266321714,
+        "t_aw_k": 3518.8994039465983
+      },
+      "y_plus_max": 1.911737322807312,
+      "y_plus_max_s_ge_10mm": 0.7229846119880676,
+      "s_at_y_plus_max_mm": 0.0,
+      "Q_raw_kw": 2080.710325529365,
+      "clamp": {
+        "value_w_m2k": 6749.089331917645,
+        "window_mm": [
+          15.0,
+          25.0
+        ],
+        "cut_mm": 15.0,
+        "Q_clamped_kw": 2034.1799079841246,
+        "Q_bartz_kw": 2428.311842213636,
+        "zones": {
+          "barrel": {
+            "s_mm": [
+              0.0,
+              313.0
+            ],
+            "Q_clamped_kw": 1454.400733531076,
+            "Q_bartz_kw": 1517.813396116197,
+            "pct_clamped": 71.49813680798711,
+            "pct_bartz": 62.504879716460415
+          },
+          "convergent_throat": {
+            "s_mm": [
+              313.0,
+              380.0
+            ],
+            "Q_clamped_kw": 282.3571859977591,
+            "Q_bartz_kw": 429.5435036799718,
+            "pct_clamped": 13.880639804252883,
+            "pct_bartz": 17.688976193782523
+          },
+          "bell": {
+            "s_mm": [
+              380.0,
+              488.1064108587443
+            ],
+            "Q_clamped_kw": 297.421889124941,
+            "Q_bartz_kw": 480.954956307735,
+            "pct_clamped": 14.62121850469394,
+            "pct_bartz": 19.80614466177042
+          }
+        }
+      },
+      "n_monitor_samples": 200,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": true,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": true,
+        "y_plus_le_1p0_for_s_ge_10mm": true
+      },
+      "profile_csv": "analysis/results/rans_fine_wall.csv"
+    },
+    "medium_prt085": {
+      "label": "medium_prt085",
+      "run_dir": "cfd/runs/rans_medium_prt085",
+      "mesh": "200x80",
+      "prandtl_turb": 0.85,
+      "mass_in_kg_s": 5.300602025567716,
+      "mass_out_kg_s": 5.322386007413103,
+      "mass_imbalance": 0.0011944538661947445,
+      "mass_imbalance_metric": "SU2 MARKER_ANALYZE boundary flux",
+      "mass_imbalance_nodal": 0.004109718432040421,
+      "marker_massflow": {
+        "label": "medium_prt085",
+        "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+        "inlet_massflow_kg_s": 5.333545464,
+        "outlet_massflow_kg_s": -5.339916138,
+        "inlet_abs_kg_s": 5.333545464,
+        "outlet_abs_kg_s": 5.339916138,
+        "mass_imbalance": 0.0011944538661947445,
+        "returncode": 0,
+        "elapsed_s": 0.79
+      },
+      "thrust_n": 13470.887590370263,
+      "p_exit_pa": 105938.8978273516,
+      "m_exit": 2.6526163520661012,
+      "throat": {
+        "s_mm": 366.78743859050627,
+        "q_w_w_m2": 24399698.156416517,
+        "h_g_cfd_w_m2k": 8975.232995828652,
+        "bartz_hg_w_m2k": 14050.995184096913,
+        "y_plus": 1.527535850450632,
+        "t_aw_k": 3518.532828460374
+      },
+      "y_plus_max": 3.7457456588745117,
+      "y_plus_max_s_ge_10mm": 1.5741567611694336,
+      "s_at_y_plus_max_mm": 0.0,
+      "Q_raw_kw": 2088.7023378927133,
+      "clamp": {
+        "value_w_m2k": 6711.322995082521,
+        "window_mm": [
+          15.0,
+          25.0
+        ],
+        "cut_mm": 15.0,
+        "Q_clamped_kw": 2040.305735212362,
+        "Q_bartz_kw": 2428.333916960758,
+        "zones": {
+          "barrel": {
+            "s_mm": [
+              0.0,
+              313.0
+            ],
+            "Q_clamped_kw": 1458.3129605539468,
+            "Q_bartz_kw": 1517.8145429575654,
+            "pct_clamped": 71.47521743363431,
+            "pct_bartz": 62.504358743925316
+          },
+          "convergent_throat": {
+            "s_mm": [
+              313.0,
+              380.0
+            ],
+            "Q_clamped_kw": 283.29103845108034,
+            "Q_bartz_kw": 429.5538532253349,
+            "pct_clamped": 13.884734702350599,
+            "pct_bartz": 17.689241591739318
+          },
+          "bell": {
+            "s_mm": [
+              380.0,
+              488.1064108587443
+            ],
+            "Q_clamped_kw": 298.7016978228041,
+            "Q_bartz_kw": 480.9658076841519,
+            "pct_clamped": 14.640045982702402,
+            "pct_bartz": 19.80641147927945
+          }
+        }
+      },
+      "n_monitor_samples": 50,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "profile_csv": "analysis/results/rans_medium_prt085_wall.csv"
+    }
+  },
+  "grid_convergence": {
+    "mesh_levels": {
+      "coarse": "160x56",
+      "medium": "200x80",
+      "fine": "240x100"
+    },
+    "throat_h_g_w_m2k": {
+      "coarse": 8501.036178359467,
+      "medium": 8777.95712457385,
+      "fine": 8881.851580340328
+    },
+    "Q_clamped_kw": {
+      "coarse": 1938.8926519880802,
+      "medium": 2014.4141233869418,
+      "fine": 2034.1799079841246
+    },
+    "mass_imbalance": {
+      "coarse": 0.004223449734287936,
+      "medium": 0.0010751983932152185,
+      "fine": 0.0005117439045440778
+    },
+    "throat_y_plus": {
+      "coarse": 5.405232087572182,
+      "medium": 1.5304353906550923,
+      "fine": 0.7021618266321714
+    },
+    "medium_to_fine_h_g_rel": 0.011835835410453998,
+    "medium_to_fine_Q_rel": 0.009812175345529018,
+    "coarse_to_medium_h_g_rel": 0.032574963851973976,
+    "coarse_to_medium_Q_rel": 0.03895082655629453,
+    "medium_to_fine_within_3pct": true
+  },
+  "pr_t_sensitivity": {
+    "mesh": "200x80",
+    "bartz_throat_w_m2k": 14050.995184096913,
+    "h_g_medium_prt090_w_m2k": 8777.95712457385,
+    "h_g_medium_prt085_w_m2k": 8975.232995828652,
+    "h_g_pr_t_rel_change": 0.022474007158514043,
+    "Q_prt090_kw": 2014.4141233869418,
+    "Q_prt085_kw": 2040.305735212362,
+    "Q_pr_t_rel_change": 0.012853172306937149,
+    "offset_vs_bartz_prt090": -0.37527861837794607,
+    "offset_vs_bartz_prt085": -0.3612386255752953,
+    "pr_t_contribution_to_bartz_offset": 0.01403999280265078,
+    "remaining_offset_at_prt085": -0.3612386255752953
+  },
+  "gates": {
+    "fine_mass_lt_0p10pct": true,
+    "fine_y_plus_throat_le_0p8": true,
+    "fine_y_plus_downstream_le_1p0": true,
+    "fine_residual_drop_or_floor": false,
+    "fine_h_g_stability_lt_0p5pct": true,
+    "fine_Q_stability_lt_0p5pct": true,
+    "medium_to_fine_lt_3pct": true
+  }
+}

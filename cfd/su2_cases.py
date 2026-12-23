@@ -128,6 +128,82 @@ MESH_FILENAME= {str(MESH / mesh)}
 """
 
 
+
+def rans_cfg_tuned(
+    mesh: str,
+    iters: int,
+    cfl: float = 1.0,
+    cfl_adapt_param: tuple = (0.5, 2.0, 0.2, 100.0, 0.05, 0),
+    cfl_adapt: bool = True,
+    cfl_reduction_turb: float = 1.0,
+    lin_iters: int = 20,
+    lin_error: float = 1e-6,
+    ilu_fill: int = 1,
+    prandtl_turb: float = 0.90,
+    restart: bool = False,
+    newton_krylov: bool = False,
+    output_freq: int = 100,
+    restart_freq: int = 1000,
+    volume_overwrite: bool = False,
+    wall_t: float = 800.0,
+    p_back: float = 101325.0,
+) -> str:
+    cp = ", ".join(str(v) for v in cfl_adapt_param)
+    return f"""% TCA Phase 2 axisymmetric RANS SST tuned convergence case
+SOLVER= RANS
+FLUID_MODEL= IDEAL_GAS
+KIND_TURB_MODEL= SST
+MATH_PROBLEM= DIRECT
+RESTART_SOL= {"YES" if restart else "NO"}
+{"SOLUTION_FILENAME= restart.dat" if restart else ""}
+AXISYMMETRIC= YES
+GAMMA_VALUE= {GAMMA}
+GAS_CONSTANT= {RGAS}
+SYSTEM_MEASUREMENTS= SI
+INIT_OPTION= TD_CONDITIONS
+FREESTREAM_PRESSURE= {P0}
+FREESTREAM_TEMPERATURE= {T0}
+FREESTREAM_OPTION= TEMPERATURE_FS
+MACH_NUMBER= 0.15
+MARKER_SYM= ( symmetry )
+MARKER_ISOTHERMAL= ( wall, {wall_t} )
+MARKER_INLET= ( inlet, {T0}, {P0}, 1.0, 0.0, 0.0 )
+MARKER_OUTLET= ( outlet, {p_back} )
+CONV_NUM_METHOD_FLOW= ROE
+MUSCL_FLOW= YES
+TIME_DISCRE_FLOW= EULER_IMPLICIT
+FREESTREAM_TURBULENCEINTENSITY= 0.05
+FREESTREAM_TURB2LAMVISCRATIO= 10.0
+PRANDTL_TURB= {prandtl_turb:.2f}
+CONV_NUM_METHOD_TURB= SCALAR_UPWIND
+MUSCL_TURB= NO
+TIME_DISCRE_TURB= EULER_IMPLICIT
+CFL_REDUCTION_TURB= {cfl_reduction_turb}
+ITER= {iters}
+CFL_NUMBER= {cfl}
+CFL_ADAPT= {"YES" if cfl_adapt else "NO"}
+CFL_ADAPT_PARAM= ( {cp} )
+CONV_FIELD= RMS_DENSITY
+CONV_RESIDUAL_MINVAL= -12.0
+CONV_STARTITER= 100
+LINEAR_SOLVER= FGMRES
+LINEAR_SOLVER_PREC= ILU
+LINEAR_SOLVER_ILU_FILL_IN= {ilu_fill}
+LINEAR_SOLVER_ERROR= {lin_error}
+LINEAR_SOLVER_ITER= {lin_iters}
+NEWTON_KRYLOV= {"YES" if newton_krylov else "NO"}
+MGLEVEL= 0
+HISTORY_OUTPUT= (ITER, RMS_RES, LINSOL, CFL_NUMBER)
+SCREEN_OUTPUT= (INNER_ITER, RMS_DENSITY, RMS_ENERGY, AVG_CFL, LINSOL_RESIDUAL, LINSOL_RESIDUAL_TURB)
+OUTPUT_FILES= (RESTART, PARAVIEW)
+OUTPUT_WRT_FREQ= {restart_freq}, {output_freq}
+WRT_RESTART_OVERWRITE= YES
+WRT_VOLUME_OVERWRITE= {"YES" if volume_overwrite else "NO"}
+VOLUME_FILENAME= flow
+SURFACE_FILENAME= surface
+MESH_FILENAME= {str(MESH / mesh)}
+"""
+
 def run_case(
     kind: str,
     name: str,

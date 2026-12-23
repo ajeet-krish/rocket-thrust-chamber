@@ -12,7 +12,7 @@ A regeneratively cooled thrust chamber assembly modeled in SolidCraft for a 30 b
   <img src="https://img.shields.io/badge/Phase_2-CFD_Working-6C757D?style=flat-square" />
 </p>
 
-**Document status:** Revision A.1 geometry is locked (`analysis/results/phase1_lock.json`, status `LOCKED`, all Phase 1 checks pass). The five-sheet drawing package is released at Revision A.1 with document status `Released`. Phase 2 hot-gas CFD is delivered with SU2 axisymmetric Euler/RANS (`analysis/results/phase2_cfd_validation.json`, `phase2_cfd_tables.md`, `analysis/figures/phase2_*.png`): mass conservation and off-design trends pass, and the modified Bartz comparison is reported at -37.5 percent, outside the 20 percent target. Phase 3 thermal/CHT and Phase 4 structural/modal work are deferred per `DESIGN_SPEC.md`. **Model credibility status:** geometry, mass, interference, STEP read-back, and drawing checks are solution-verified against the locked CAD and independent Gmsh OCC checks; no hot-fire, pressure-proof, modal, or thermal test data exist, so the project is not test-validated.
+**Document status:** Revision A.1 geometry is locked (`analysis/results/phase1_lock.json`, status `LOCKED`, all Phase 1 checks pass). The five-sheet drawing package is released at Revision A.1 with document status `Released`. Phase 2 hot-gas CFD is delivered with SU2 axisymmetric Euler/RANS (`analysis/results/phase2_cfd_validation.json`, `phase2_cfd_tables.md`, `phase2_cht_wall_bc.csv`, `analysis/figures/phase2_*.png`): mass conservation, off-design trends, fine-mesh wall resolution and three-mesh convergence pass; the density residual sits on a steady floor with a 0.145-decade final-1000 ripple (flagged for review), and the modified Bartz comparison is reported at -36.8 percent, outside the 20 percent target. Phase 3 thermal/CHT and Phase 4 structural/modal work are deferred per `DESIGN_SPEC.md`. **Model credibility status:** geometry, mass, interference, STEP read-back, and drawing checks are solution-verified against the locked CAD and independent Gmsh OCC checks; no hot-fire, pressure-proof, modal, or thermal test data exist, so the project is not test-validated.
 
 | Document control | Value |
 |---|---|
@@ -135,7 +135,7 @@ A regeneratively cooled thrust chamber assembly modeled in SolidCraft for a 30 b
 
 ### Analysis Status Highlight
 
-Phase 1 is closed and locked. Phase 2 hot-gas CFD is delivered with the SU2 axisymmetric Euler design, under-expanded and over-expanded cases and a wall-resolved SST RANS design case; mass conservation, the off-design thrust trend and the isentropic comparison pass, and the modified Bartz comparison is reported outside its 20 percent target. Phase 3 thermal/CHT and Phase 4 structural/modal analyses are deferred per `DESIGN_SPEC.md`; no Phase 3 or Phase 4 results are claimed in this report.
+Phase 1 is closed and locked. Phase 2 hot-gas CFD is delivered with the SU2 axisymmetric Euler design, under-expanded and over-expanded cases and a three-mesh wall-resolved SST RANS study (160x56, 200x80, 240x100); mass conservation, the off-design thrust trend, the isentropic comparison, the fine-mesh y+ gate and the medium-to-fine grid convergence pass. The density residual levels off on a steady floor with a 0.145-decade ripple (flagged for review), and the modified Bartz comparison is reported outside its 20 percent target. Phase 3 thermal/CHT and Phase 4 structural/modal analyses are deferred per `DESIGN_SPEC.md`; no Phase 3 or Phase 4 results are claimed in this report.
 
 ## Contents
 
@@ -428,8 +428,8 @@ The requirements below link the design specification to executable evidence. Pro
 | R6 | Separate eight-body 316L transfer line with Ø22.00/Ø18.00 tube, R35.00 bends, riser R150.00, five-convolution bellows, fixtures and 0.20 mm flange clearance | SolidCraft body count, STEP volume, path audit | PASS; eight closed bodies, 903.90 g, bracket shoe min radius 93.20 mm, 0.20 mm clearance | `DESIGN_SPEC.md` Section 5.4; `scripts/verify_cad.py` |
 | R7 | Periodic 30 degree and 90 degree sectors remain baseline only; full models carry flight features and transfer line | Script command audit | PASS; sectors have no flight features or transfer line; smeared keeps all jacket flight features and excludes transfer line | `DESIGN_SPEC.md` Section 8.4 |
 | R8 | Five-sheet ASME Y14.5-2018 A3 drawing package released with vector PDF and 300 DPI PNGs | CAD extraction, drawing builder, `pdfplumber` release gate | PASS; 0 overlaps, 0 diagonal line/curve crossings through words, 0 title-block zone violations, exact title block mass parity, 0 `LOX inlet`, 0 six-decimal float dumps | ASME Y14.5-2018; ASME Y14.24-2020; ASME Y14.34-2013; ISO 2768-mK project note |
-| R9 | Phase 2 choked mass flow mismatch below 0.5 percent; 1D isentropic and Bartz comparison reported | Axisymmetric SU2 Euler and RANS runs, postprocessing | PASS for mass conservation: Euler imbalance 0.033 percent, RANS design 0.410 percent; 1D mdot 5.230 kg/s vs Euler 5.201 kg/s; Bartz comparison reported at -37.5 percent (outside 20 percent target) | `DESIGN_SPEC.md` Section 6; ASME V&V 20-2009 |
-| R10 | Phase 2 isentropic axial profile and exit comparison, plus modified Bartz throat comparison within 20 percent or reported | SU2 axial extraction versus 1D isentropic and Bartz | PASS for isentropic reporting: exit Mach 2.690 vs 2.715 1D, exit pressure 1.039 vs 1.013 bar; RANS throat h_g 8,777 vs Bartz 14,051 W/m2K, reported as measured (-37.5 percent) | `DESIGN_SPEC.md` Section 6 |
+| R9 | Phase 2 choked mass flow mismatch below 0.5 percent; 1D isentropic and Bartz comparison reported | Axisymmetric SU2 Euler and RANS runs, postprocessing | PASS for mass conservation: Euler imbalance 0.033 percent, RANS fine boundary-flux imbalance 0.051 percent; 1D mdot 5.230 kg/s vs Euler 5.201 kg/s; Bartz comparison reported at -36.8 percent (outside 20 percent target) | `DESIGN_SPEC.md` Section 6; ASME V&V 20-2009 |
+| R10 | Phase 2 isentropic axial profile and exit comparison, plus modified Bartz throat comparison within 20 percent or reported | SU2 axial extraction versus 1D isentropic and Bartz | PASS for isentropic reporting: exit Mach 2.690 vs 2.715 1D, exit pressure 1.039 vs 1.013 bar; RANS fine throat h_g 8,882 vs Bartz 14,051 W/m2K, reported as measured (-36.8 percent) | `DESIGN_SPEC.md` Section 6 |
 | R11 | Phase 3 1D counter-flow LCH4 march: delta P <= 10 bar hard and <= 5 bar target; T_wg <= 900 K hard and <= 800 K target; single-phase supercritical outlet; 3D 30 degree CHT energy balance within 1 percent and throat peak within 10 percent of 1D | Planned CoolProp 1D march and Gmsh OCC T10 30 degree CHT | DEFERRED; design basis only: 1.1887 kg/s LCH4 at 120 K / 80 bar; heat load estimate 1.0 to 1.6 MW; pseudo-critical 210.08 K; no thermal run executed | `DESIGN_SPEC.md` Section 7 |
 | R12 | Phase 4 hot-fire quarter, cold proof 45/120 bar, full mated flange/TVC, full modal cases; yield FoS >= 1.5; joint separation FoS >= 1.5; first global bending above 200 Hz | Planned Gmsh T10 / CrucibleFEA cases with analytic bolted-joint audit | DEFERRED; closed-form load and throat checks only; no FEA mesh or result executed | `DESIGN_SPEC.md` Section 8 |
 | R13 | Validation status explicitly stated | Assessment of available test data | Solution-verified and not test-validated; no experimental dataset exists | ASME V&V 20-2009; ASME V&V 10-2019; NASA-STD-7009B; AIAA G-077-1998 |
@@ -439,32 +439,45 @@ The requirements below link the design specification to executable evidence. Pro
 
 ### Scope and Method
 
-Phase 2 hot-gas CFD in `DESIGN_SPEC.md` Section 6 is an axisymmetric compressible flow of a calorically perfect gas with gamma = 1.14, R = 356 J/(kg K), stagnation pressure 3.0 MPa, and stagnation temperature 3550 K. The design case is sea-level matched at 101,325 Pa back pressure; the off-design cases are 70,900 Pa (under-expanded) and 131,700 Pa (over-expanded). Delivery uses SU2 8.4.0 axisymmetric Euler (Roe upwind, MUSCL) for the design and off-design cases and axisymmetric RANS SST-2003m on a wall-resolved mesh with an isothermal 800 K wall for the wall heat flux. The VortexCFD axisymmetric RANS extension remains an experimental module in the tools repository and is not used for the delivered tables.
+Phase 2 hot-gas CFD in `DESIGN_SPEC.md` Section 6 is an axisymmetric compressible flow of a calorically perfect gas with gamma = 1.14, R = 356 J/(kg K), stagnation pressure 3.0 MPa, and stagnation temperature 3550 K. The design case is sea-level matched at 101,325 Pa back pressure; the off-design cases are 70,900 Pa (under-expanded) and 131,700 Pa (over-expanded). Delivery uses SU2 8.4.0 axisymmetric Euler (Roe upwind, MUSCL) for the design and off-design cases and axisymmetric RANS SST-2003m for the wall heat flux on three meshes: 160x56 coarse, 200x80 medium and 240x100 fine, isothermal 800 K wall, turbulence intensity 5 percent, eddy-viscosity ratio 10 and Pr_t = 0.90 delivered with a 0.85 sensitivity. The fine run uses 15,000 ramped-CFL iterations followed by 5,000 fixed-CFL 0.5 implicit polish iterations. The VortexCFD axisymmetric RANS extension remains an experimental module in the tools repository and is not used for the delivered tables.
 
-`cfd/axisym_mesh.py` generates the structured quadrilateral mesh from the exact `src/tca/design.py` contour and writes a Gmsh-compatible SU2 mesh. `cfd/su2_cases.py` writes and runs the SU2 Euler and SST RANS cases. `cfd/postprocess.py` extracts axial profiles, throat mass flux, thrust, specific impulse, exit conditions, wall heat flux, h_g, T_aw, skin friction and y-plus. `cfd/phase2_validate.py` evaluates the Phase 2 gates and writes `analysis/results/phase2_cfd_validation.json` and `phase2_cfd_tables.md`; `scripts/plot_phase2_cfd.py` writes the figures.
+`cfd/axisym_mesh.py` generates the structured quadrilateral meshes from the exact `src/tca/design.py` contour and writes Gmsh-compatible SU2 meshes. `cfd/su2_cases.py` writes and runs the SU2 Euler and SST RANS cases. `cfd/rans_study.py`, `cfd/run_rans_production.py`, `cfd/run_rans_polish.py`, `cfd/run_marker_analysis.py` and `cfd/phase2_rans_deliver.py` build, run, collect and analyze the RANS study; `cfd/phase2_validate.py` evaluates the Phase 2 gates and writes `analysis/results/phase2_cfd_validation.json` and `phase2_cfd_tables.md`; `scripts/plot_phase2_cfd.py` and `scripts/plot_phase2_extra.py` write the figures.
 
 | Mesh | Axial x radial cells | Nodes | Elements | First cell height at throat | Wall growth | Use |
 |---|---:|---:|---:|---:|---:|---|
 | `cfd/meshes/tca_euler.su2` | 140 x 32 | 4,653 | 4,480 | 0.9783 mm | 1.00 | Euler grid check |
 | `cfd/meshes/tca_euler_fine.su2` | 240 x 72 | 17,593 | 17,280 | 0.4348 mm | 1.00 | Delivered Euler design/under/over |
-| `cfd/meshes/tca_rans.su2` | 160 x 56 | 9,177 | 8,960 | 0.00119 mm | 1.1608 | RANS grid check |
-| `cfd/meshes/tca_rans_fine.su2` | 200 x 80 | 16,281 | 16,000 | 0.000313 mm | 1.1252 | Delivered SST RANS design |
+| `cfd/meshes/tca_rans.su2` | 160 x 56 | 9,177 | 8,960 | 0.00119 mm | 1.1608 | RANS coarse reference |
+| `cfd/meshes/tca_rans_medium.su2` | 200 x 80 | 16,281 | 16,000 | 0.000313 mm | 1.1252 | RANS medium reference |
+| `cfd/meshes/tca_rans_fine.su2` | 240 x 100 | 24,341 | 24,000 | 0.000141 mm | 1.1059 | Delivered SST RANS fine mesh |
 
-The Euler mesh is deliberately coarse in the near-wall direction because it resolves only the inviscid core. The RANS mesh clusters strongly toward the wall at the throat, which gives a sub-micron first cell height and a y-plus target suitable for wall heat-flux extraction. Both meshes use markers `inlet`, `outlet`, `wall`, and `symmetry`; the Euler run uses Roe flux, implicit Euler time stepping, and adaptive CFL; the RANS run adds SST turbulence, an isothermal 800 K wall, 5 percent freestream turbulence intensity, and turbulent-to-laminar viscosity ratio 10.
+The Euler meshes are deliberately coarse in the near-wall direction because they resolve only the inviscid core. The RANS meshes cluster strongly toward the wall at the throat: the 240x100 fine mesh has a first-cell height of 0.000141 mm at the throat, growth ratio 1.106 (<= 1.15), throat y+ of 0.70 and maximum y+ of 0.72 downstream of s = 10 mm. All meshes use markers `inlet`, `outlet`, `wall`, and `symmetry`; the Euler runs use Roe flux, implicit Euler time stepping and adaptive CFL; the RANS runs add SST-2003m turbulence, an isothermal 800 K wall, 5 percent turbulence intensity, turbulent-to-laminar viscosity ratio 10 and Pr_t = 0.90.
 
 ### Phase 2 CFD Results (Delivered)
 
-The delivered Phase 2 results are in `analysis/results/cfd_euler_design.json`, `cfd_euler_under.json`, `cfd_euler_over.json`, `cfd_rans_design.json`, the mesh-check files, `analysis/results/phase2_cfd_validation.json`, `analysis/results/phase2_cfd_tables.md`, `analysis/results/phase2_wall_hg_profile.csv`, and the figures under `analysis/figures/phase2_*.png`.
+The delivered Phase 2 results are in `analysis/results/cfd_euler_design.json`, `cfd_euler_under.json`, `cfd_euler_over.json`, `cfd_rans_coarse.json`, `cfd_rans_medium.json`, `cfd_rans_fine.json`, `cfd_rans_medium_prt085.json`, `phase2_rans_study.json`, `phase2_cht_export.json`, `phase2_cfd_validation.json`, `phase2_cfd_tables.md`, `phase2_cht_wall_bc.csv`, and the figures under `analysis/figures/phase2_*.png`.
 
 | Case | Back pressure (Pa) | Mass in (kg/s) | Mass out (kg/s) | Mass imbalance (%) | Thrust (N) | Isp (s) | Exit pressure (Pa) | Exit Mach |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Euler design (240x72) | 101,325 | 5.2006 | 5.2023 | 0.0333 | 13,526.1 | 265.22 | 103,884 | 2.690 |
 | Euler under-expanded | 70,900 | 5.2006 | 5.2023 | 0.0333 | 14,020.8 | 274.91 | 103,884 | 2.690 |
 | Euler over-expanded | 131,700 | 5.2006 | 5.2023 | 0.0333 | 13,032.3 | 255.53 | 103,884 | 2.690 |
-| RANS design (200x80, SST, T_w 800 K) | 101,325 | 5.2992 | 5.3209 | 0.410 | 13,471.1 | 259.22 | 106,000 | 2.652 |
+| RANS fine (240x100, SST, T_w 800 K) | 101,325 | 5.3195 | 5.3222 | 0.051 | 13,437.8 | 257.65 | 105,649 | 2.653 |
 | 1D design basis | 101,325 | 5.2304 | n/a | n/a | 13,843.7 | 269.90 | 101,325 | 2.715 |
 
-Euler mass conservation is 0.033 percent on all three cases, and the 140x32 versus 240x72 grid check changes thrust by 0.01 percent. The under-expanded and over-expanded cases keep the same supersonic exit state (p_exit = 1.039 bar, M_exit = 2.690) and the thrust difference matches the (p_e - p_back) A_e term; both remain attached. Against 1D the throat mass flux is -0.57 percent and the exit Mach -0.92 percent, exit pressure +2.53 percent. The RANS design case gives throat q'' = 23.9 MW/m2, h_g = 8,777 W/m2K, T_aw = 3,520 K and y+ = 1.53; the modified Bartz correlation gives 14,051 W/m2K (-37.5 percent, outside the 20 percent target; without the sigma correction Bartz gives 10,241 W/m2K, -14.3 percent). The 160x56 RANS mesh gives 9,433 W/m2K (-33 percent). The integrated gas-side wall heat load is 2.06 MW (2.00 MW excluding the injector-face corner singularity), 11.3 percent of the 18.32 MW jet power. The RANS steady-state residual reaches rms[Rho] = -5.3 at 18,000 iterations on the 200x80 mesh.
+Euler mass conservation is 0.033 percent on all three cases, and the 140x32 versus 240x72 grid check changes thrust by 0.01 percent. The under-expanded and over-expanded cases keep the same supersonic exit state (p_exit = 1.039 bar, M_exit = 2.690) and the thrust difference matches the (p_e - p_back) A_e term; both remain attached. Against 1D the throat mass flux is -0.57 percent and the exit Mach -0.92 percent, exit pressure +2.53 percent.
+
+The tightened RANS study uses coarse 160x56, medium 200x80 and fine 240x100 meshes:
+
+| Mesh | Throat h_g (W/m2K) | Clamped Q_total (kW) | Mass imbalance (%) | Throat y+ |
+|---|---:|---:|---:|---:|
+| coarse 160x56 | 8,501 | 1,938.9 | 0.422 | 5.41 |
+| medium 200x80 | 8,778 | 2,014.4 | 0.108 | 1.53 |
+| fine 240x100 | 8,882 | 2,034.2 | 0.051 | 0.70 |
+
+Medium-to-fine changes are +1.18 percent for throat h_g and +0.98 percent for clamped Q_total, within the 3 percent gate. The fine-mesh throat q'' is 24.15 MW/m2, T_aw = 3,518.9 K, and y+ is 0.70 at the throat with a maximum of 0.72 downstream of s = 10 mm (the global maximum of 1.91 is the s = 0 corner node). The fine boundary-flux mass imbalance is 0.051 percent from the SU2 marker analysis; the nodal plane integral carries a no-slip corner bias and reads 0.267 percent. The modified Bartz throat value is 14,051 W/m2K, so the fine RANS value is -36.8 percent (-13.3 percent without the sigma factor). Energy residual drops 6.76 decades; the density residual drops 5.44 decades and settles on a steady floor with a 0.145-decade final-1000 ripple (strict 0.02-decade floor criterion not met; flagged for review, with the largest residual nodes at the s = 0 to 1.5 mm leading-edge corner). Throat h_g and Q_total vary by less than 0.01 percent over the final 1000 iterations. The medium-mesh Pr_t sensitivity (0.85 versus 0.90) changes throat h_g by +2.25 percent and Q_total by +1.29 percent, so Pr_t accounts for +1.40 percentage points of the vs-Bartz offset and the rest is boundary-layer history, SST mixing and the empirical sigma factor.
+
+The clamped gas-side wall heat load is 2,034 kW (raw 2,081 kW, 11.1 percent of the 18.32 MW jet power); the zonal split is barrel 1,454 kW, convergent + throat 282 kW and bell 297 kW. The modified Bartz total is 2,428 kW (barrel 1,518 kW, convergent + throat 429 kW, bell 481 kW). `analysis/results/phase2_cht_wall_bc.csv` holds s_mm, r_mm, T_aw_K, h_g_rans_raw_W_m2K, h_g_rans_clamped_W_m2K, q_w_rans_clamped_MW_m2 and h_g_bartz_W_m2K; the singular leading-edge h_g for s < 15 mm is clamped flat to 6,749 W/m2K, the mean raw value over s = 15 to 25 mm.
 
 ### CHT and Thermal Basis (Phase 3, Deferred)
 
@@ -485,13 +498,13 @@ The Phase 3 thermal analysis is not started in the current repository; the follo
 | Wall temperature gates | <= 800 K target, <= 900 K coking hard limit | Phase 3 acceptance |
 | Coolant pressure drop gates | <= 5 bar target, <= 10 bar hard limit | Phase 3 acceptance |
 
-The planned numerical method is a counter-flow 1D march from the aft inlet manifold to the forward outlet using CoolProp LCH4 properties, Gnielinski heat transfer for 2300 < Re < 5e6, Dittus-Boelter fallback at Re >= 1e4, laminar correlation below transition, Jackson-Hall property correction through the pseudo-critical band, and hot-side h_g and T_aw from Phase 2. The 3D CHT companion is a 30 degree sector with five channels and all solid layers, Gmsh OCC T10 mesh, steady conduction with mapped hot-gas Robin boundary conditions and marched coolant Robin conditions.
+The planned numerical method is a counter-flow 1D march from the aft inlet manifold to the forward outlet using CoolProp LCH4 properties, Gnielinski heat transfer for 2300 < Re < 5e6, Dittus-Boelter fallback at Re >= 1e4, laminar correlation below transition, Jackson-Hall property correction through the pseudo-critical band, and hot-side h_g and T_aw from Phase 2. The 3D CHT companion is a 30 degree sector with five channels and all solid layers, Gmsh OCC T10 mesh, steady conduction with mapped hot-gas Robin boundary conditions and marched coolant Robin conditions. The Phase 2 clamped gas-side wall heat load is 2,034 kW (zonal split 1,454 / 282 / 297 kW for barrel / convergent + throat / bell), above the 1.0 to 1.6 MW screening range, and the hot-side boundary condition is exported in `analysis/results/phase2_cht_wall_bc.csv`.
 
 ### Interpretation and Open CFD/CHT Findings
 
 - The Euler design point matches the 1D choked flow and exit state closely (mass imbalance 0.033 percent, exit Mach -0.92 percent, exit pressure +2.53 percent, thrust -2.30 percent); the 240x72 grid is converged against the 140x32 mesh to better than 0.1 percent.
 - The off-design thrust trend is correct (14,021 / 13,526 / 13,032 N for 70,900 / 101,325 / 131,700 Pa back pressure) and the thrust increments match the pressure-area term to better than 0.001 percent; the inviscid supersonic exit flow stays attached and no separation is predicted at p_back/p_exit = 1.27.
-- The RANS throat h_g is 37.5 percent below the modified Bartz value (14.1 percent below when the sigma correction is omitted); this is reported as measured, not hidden. The RANS residual stalls near -5.3 on 200x80 due to the adaptive CFL limit cycle, the 160x56 and 200x80 meshes differ by 7 percent, and the integrated gas-side heat load of 2.06 MW is above the 1.0 to 1.6 MW Phase 0 screening range; Phase 3 must use the delivered h_g(z) profile.
+- The RANS fine throat h_g is 36.8 percent below the modified Bartz value (13.3 percent below when the sigma correction is omitted); this is reported as measured, not hidden. The medium-to-fine mesh changes are +1.18 percent (h_g) and +0.98 percent (Q_total). The density residual sits on a steady floor with a 0.145-decade ripple while the energy residual drops 6.76 decades; throat h_g and Q_total are stable to better than 0.01 percent over the final 1000 iterations. The clamped gas-side heat load of 2,034 kW is above the 1.0 to 1.6 MW Phase 0 screening range; Phase 3 must use `analysis/results/phase2_cht_wall_bc.csv` and re-check outlet state and line sizing. The Pr_t sensitivity accounts for only +2.25 percent of h_g.
 - The transfer-line 18 mm ID velocity estimate of 87 to 151 m/s at hot bulk density is high for a 316L line and should be reviewed with the 24 mm ID / 28 mm OD fallback recorded in `DESIGN_SPEC.md` if Phase 3 pressure drop or two-phase margin fails.
 - No Phase 3 result is currently available for delta P, wall temperature, coking margin, or single-phase outlet margin.
 
@@ -556,7 +569,7 @@ This closed-form result is a sanity check, not a replacement for the planned qua
 
 ## Analysis Verification and Quality Gates
 
-Summary evidence: 33 of 33 CAD verification checks pass; Phase 1 lock is `LOCKED` with all packages watertight and 0 mm3 liner-jacket booleans; drawing gate reports 0 overlaps, 0 diagonal line/curve crossings through word interiors, 0 title-block zone violations, and exact mass parity; Phase 2 SU2 CFD is delivered with mass conservation and off-design PASS and the Bartz comparison reported outside the 20 percent target; Phase 3 and Phase 4 are deferred.
+Summary evidence: 33 of 33 CAD verification checks pass; Phase 1 lock is `LOCKED` with all packages watertight and 0 mm3 liner-jacket booleans; drawing gate reports 0 overlaps, 0 diagonal line/curve crossings through word interiors, 0 title-block zone violations, and exact mass parity; Phase 2 SU2 CFD is delivered with mass conservation, off-design, y+ and medium-to-fine grid convergence passing, the density residual floor flagged for review, and the Bartz comparison reported outside the 20 percent target; Phase 3 and Phase 4 are deferred.
 
 | Gate or check | Target | Measured | Status |
 |---|---:|---:|---|
@@ -570,14 +583,15 @@ Summary evidence: 33 of 33 CAD verification checks pass; Phase 1 lock is `LOCKED
 | Drawing release gate | 0 word overlaps, 0 diagonal line/curve crossings, 0 title-zone issues | 0 / 0 / 0; BOM TOTAL padding 2.750 / 2.749 pt; BOM TOTAL inside cell; notes leading 8.646 pt; 0 `LOX inlet`; 0 float dumps | PASS |
 | Sheet 3 title block scale | `1:5 / 2:1`; 0 occurrences of `1:3` on sheet | `1:5 / 2:1`; `1:3` count 0 | PASS |
 | Sheet 5 Detail C caption clearance | `15°` and `AZIMUTH` clear of geometry | `15°` 10 occurrences, 0 crossings; `AZIMUTH` 6 occurrences, 0 crossings; all line/curve crossings 0 | PASS |
-| Phase 2 Euler mass balance | Below 0.5 percent | 0.033 percent on design/under/over; RANS design 0.410 percent | PASS |
+| Phase 2 mass balance | Below 0.5 percent Euler; below 0.10 percent RANS | 0.033 percent on design/under/over; RANS fine 0.051 percent (marker) | PASS |
 | Phase 2 off-design trend | Below 0.5 percent; under > design > over | 0.033 percent both; 14,021 / 13,526 / 13,032 N; matched pressure-area term | PASS |
-| Phase 2 RANS wall heat flux and Bartz comparison | Within 20 percent or reported | throat h_g 8,777 vs 14,051 W/m2K (-37.5 percent), y+ 1.53, wall load 2.06 MW | REPORTED, outside target |
+| Phase 2 RANS wall heat flux and Bartz comparison | Within 20 percent or reported | fine throat h_g 8,882 vs 14,051 W/m2K (-36.8 percent), throat y+ 0.70, clamped wall load 2,034 kW | REPORTED, outside target |
+| Phase 2 RANS residual gate | 6-decade drop or clean steady floor (window < 0.02 decade) | energy drop 6.76 decades; density drop 5.44 decades, floor ripple 0.145 decade | REVIEW, density floor |
 | Phase 3 1D and 3D CHT | dP <= 10 bar; T_wg <= 900 K; energy balance <= 1 percent | No run executed | DEFERRED |
 | Phase 4 FEA | FoS >= 1.5; separation FoS >= 1.5; first bending > 200 Hz | Closed-form throat check only; no FEA run | DEFERRED |
 | Experimental validation | Test correlation | No test data available | OPEN, not validated |
 
-**Credibility and validation statement (NASA-STD-7009B, ASME V&V 10-2019, ASME V&V 20-2009):** the Phase 1 geometry, mass, interference, and drawing checks are solution-verified with independent OCC read-back, watertight mesh checks, boolean intersection, periodic volume scaling, and an automated drawing verification script. Phase 2 steady axisymmetric Euler and RANS analyses are delivered with mass conservation, off-design trend and isentropic reporting passing, and the modified Bartz comparison reported at -37.5 percent outside the 20 percent target; the RANS steady residual and wall-flux convergence band are documented. Phase 3 and Phase 4 analyses have not been executed. Experimental validation against independent hot-fire or proof-test data has not been performed. The project does not claim formal NASA-STD-7009B capability or results factor ratings, quantitative uncertainty factors, or risk acceptance.
+**Credibility and validation statement (NASA-STD-7009B, ASME V&V 10-2019, ASME V&V 20-2009):** the Phase 1 geometry, mass, interference, and drawing checks are solution-verified with independent OCC read-back, watertight mesh checks, boolean intersection, periodic volume scaling, and an automated drawing verification script. Phase 2 steady axisymmetric Euler and RANS analyses are delivered with mass conservation, off-design trend, isentropic reporting, fine-mesh y+ and medium-to-fine grid convergence passing; the density residual levels off on a steady floor with a 0.145-decade ripple (flagged for review) and the modified Bartz comparison is reported at -36.8 percent outside the 20 percent target. Phase 3 and Phase 4 analyses have not been executed. Experimental validation against independent hot-fire or proof-test data has not been performed. The project does not claim formal NASA-STD-7009B capability or results factor ratings, quantitative uncertainty factors, or risk acceptance.
 
 ## Design Implications and Real-World Usage
 
@@ -630,7 +644,7 @@ The 316L transfer line is a separate assembly and is excluded from the chamber t
 
 | Action | Priority | Basis |
 |---|---|---|
-| Carry the delivered Phase 2 fields (phase2_wall_hg_profile.csv, Euler station tables) into the Phase 3 1D LCH4 march; review the 2.06 MW integrated wall heat load against the 1.0 to 1.6 MW screening range | High | Phase 2 CFD is delivered; mass conservation and off-design pass, Bartz comparison reported outside 20 percent target |
+| Review the flagged density residual floor, then carry the delivered Phase 2 fields (phase2_cht_wall_bc.csv, Euler station tables) into the Phase 3 1D LCH4 march; review the 2,034 kW integrated clamped heat load against the 1.0 to 1.6 MW screening range | High | Phase 2 CFD is delivered; mass conservation, y+ and grid convergence pass; residual floor flagged and Bartz comparison reported outside 20 percent target |
 | Execute Phase 3 1D LCH4 counter-flow march and 30 degree sector CHT | High | Currently deferred; T_wg <= 800 K target and delta P <= 5 bar target must be demonstrated; review 18 mm ID line velocity |
 | Execute Phase 4 quarter thermo-structural/plasticity, cold proof, full flange/TVC, and full modal cases | High | Currently deferred; yield FoS >= 1.5, separation FoS >= 1.5, and first global bending > 200 Hz have not been computed |
 | Qualify LPBF GRCop-42 and Inconel 625, HIP/stress relief, depowdering, and CT inspection | High | Internal 1.00 mm walls, 60 channels, plenums, and multi-material bond are process-critical |
@@ -642,7 +656,7 @@ The 316L transfer line is a separate assembly and is excluded from the chamber t
 
 ## Limitations and Risks
 
-- **Phase 2 CFD delivered, Bartz outside target:** the SU2 axisymmetric Euler design/under/over cases pass mass conservation at 0.033 percent and show the expected off-design thrust trend; the RANS design case gives throat h_g 8,777 W/m2K against modified Bartz 14,051 W/m2K (-37.5 percent, outside the 20 percent target) with a y+ of 1.53, mesh spread of 7 percent and steady residual near -5.3. The integrated gas-side wall heat load of 2.06 MW is above the 1.0 to 1.6 MW Phase 0 screening estimate. The CFD is solution-verified only; no test data exist.
+- **Phase 2 CFD delivered, residual floor and Bartz outside target:** the SU2 Euler cases pass mass conservation at 0.033 percent and show the expected off-design thrust trend; the RANS fine mesh gives throat h_g 8,882 W/m2K against modified Bartz 14,051 W/m2K (-36.8 percent, outside the 20 percent target), throat y+ 0.70, boundary-flux mass imbalance 0.051 percent and medium-to-fine changes of +1.18 percent (h_g) and +0.98 percent (Q_total). The energy residual drops 6.76 decades, while the density residual levels on a steady floor with a 0.145-decade ripple (strict 0.02-decade criterion not met; flagged for review). The clamped gas-side wall heat load is 2,034 kW, above the 1.0 to 1.6 MW Phase 0 screening estimate. The CFD is solution-verified only; no test data exist.
 - **Phase 3 thermal/CHT deferred:** no 1D LCH4 march or 3D CHT result exists. Coolant pressure drop, wall temperature, pseudo-critical heat transfer, coking margin, and two-phase or supercritical outlet margin have not been computed. The 1.0 to 1.6 MW heat load is an estimate, not a Phase 2 or Phase 3 result.
 - **Phase 4 FEA deferred:** no stress, modal, buckling, LCF, or joint FEA has been executed. The closed-form throat bending stress is a sanity check only and does not include thermal gradient, stress concentration, or biaxial constraints.
 - **No experimental validation:** no hot-fire, cold flow, pressure proof, modal, burst, or thermal-vacuum test data exist. The project is solution-verified for Phase 1 CAD and not test-validated.
@@ -779,9 +793,23 @@ python3 scripts/verify_revA1_drawings.py
 .venv/bin/python cfd/postprocess.py euler over
 .venv/bin/python cfd/phase2_validate.py
 .venv/bin/python scripts/plot_phase2_cfd.py
+.venv/bin/python scripts/plot_phase2_extra.py
+
+# Tightened RANS three-mesh study, fixed-CFL polish, marker mass flow, Pr_t and CHT export
+.venv/bin/python cfd/run_rans_production.py --label coarse --mesh tca_rans.su2 --iters 12000
+.venv/bin/python cfd/run_rans_production.py --label medium --mesh tca_rans_medium.su2 --iters 12000
+.venv/bin/python cfd/run_rans_production.py --label fine --mesh tca_rans_fine.su2 --iters 15000
+.venv/bin/python cfd/run_rans_polish.py --label coarse --mesh tca_rans.su2 --iters 4000
+.venv/bin/python cfd/run_rans_polish.py --label medium --mesh tca_rans_medium.su2 --iters 4000
+.venv/bin/python cfd/run_rans_polish.py --label medium --mesh tca_rans_medium.su2 --iters 4000
+.venv/bin/python cfd/run_rans_polish.py --label fine --mesh tca_rans_fine.su2 --iters 5000
+.venv/bin/python cfd/run_marker_analysis.py --label coarse --mesh tca_rans.su2
+.venv/bin/python cfd/run_marker_analysis.py --label medium --mesh tca_rans_medium.su2
+.venv/bin/python cfd/run_marker_analysis.py --label fine --mesh tca_rans_fine.su2
+.venv/bin/python cfd/phase2_rans_deliver.py
 ```
 
-`scripts/verify_revA1_drawings.py` writes `build/drawings/qa_final.json` and exits non-zero on any failed gate. The Phase 2 CFD runs require the local SU2 binary at `/Users/ajeet/SU2_CFD/bin/SU2_CFD`; delivered outputs are in `cfd/runs/`, `analysis/results/cfd_*.json`, `phase2_cfd_validation.json`, `phase2_cfd_tables.md` and `phase2_wall_hg_profile.csv`. The RANS design case is an 18,000-iteration two-stage run on `tca_rans_fine.su2`; the coarse 160x56 check is in `cfd/runs/rans_design_coarse/`. Phase 3 and Phase 4 solver drivers are not present or not started in this repository.
+`scripts/verify_revA1_drawings.py` writes `build/drawings/qa_final.json` and exits non-zero on any failed gate. The Phase 2 CFD runs require the local SU2 binary at `/Users/ajeet/SU2_CFD/bin/SU2_CFD`; delivered outputs are in `cfd/runs/`, `analysis/results/cfd_*.json`, `phase2_rans_study.json`, `phase2_cht_export.json`, `phase2_cfd_validation.json`, `phase2_cfd_tables.md` and `phase2_cht_wall_bc.csv`. The RANS production runs are in `cfd/runs/rans_coarse`, `rans_medium`, `rans_fine` and `rans_medium_prt085`; the fine case is 15,000 ramped-CFL iterations plus a 5,000-iteration fixed-CFL 0.5 implicit polish. Phase 3 and Phase 4 solver drivers are not present or not started in this repository.
 
 ### Project Structure
 
@@ -882,7 +910,7 @@ rocket-thrust-chamber/
 | `analysis/results/design_basis.json` | Geometry, stations, performance, loads, coolant quick check, manifolds, flight features, throat wall check, and material basis |
 | `analysis/results/full_eval.json`, `smeared_eval.json`, `sector_eval.json`, `quarter_eval.json` | SolidCraft body evaluations used by verification and drawing data |
 | `analysis/results/channel_plot_crosscheck.json` | Plotted (v, u) channel coordinates versus Gmsh STEP slices at throat, barrel, and exit |
-| `analysis/results/cfd_mesh_info.json`, `cfd_euler_*.json`, `cfd_rans_*.json`, `phase2_cfd_validation.json`, `phase2_cfd_tables.md`, `phase2_wall_hg_profile.csv`, `analysis/figures/phase2_*.png` | Phase 2 delivered SU2 mesh, Euler/RANS results, gate tables, wall h_g profile and figures |
+| `analysis/results/cfd_mesh_info.json`, `cfd_euler_*.json`, `cfd_rans_*.json`, `phase2_rans_study.json`, `phase2_cht_export.json`, `phase2_cfd_validation.json`, `phase2_cfd_tables.md`, `phase2_cht_wall_bc.csv`, `analysis/figures/phase2_*.png` | Phase 2 delivered SU2 mesh, Euler/RANS results, gate tables, CHT wall BC profile and figures |
 | `build/drawings/qa_final.json` | Final `pdfplumber` release gate report for the five-sheet drawing package |
 | `build/drawings/protected_hashes.json` | SHA-256 record of protected CAD, STEP, spec, and locked injector inputs before drawing work |
 | `drawings/` | Released five-sheet Rev A.1 drawing package in native `.scdwg`, combined PDF, and 300 DPI PNGs |

@@ -1,0 +1,11 @@
+{
+  "label": "coarse",
+  "solver": "SU2 MARKER_ANALYZE MASSFLUX, 1-iteration restart",
+  "inlet_massflow_kg_s": 5.354859516,
+  "outlet_massflow_kg_s": -5.377475496,
+  "inlet_abs_kg_s": 5.354859516,
+  "outlet_abs_kg_s": 5.377475496,
+  "mass_imbalance": 0.004223449734287936,
+  "returncode": 0,
+  "elapsed_s": 1.26
+}

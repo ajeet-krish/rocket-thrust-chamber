@@ -1,0 +1,121 @@
+{
+  "label": "medium_prt085",
+  "mesh": "tca_rans_medium.su2",
+  "iters": 5000,
+  "prandtl_turb": 0.85,
+  "scratch_dir": "/private/var/folders/g8/ljmpg71538qc912yf7295l_80000gn/T/opencode/rans_prod_medium_prt085_s2",
+  "turbulence_settings": {
+    "turbulence_model": "SST-2003m",
+    "frestream_turbulence_intensity": 0.05,
+    "freestream_turb2lam_viscosity_ratio": 10.0,
+    "prandtl_turb": 0.85,
+    "wall_bc": "( wall, 800.0 )",
+    "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+    "mach_number": "0.15",
+    "cfl_number": "0.5",
+    "cfl_adapt": "NO",
+    "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+    "linear_solver": "FGMRES",
+    "linear_solver_prec": "ILU",
+    "linear_solver_iter": "10",
+    "newton_krylov": "NO",
+    "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_medium.su2",
+    "iter": "5000"
+  },
+  "residual_summary": {
+    "n_iterations": 5000,
+    "last_iteration": 4999,
+    "window": 1000,
+    "rms[Rho]": {
+      "initial": -5.08800339,
+      "final": -5.346123297,
+      "drop_decades": 0.2581199070000002,
+      "window_min": -5.396793016,
+      "window_max": -5.244693048,
+      "window_range": 0.15209996799999992,
+      "window_endpoint_change": -0.09547520300000034
+    },
+    "rms[RhoE]": {
+      "initial": 1.536607786,
+      "final": 1.249529611,
+      "drop_decades": 0.287078175,
+      "window_min": 0.8766008768,
+      "window_max": 1.352779419,
+      "window_range": 0.4761785422,
+      "window_endpoint_change": 0.02137188000000001
+    },
+    "rms[RhoU]": {
+      "initial": -2.676966142,
+      "final": -2.908026244,
+      "drop_decades": 0.23106010200000027,
+      "window_min": -3.013532777,
+      "window_max": -2.873060339,
+      "window_range": 0.1404724380000002,
+      "window_endpoint_change": 0.05848525899999979
+    },
+    "rms[RhoV]": {
+      "initial": -2.581333647,
+      "final": -3.063173982,
+      "drop_decades": 0.4818403349999998,
+      "window_min": -3.198981403,
+      "window_max": -2.814039572,
+      "window_range": 0.3849418309999999,
+      "window_endpoint_change": -0.09843989800000008
+    },
+    "rms[k]": {
+      "initial": -1.701170477,
+      "final": -1.869931704,
+      "drop_decades": 0.16876122700000007,
+      "window_min": -1.878860363,
+      "window_max": -1.841385459,
+      "window_range": 0.037474903999999976,
+      "window_endpoint_change": -0.02264130100000017
+    },
+    "rms[w]": {
+      "initial": 3.210540098,
+      "final": 2.570465631,
+      "drop_decades": 0.6400744670000003,
+      "window_min": 2.546445088,
+      "window_max": 3.017181273,
+      "window_range": 0.4707361849999998,
+      "window_endpoint_change": -0.26815015900000017
+    },
+    "cfl_final": 0.5,
+    "cfl_min_window": 0.5,
+    "cfl_max_window": 0.5
+  },
+  "monitor_summary": {
+    "window": 1000,
+    "last_iteration": 4999,
+    "n_samples_window": 11,
+    "h_g_throat_w_m2k": {
+      "final": 8975.232995828652,
+      "window_min": 8972.350224939812,
+      "window_max": 8975.232995828652,
+      "window_mean": 8973.757100320121,
+      "window_range_pct": 0.032124458647731884
+    },
+    "Q_clamped_kw": {
+      "final": 2040.536389978314,
+      "window_min": 2039.274143156823,
+      "window_max": 2040.536389978314,
+      "window_mean": 2039.9184462322148,
+      "window_range_pct": 0.06187731788113853
+    },
+    "mass_imbalance": {
+      "final": 0.004109718432040421,
+      "window_min": 0.004078778023833629,
+      "window_max": 0.004109718432040421,
+      "window_mean": 0.004094693912472258,
+      "window_range_pct": 0.7556220041881102
+    },
+    "Q_raw_kw": {
+      "final": 2088.7023378927133,
+      "window_min": 2087.3919915090373,
+      "window_max": 2088.7023378927133,
+      "window_mean": 2088.0608004035716,
+      "window_range_pct": 0.06275422551980993
+    }
+  },
+  "n_monitor_samples": 50
+}

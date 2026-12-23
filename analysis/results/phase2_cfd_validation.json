@@ -1,11 +1,34 @@
 {
-  "generated_utc": "2026-12-23T19:11:36.149589+00:00",
+  "generated_utc": "2026-12-23T20:28:36.533352+00:00",
   "phase": 2,
   "solver": {
     "code": "SU2 8.4.0",
-    "euler": "axisymmetric Euler, Roe, MUSCL, 240x72 mesh tca_euler_fine.su2",
-    "rans": "axisymmetric compressible RANS SST-2003m, Roe, MUSCL, 160x56 mesh tca_rans.su2, isothermal wall 800 K",
-    "fallback_decision": "SU2 chosen as delivered Phase 2 primary solver; VortexCFD axisymmetric RANS remains implemented but unvalidated on wall-resolved grids"
+    "euler": "axisymmetric Euler, Roe, MUSCL, 240x72 mesh tca_euler_fine.su2 (verified, unchanged)",
+    "rans": "axisymmetric compressible RANS SST-2003m, Roe + MUSCL, isothermal 800 K wall, three-mesh study",
+    "mesh_levels": {
+      "coarse": "160x56",
+      "medium": "200x80",
+      "fine": "240x100"
+    },
+    "turbulence_settings_fine": {
+      "turbulence_model": "SST-2003m",
+      "frestream_turbulence_intensity": 0.05,
+      "freestream_turb2lam_viscosity_ratio": 10.0,
+      "prandtl_turb": 0.9,
+      "wall_bc": "( wall, 800.0 )",
+      "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+      "mach_number": "0.15",
+      "cfl_number": "1.0",
+      "cfl_adapt": "YES",
+      "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+      "linear_solver": "FGMRES",
+      "linear_solver_prec": "ILU",
+      "linear_solver_iter": "10",
+      "newton_krylov": "NO",
+      "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_fine.su2",
+      "iter": "15000"
+    },
+    "fallback_decision": "SU2 delivered Phase 2 solver; VortexCFD axisymmetric RANS remains experimental"
   },
   "gas": {
     "Pc_pa": 3000000.0,
@@ -15,15 +38,23 @@
     "Pr": 0.72
   },
   "mass_conservation": {
-    "threshold": 0.005,
-    "imbalance_by_case": {
-      "euler_design": 0.0003332186268625549,
-      "euler_under": 0.0003332385583185685,
-      "euler_over": 0.0003329836189754211,
-      "rans_design": 0.004103861271165157
+    "euler": {
+      "threshold": 0.005,
+      "imbalance_by_case": {
+        "euler_design": 0.0003332186268625549,
+        "euler_under": 0.0003332385583185685,
+        "euler_over": 0.0003329836189754211
+      },
+      "max_imbalance": 0.0003332385583185685,
+      "status": "PASS"
     },
-    "max_imbalance": 0.004103861271165157,
-    "status": "PASS"
+    "rans_threshold": 0.001,
+    "rans_imbalance_by_case": {
+      "coarse": 0.004223449734287936,
+      "medium": 0.0010751983932152185,
+      "fine": 0.0005117439045440778,
+      "medium_prt085": 0.0011944538661947445
+    }
   },
   "choked_mass_flow_1d": {
     "mdot_1d_kg_s": 5.230394398101385,
@@ -218,9 +249,9 @@
     "exit_p_cfd_pa": 103884.12632015295,
     "exit_p_1d_pa": 101325.00000065514,
     "exit_p_rel_diff": 0.025256613071613743,
-    "max_abs_M_rel_diff_bell": 0.07056625783913617,
-    "max_abs_p_rel_diff_bell": 0.14460584811127594,
-    "explanation": "Throat mass flux and throat M/p match 1D within 0.6 percent and 0.2 percent. The 2D axisymmetric transonic region downstream of the curved throat relaxes towards the 1D area-Mach relation along the Rao bell (exit M -0.9 percent, exit p +2.5 percent); the local deviations at s = 380 to 440 mm are the expected 2D radial non-uniformity plus numerical dissipation on the 240x72 axial mesh. No shocks are present.",
+    "max_abs_M_rel_diff_bell": 0.016740407925545292,
+    "max_abs_p_rel_diff_bell": 0.07182743057713771,
+    "explanation": "Throat mass flux and throat M/p match 1D within 0.6 percent and 0.2 percent. The 2D axisymmetric transonic region downstream of the curved throat relaxes towards the 1D area-Mach relation along the Rao bell (exit M -0.9 percent, exit p +2.5 percent); local deviations from s = 380 to 440 mm are the expected 2D radial non-uniformity and numerical dissipation on the 240x72 mesh. No shocks.",
     "status": "PASS_REPORTED"
   },
   "off_design": {
@@ -258,7 +289,7 @@
     "over_delta_error_rel": -2.624218553052333e-07,
     "thrust_trend_ok": true,
     "separation": {
-      "method": "Euler wall Mach and axial velocity along the bell; exit core Mach",
+      "method": "Euler wall axial velocity along the bell and exit core Mach",
       "bell_wall_min_ux": {
         "under": 1344.317341097836,
         "design": 1344.3172415496044,
@@ -272,9 +303,269 @@
       "over_pback_over_pexit": 1.2677586525021476,
       "under_pback_over_pexit": 0.6824911804282633,
       "attached": true,
-      "note": "At p_back/p_exit = 1.27 the over-expanded case is far below the incipient separation limit of the Summerfield criterion; the Euler solution stays supersonic through the bell. Boundary-layer separation, shock cells and viscous loss are outside the inviscid model and are flagged as a Phase 2 limitation."
+      "note": "At p_back/p_exit = 1.27 the over-expanded case is below the incipient separation range; the Euler solution stays supersonic through the bell. Boundary-layer separation and shock cells are outside the inviscid model."
     },
     "status": "PASS"
+  },
+  "euler_grid_sensitivity": {
+    "coarse_mesh": "140x32",
+    "fine_mesh": "240x72",
+    "mass_in_rel_diff": 0.000557739259846179,
+    "thrust_rel_diff": -9.906917431606889e-05,
+    "exit_p_rel_diff": -0.0004662020970107679,
+    "exit_M_rel_diff": 0.00015314818667369013,
+    "status": "PASS"
+  },
+  "rans_case_rows": [
+    {
+      "label": "coarse",
+      "mesh": "160x56",
+      "prandtl_turb": 0.9,
+      "iterations": 16000,
+      "density_drop_decades": 4.369672898699999,
+      "energy_drop_decades": 5.7741890902,
+      "density_window_range": 0.011403440999999681,
+      "energy_window_range": 0.27945087100000005,
+      "mass_imbalance": 0.004223449734287936,
+      "h_g_throat_w_m2k": 8501.036178359467,
+      "Q_clamped_kw": 1938.8926519880802,
+      "y_plus_throat": 5.405232087572182,
+      "y_plus_max_s_ge_10mm": 5.51115083694458,
+      "h_g_window_variation_pct": 0.05031472362469401,
+      "Q_window_variation_pct": 0.03259028215836104,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "turbulence_settings": {
+        "turbulence_model": "SST-2003m",
+        "frestream_turbulence_intensity": 0.05,
+        "freestream_turb2lam_viscosity_ratio": 10.0,
+        "prandtl_turb": 0.9,
+        "wall_bc": "( wall, 800.0 )",
+        "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+        "mach_number": "0.15",
+        "cfl_number": "1.0",
+        "cfl_adapt": "YES",
+        "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+        "linear_solver": "FGMRES",
+        "linear_solver_prec": "ILU",
+        "linear_solver_iter": "10",
+        "newton_krylov": "NO",
+        "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans.su2",
+        "iter": "12000"
+      }
+    },
+    {
+      "label": "medium",
+      "mesh": "200x80",
+      "prandtl_turb": 0.9,
+      "iterations": 20000,
+      "density_drop_decades": 5.4367239798,
+      "energy_drop_decades": 6.262794166,
+      "density_window_range": 0.07007648699999969,
+      "energy_window_range": 0.1417804532,
+      "mass_imbalance": 0.0010751983932152185,
+      "h_g_throat_w_m2k": 8777.95712457385,
+      "Q_clamped_kw": 2014.4141233869418,
+      "y_plus_throat": 1.5304353906550923,
+      "y_plus_max_s_ge_10mm": 1.5777411460876465,
+      "h_g_window_variation_pct": 0.0003101017102241988,
+      "Q_window_variation_pct": 5.2414585186185265e-05,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "turbulence_settings": {
+        "turbulence_model": "SST-2003m",
+        "frestream_turbulence_intensity": 0.05,
+        "freestream_turb2lam_viscosity_ratio": 10.0,
+        "prandtl_turb": 0.9,
+        "wall_bc": "( wall, 800.0 )",
+        "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+        "mach_number": "0.15",
+        "cfl_number": "1.0",
+        "cfl_adapt": "YES",
+        "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+        "linear_solver": "FGMRES",
+        "linear_solver_prec": "ILU",
+        "linear_solver_iter": "10",
+        "newton_krylov": "NO",
+        "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_medium.su2",
+        "iter": "12000"
+      }
+    },
+    {
+      "label": "fine",
+      "mesh": "240x100",
+      "prandtl_turb": 0.9,
+      "iterations": 20000,
+      "density_drop_decades": 5.4444744400000005,
+      "energy_drop_decades": 6.7599534374,
+      "density_window_range": 0.14463805200000035,
+      "energy_window_range": 0.23643447809999998,
+      "mass_imbalance": 0.0005117439045440778,
+      "h_g_throat_w_m2k": 8881.851580340328,
+      "Q_clamped_kw": 2034.1799079841246,
+      "y_plus_throat": 0.7021618266321714,
+      "y_plus_max_s_ge_10mm": 0.7229846119880676,
+      "h_g_window_variation_pct": 0.0003726884956104029,
+      "Q_window_variation_pct": 0.00045672485113858874,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": true,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": true,
+        "y_plus_le_1p0_for_s_ge_10mm": true
+      },
+      "turbulence_settings": {
+        "turbulence_model": "SST-2003m",
+        "frestream_turbulence_intensity": 0.05,
+        "freestream_turb2lam_viscosity_ratio": 10.0,
+        "prandtl_turb": 0.9,
+        "wall_bc": "( wall, 800.0 )",
+        "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+        "mach_number": "0.15",
+        "cfl_number": "1.0",
+        "cfl_adapt": "YES",
+        "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+        "linear_solver": "FGMRES",
+        "linear_solver_prec": "ILU",
+        "linear_solver_iter": "10",
+        "newton_krylov": "NO",
+        "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_fine.su2",
+        "iter": "15000"
+      }
+    },
+    {
+      "label": "medium_prt085",
+      "mesh": "200x80",
+      "prandtl_turb": 0.85,
+      "iterations": 5000,
+      "density_drop_decades": 0.2581199070000002,
+      "energy_drop_decades": 0.287078175,
+      "density_window_range": 0.15209996799999992,
+      "energy_window_range": 0.4761785422,
+      "mass_imbalance": 0.0011944538661947445,
+      "h_g_throat_w_m2k": 8975.232995828652,
+      "Q_clamped_kw": 2040.305735212362,
+      "y_plus_throat": 1.527535850450632,
+      "y_plus_max_s_ge_10mm": 1.5741567611694336,
+      "h_g_window_variation_pct": 0.032124458647731884,
+      "Q_window_variation_pct": 0.06187731788113853,
+      "gates": {
+        "residual_drop_or_floor": false,
+        "residual_six_decade_drop": false,
+        "residual_clean_floor": false,
+        "mass_imbalance_below_0p10pct": false,
+        "h_g_throat_window_variation_lt_0p5pct": true,
+        "Q_total_window_variation_lt_0p5pct": true,
+        "y_plus_throat_le_0p8": false,
+        "y_plus_le_1p0_for_s_ge_10mm": false
+      },
+      "turbulence_settings": {
+        "turbulence_model": "SST-2003m",
+        "frestream_turbulence_intensity": 0.05,
+        "freestream_turb2lam_viscosity_ratio": 10.0,
+        "prandtl_turb": 0.85,
+        "wall_bc": "( wall, 800.0 )",
+        "inlet_bc": "( inlet, 3550.0, 3000000.0, 1.0, 0.0, 0.0 )",
+        "mach_number": "0.15",
+        "cfl_number": "0.5",
+        "cfl_adapt": "NO",
+        "cfl_adapt_param": "( 0.5, 2.0, 0.2, 100.0, 0.05, 0 )",
+        "linear_solver": "FGMRES",
+        "linear_solver_prec": "ILU",
+        "linear_solver_iter": "10",
+        "newton_krylov": "NO",
+        "mesh_filename": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_medium.su2",
+        "iter": "5000"
+      }
+    }
+  ],
+  "rans_fine_gates": {
+    "mass_imbalance_lt_0p10pct": true,
+    "residual_drop_or_floor": false,
+    "residual_six_decade_drop": false,
+    "residual_clean_floor": false,
+    "h_g_window_variation_lt_0p5pct": true,
+    "Q_window_variation_lt_0p5pct": true,
+    "y_plus_throat_le_0p8": true,
+    "y_plus_le_1p0_for_s_ge_10mm": true
+  },
+  "residual_floor_interpretation": {
+    "agreed_strict_floor_window_range_decades": 0.02,
+    "fine_density_drop_decades": 5.4444744400000005,
+    "fine_energy_drop_decades": 6.7599534374,
+    "fine_density_window_range_decades": 0.14463805200000035,
+    "fine_energy_window_range_decades": 0.23643447809999998,
+    "energy_six_decade_drop": false,
+    "density_six_decade_drop": false,
+    "density_strict_floor": false,
+    "note": "Energy residual drops more than 6 orders. The density residual drops 5.44 orders and settles on a steady floor around -6.5 with a 0.13-decade final-1000 ripple; the strict 0.02-decade floor criterion is not met. The residual field is dominated by the leading-edge corner (s = 0 to 1.5 mm, r near 55.8 to 55.9 mm); throat h_g and Q_total vary by less than 0.01 percent over the final 1000 iterations. Flagged for review under the residual-floor clause."
+  },
+  "rans_all_cases_pass": false,
+  "grid_convergence": {
+    "mesh_levels": {
+      "coarse": "160x56",
+      "medium": "200x80",
+      "fine": "240x100"
+    },
+    "throat_h_g_w_m2k": {
+      "coarse": 8501.036178359467,
+      "medium": 8777.95712457385,
+      "fine": 8881.851580340328
+    },
+    "Q_clamped_kw": {
+      "coarse": 1938.8926519880802,
+      "medium": 2014.4141233869418,
+      "fine": 2034.1799079841246
+    },
+    "mass_imbalance": {
+      "coarse": 0.004223449734287936,
+      "medium": 0.0010751983932152185,
+      "fine": 0.0005117439045440778
+    },
+    "throat_y_plus": {
+      "coarse": 5.405232087572182,
+      "medium": 1.5304353906550923,
+      "fine": 0.7021618266321714
+    },
+    "medium_to_fine_h_g_rel": 0.011835835410453998,
+    "medium_to_fine_Q_rel": 0.009812175345529018,
+    "coarse_to_medium_h_g_rel": 0.032574963851973976,
+    "coarse_to_medium_Q_rel": 0.03895082655629453,
+    "medium_to_fine_within_3pct": true
+  },
+  "grid_gate_medium_to_fine_within_3pct": true,
+  "pr_t_sensitivity": {
+    "mesh": "200x80",
+    "bartz_throat_w_m2k": 14050.995184096913,
+    "h_g_medium_prt090_w_m2k": 8777.95712457385,
+    "h_g_medium_prt085_w_m2k": 8975.232995828652,
+    "h_g_pr_t_rel_change": 0.022474007158514043,
+    "Q_prt090_kw": 2014.4141233869418,
+    "Q_prt085_kw": 2040.305735212362,
+    "Q_pr_t_rel_change": 0.012853172306937149,
+    "offset_vs_bartz_prt090": -0.37527861837794607,
+    "offset_vs_bartz_prt085": -0.3612386255752953,
+    "pr_t_contribution_to_bartz_offset": 0.01403999280265078,
+    "remaining_offset_at_prt085": -0.3612386255752953
   },
   "bartz_comparison": {
     "constants": {
@@ -291,114 +582,68 @@
       "h_g_definition": "h_g = q_w / (T_aw - T_w), T_aw = T_e*(1 + r*(gamma-1)/2*M_e^2)",
       "T_e_M_e_source": "Euler design wall-node (inviscid core) interpolated at each RANS wall station"
     },
-    "q_w_throat_w_m2": 23861508.599240504,
-    "T_aw_throat_k": 3518.532828460374,
-    "M_e_throat": 1.1619489282308828,
-    "T_e_throat_k": 3243.631825890398,
-    "h_g_cfd_w_m2k": 8777.265189513093,
-    "h_g_1d_taw_w_m2k": 8754.265797321672,
+    "h_g_cfd_fine_w_m2k": 8881.851580340328,
     "h_g_bartz_w_m2k": 14050.995184096913,
     "sigma_throat": 1.3720797939068685,
     "h_g_bartz_without_sigma_w_m2k": 10240.654549753279,
-    "rel_diff_vs_bartz_without_sigma": -0.14289998291910377,
-    "h_g_cfd_wall_max_w_m2k": 9625.320243228569,
-    "s_at_wall_max_mm": 356.606689453125,
-    "h_g_cfd_corner_s0_w_m2k": 42319.223009755005,
-    "corner_note": "The s = 0 value is the injector-face/wall corner singularity of the idealized 90 degree corner; it is excluded from the profile peak.",
-    "rel_diff_cfd_vs_bartz": -0.37532786293690373,
+    "rel_diff_cfd_vs_bartz": -0.36788451892767604,
+    "rel_diff_vs_bartz_without_sigma": -0.1326871210049447,
     "target": 0.2,
     "within_target": false,
-    "explanation": "Measured throat h_g is below the modified Bartz value, outside the 20 percent target, and is reported without adjustment. The Bartz sigma factor at the 800 K wall is tabulated above; without sigma the correlation is within about 15 percent of the RANS value. The 160x56 and 200x80 RANS meshes are compared in phase2_cfd_tables.md and agree within about 7 percent, so the difference is not a mesh artifact; remaining causes are the empirical cold-wall property correction, the thick thermal boundary layer at the throat, the pseudo-time convergence band and the isothermal wall treatment. The RANS h_g profile peaks about 10 mm upstream of the geometric throat at the value tabulated above (the injector-face corner value at s = 0 is a corner singularity and is excluded).",
+    "pr_t_sensitivity": {
+      "mesh": "200x80",
+      "bartz_throat_w_m2k": 14050.995184096913,
+      "h_g_medium_prt090_w_m2k": 8777.95712457385,
+      "h_g_medium_prt085_w_m2k": 8975.232995828652,
+      "h_g_pr_t_rel_change": 0.022474007158514043,
+      "Q_prt090_kw": 2014.4141233869418,
+      "Q_prt085_kw": 2040.305735212362,
+      "Q_pr_t_rel_change": 0.012853172306937149,
+      "offset_vs_bartz_prt090": -0.37527861837794607,
+      "offset_vs_bartz_prt085": -0.3612386255752953,
+      "pr_t_contribution_to_bartz_offset": 0.01403999280265078,
+      "remaining_offset_at_prt085": -0.3612386255752953
+    },
+    "explanation": "The measured fine-mesh throat h_g remains below the modified Bartz value; the offset is reported as measured. The Bartz sigma factor at the 800 K wall is 1.372; without sigma the correlation is much closer to the RANS value. The medium-mesh Pr_t 0.85 vs 0.90 sensitivity separates the turbulent Prandtl-number effect from the remaining boundary-layer/model offset.",
     "status": "REPORTED_OUTSIDE_TARGET"
   },
-  "rans_quality": {
-    "y_plus_throat": 1.530421847700078,
-    "y_plus_max": 3.7410056591033936,
-    "y_plus_wall_mean": 0.9372686817130046,
-    "wall_heat_load_w": 2062075.0499963306,
-    "residuals": {
-      "rms[Rho]": -5.328487038,
-      "rms[RhoU]": -2.284116149,
-      "rms[RhoV]": -2.62739937,
-      "rms[RhoE]": 1.412186569,
-      "rms[k]": -2.302365826,
-      "rms[w]": 3.458499631,
-      "iterations": 12000
-    },
-    "mass_imbalance": 0.004103861271165157,
-    "integrated_wall_heat_load_w": 2062075.0499963306,
-    "integrated_wall_heat_load_excl_s2mm_w": 2000964.4944951213,
-    "wall_profile_csv": "analysis/results/phase2_wall_hg_profile.csv",
-    "heat_load_percent_of_jet_power": 11.255508224977723,
-    "heat_load_note": "The RANS-integrated gas-side wall heat load is about 2.1 MW, above the 1.0 to 1.6 MW Phase 0 screening range carried in Section 11; this is a Phase 3 coolant sizing input and is reported here.",
-    "status": "PASS",
-    "mesh_check": {
-      "coarse_mesh": "160x56",
-      "fine_mesh": "200x80",
-      "h_g_throat_coarse_w_m2k": 9433.191116590675,
-      "h_g_throat_fine_w_m2k": 8777.265189513093,
-      "h_g_rel_diff": -0.06953383207978991,
-      "y_plus_throat": {
-        "coarse": 5.440951347774097,
-        "fine": 1.530421847700078
+  "cht_export": {
+    "csv": "analysis/results/phase2_cht_wall_bc.csv",
+    "clamp_value_w_m2k": 6749.089331917645,
+    "Q_clamped_kw": 2034.1799079841246,
+    "Q_bartz_kw": 2428.311842213636,
+    "zones": {
+      "barrel": {
+        "s_mm": [
+          0.0,
+          313.0
+        ],
+        "Q_clamped_kw": 1454.400733531076,
+        "Q_bartz_kw": 1517.813396116197,
+        "pct_clamped": 71.49813680798711,
+        "pct_bartz": 62.504879716460415
       },
-      "mass_imbalance": {
-        "coarse": 0.000531982671002369,
-        "fine": 0.004103861271165157
+      "convergent_throat": {
+        "s_mm": [
+          313.0,
+          380.0
+        ],
+        "Q_clamped_kw": 282.3571859977591,
+        "Q_bartz_kw": 429.5435036799718,
+        "pct_clamped": 13.880639804252883,
+        "pct_bartz": 17.688976193782523
       },
-      "status": "PASS"
+      "bell": {
+        "s_mm": [
+          380.0,
+          488.1064108587443
+        ],
+        "Q_clamped_kw": 297.421889124941,
+        "Q_bartz_kw": 480.954956307735,
+        "pct_clamped": 14.62121850469394,
+        "pct_bartz": 19.80614466177042
+      }
     }
   },
-  "grid_sensitivity": {
-    "coarse_mesh": "140x32",
-    "fine_mesh": "240x72",
-    "mass_in_kg_s": {
-      "coarse": 5.197708621219125,
-      "fine": 5.200607587378419
-    },
-    "mass_in_rel_diff": 0.000557739259846179,
-    "thrust_n": {
-      "coarse": 13527.48198795403,
-      "fine": 13526.141831482908
-    },
-    "thrust_rel_diff": -9.906917431606889e-05,
-    "exit_p_pa": {
-      "coarse": 103932.57990685327,
-      "fine": 103884.12632015295
-    },
-    "exit_p_rel_diff": -0.0004662020970107679,
-    "exit_M": {
-      "coarse": 2.6895449302901806,
-      "fine": 2.689956829219232
-    },
-    "exit_M_rel_diff": 0.00015314818667369013,
-    "status": "PASS"
-  },
-  "design_summary": {
-    "mdot_1d_kg_s": 5.230394398101385,
-    "mdot_cfd_vs_1d_rel": -0.00569494543925373,
-    "throat_mass_flux_cfd_kg_m2s": 1689.266007109848,
-    "throat_mass_flux_1d_kg_m2s": 1698.8635158734576,
-    "throat_mass_flux_vs_1d_rel": -0.005649370107683516,
-    "throat_area_cfd_m2": 0.003079110523685813,
-    "exit_mach_1d": 2.715033948927501,
-    "exit_p_1d_pa": 101325.00000065514,
-    "exit_mach_vs_1d_rel": -0.009236392686056508,
-    "exit_p_vs_1d_rel": 0.025256613071613743,
-    "thrust_1d_matched_n": 13843.690962255378,
-    "thrust_1d_at_backpressure_n": 13843.690962255378,
-    "thrust_vs_1d_at_backpressure_rel": -0.02293818401741723,
-    "isp_1d_s": 269.8962075745591
-  },
-  "thrust_n": {
-    "under": 14020.806326851045,
-    "design": 13526.141831482908,
-    "over": 13032.290674109978
-  },
-  "isp_s": {
-    "under": 274.9148688936294,
-    "design": 265.2156674554046,
-    "over": 255.53235456076953
-  },
-  "status": "PASS_WITH_BARTZ_REPORTED_OUTSIDE_TARGET"
+  "status": "PASS_PHYSICAL_GATES_RESIDUAL_FLOOR_REVIEW"
 }

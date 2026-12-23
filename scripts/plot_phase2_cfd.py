@@ -87,19 +87,19 @@ def fig_contours() -> None:
     plt.close(fig)
 
 
-def fig_rans_wall(rans: dict) -> None:
-    wall = rans["wall"]
-    s = np.array([w["s_mm"] for w in wall])
-    q = np.array([w["q_w_w_m2"] for w in wall]) / 1e6
-    h = np.array([w["h_g_w_m2k"] for w in wall])
-    hb = np.array([w["bartz_local_hg_w_m2k"] for w in wall])
-    yp = np.array([w["y_plus"] for w in wall])
+def fig_rans_wall() -> None:
+    d = np.genfromtxt(RES / "rans_fine_wall.csv", delimiter=",", names=True)
+    s = d["s_mm"]
+    q = d["q_w_raw_MW_m2"]
+    h = d["h_g_raw_W_m2K"]
+    hb = d["h_g_bartz_W_m2K"]
+    yp = d["y_plus"]
     crest = 366.787
     fig, ax = plt.subplots(3, 1, figsize=(10.5, 8.0), sharex=True)
     ax[0].plot(s, q, color="tab:red")
     ax[0].set_ylim(0.0, 35.0)
-    ax[0].set_ylabel("q'' (MW/m2)")
-    ax[0].set_title("RANS design point wall heat flux and gas-side h_g (T_w = 800 K)")
+    ax[0].set_ylabel("q'' raw (MW/m2)")
+    ax[0].set_title("RANS fine mesh: wall heat flux and gas-side h_g (T_w = 800 K)")
     ax[0].grid(alpha=0.25)
     ax[1].plot(s, hb, "k--", label="modified Bartz (local M)")
     ax[1].plot(s, h, color="tab:blue", label="RANS q''/(T_aw - T_w)")
@@ -149,10 +149,9 @@ def main() -> int:
     design = load("cfd_euler_design.json")
     under = load("cfd_euler_under.json")
     over = load("cfd_euler_over.json")
-    rans = load("cfd_rans_design.json")
     fig_axial(design)
     fig_contours()
-    fig_rans_wall(rans)
+    fig_rans_wall()
     fig_offdesign(design, under, over)
     print(
         "wrote phase2_euler_axial.png, phase2_euler_contours.png, phase2_rans_wall.png, phase2_offdesign_thrust.png"

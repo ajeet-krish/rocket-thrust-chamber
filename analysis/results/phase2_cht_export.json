@@ -1,0 +1,74 @@
+{
+  "source_case": "rans_fine",
+  "source_mesh": "240x100",
+  "source_prandtl_turb": 0.9,
+  "isothermal_wall_temperature_k": 800.0,
+  "columns": [
+    "s_mm",
+    "r_mm",
+    "T_aw_K",
+    "h_g_rans_raw_W_m2K",
+    "h_g_rans_clamped_W_m2K",
+    "q_w_rans_clamped_MW_m2",
+    "h_g_bartz_W_m2K"
+  ],
+  "clamp": {
+    "rule": "h_g for s < 15 mm set flat to the mean raw h_g over s = 15 to 25 mm",
+    "value_w_m2k": 6749.089331917645,
+    "window_mm": [
+      15.0,
+      25.0
+    ],
+    "cut_mm": 15.0
+  },
+  "Q_clamped_kw": 2034.1799079841246,
+  "Q_raw_kw": 2080.710314006578,
+  "Q_bartz_kw": 2428.311842213636,
+  "zones": {
+    "barrel": {
+      "s_mm": [
+        0.0,
+        313.0
+      ],
+      "Q_clamped_kw": 1454.400733531076,
+      "Q_bartz_kw": 1517.813396116197,
+      "pct_clamped": 71.49813680798711,
+      "pct_bartz": 62.504879716460415
+    },
+    "convergent_throat": {
+      "s_mm": [
+        313.0,
+        380.0
+      ],
+      "Q_clamped_kw": 282.3571859977591,
+      "Q_bartz_kw": 429.5435036799718,
+      "pct_clamped": 13.880639804252883,
+      "pct_bartz": 17.688976193782523
+    },
+    "bell": {
+      "s_mm": [
+        380.0,
+        488.1064108587443
+      ],
+      "Q_clamped_kw": 297.421889124941,
+      "Q_bartz_kw": 480.954956307735,
+      "pct_clamped": 14.62121850469394,
+      "pct_bartz": 19.80614466177042
+    }
+  },
+  "zone_definitions_mm": {
+    "barrel": [
+      0.0,
+      313.0
+    ],
+    "convergent_throat": [
+      313.0,
+      380.0
+    ],
+    "bell": [
+      380.0,
+      488.1064108587443
+    ]
+  },
+  "wall_profile_csv": "analysis/results/phase2_cht_wall_bc.csv"
+}

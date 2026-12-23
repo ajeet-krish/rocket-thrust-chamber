@@ -86,7 +86,7 @@ def build_markdown() -> str:
 | Document control | Value |
 |---|---|
 | Document | TCA-101-DS-001, Design Specification, Revision A.1 |
-| Status | **REV A.1 CONFIRMED (2026-12-22); PHASE 1 CAD LOCKED (2026-12-23); PHASE 2 HOT-GAS CFD COMPLETE (2026-12-23, SU2 delivery)**. Flight-intent CAD with the aft pad DFM polish; frozen basis for Phases 1 to 5. Phases 3 and 4 (CHT, FEA) remain held. |
+| Status | **REV A.1 CONFIRMED (2026-12-22); PHASE 1 CAD LOCKED (2026-12-23); PHASE 2 HOT-GAS CFD DELIVERED (2026-12-23, SU2), DENSITY RESIDUAL-FLOOR REVIEW OPEN**. Flight-intent CAD with the aft pad DFM polish; frozen basis for Phases 1 to 5. Phases 3 and 4 (CHT, FEA) remain held. |
 | Date | 2026-12-22 |
 | Units | mm, N, MPa or bar, K, kg/s unless stated |
 | Configuration | Locked Rev B thick-plate injector plus flight-intent LPBF regeneratively cooled chamber, standard Rao bell, stiffening rings, TVC clevis lugs, sensor bosses, flanged manifold ports and external 316L transfer line, 360 degree mated assembly |
@@ -408,16 +408,17 @@ remains documented as an experimental module. Evidence is in
 | Item | Requirement / delivered basis |
 |---|---|
 | Primary solver | SU2 8.4.0 axisymmetric compressible Euler, Roe upwind with MUSCL, 240x72 body-fitted mesh for the design and off-design cases |
-| Wall-heat-flux solver | SU2 8.4.0 axisymmetric compressible RANS SST-2003m, 200x80 wall-resolved mesh (160x56 mesh check), isothermal wall 800 K, MUSCL flow |
-| Cross-check | 1D isentropic area-Mach and pressure relations; modified Bartz correlation for h_g; Euler 140x32 vs 240x72 and RANS 160x56 vs 200x80 mesh checks |
+| Wall-heat-flux solver | SU2 8.4.0 axisymmetric compressible RANS SST-2003m, 240x100 wall-resolved fine mesh (160x56 coarse and 200x80 medium references), isothermal wall 800 K, MUSCL flow; Tu = 5 percent, mu_t/mu = 10, Pr_t = 0.90 delivered with 0.85 sensitivity |
+| Cross-check | 1D isentropic area-Mach and pressure relations; modified Bartz correlation for h_g; Euler 140x32 vs 240x72; RANS 160x56 / 200x80 / 240x100 three-mesh convergence; Pr_t 0.85 vs 0.90 medium sensitivity |
 | Analytical checks | 1D isentropic area-Mach and pressure relations; modified Bartz correlation for h_g |
 | Design case | Pc = 30 bar, T0 = 3550 K, gamma = 1.14, R = 356 J/kgK, sea-level back pressure 101,325 Pa |
 | Off-design cases | Back pressure 70,900 Pa (under-expanded) and 131,700 Pa (over-expanded), checked for separation and thrust trend |
 | Extraction stations | Injector face, barrel, convergent, throat, and at least 8 bell stations to the exit |
 | Fields | Mach contour, static pressure p_g(z), static and recovery wall temperature T_aw(z), thrust, Isp, hot-gas heat transfer coefficient h_g(z), wall heat flux q''(z) |
-| Gate: mass conservation | PASS: solver inlet to outlet imbalance is 0.033 percent on the Euler design/under/over cases and below 0.5 percent on the RANS design case; 1D choked mass flow 5.230 kg/s against 5.201 kg/s Euler |
+| Gate: mass conservation | PASS: Euler design/under/over maximum imbalance 0.033 percent (threshold 0.5 percent); RANS fine boundary-flux imbalance 0.051 percent (SU2 MARKER_ANALYZE, threshold 0.10 percent); 1D choked mass flow 5.230 kg/s against 5.201 kg/s Euler |
 | Gate: isentropic comparison | Axial M(z) and p_g(z)/Pc tabulated against 1D; throat mass flux, throat pressure, exit Mach and exit pressure compared; deviations explained in the validation tables |
-| Gate: Bartz comparison | Throat h_g from RANS compared with modified Bartz; percent difference tabulated and explained (target within 20 percent, reported as measured, including the RANS mesh and convergence checks) |
+| Gate: Bartz comparison | Throat fine-mesh h_g 8,882 W/m2K against modified Bartz 14,051 W/m2K (-36.8 percent, outside the +/-20 percent target, reported as measured); Pr_t 0.85 raises h_g 2.25 percent |
+| Gate: RANS convergence and resolution | Energy residual drop 6.76 decades; density residual drop 5.44 decades on a steady floor with a 0.145-decade final-1000 ripple (flagged for review under the residual-floor clause); throat y+ 0.70 and max y+ 0.72 for s >= 10 mm; throat h_g and Q_total vary 0.000 percent over the final 1000 iterations; medium-to-fine h_g +1.18 percent, Q_total +0.98 percent |
 | Validation status | Solution-verified only; no test data |
 
 The Bartz reference is the standard modified correlation using chamber total
@@ -432,13 +433,25 @@ from the Euler design core; the exact constants are repeated in
 Phase 2 outcome (2026-12-23): Euler design/under/over on the 240x72 mesh give
 5.201 kg/s, 0.033 percent mass imbalance, 13,526 / 14,021 / 13,032 N at
 101,325 / 70,900 / 131,700 Pa back pressure, exit pressure 1.039 bar and exit
-Mach 2.690 (1D matched thrust 13,844 N). The RANS design case on the 200x80
-mesh gives throat q'' = 23.9 MW/m2 and h_g = 8,777 W/m2K against modified
-Bartz 14,051 W/m2K (-37.5 percent); without the sigma correction Bartz gives
-10,241 W/m2K (-14.3 percent), the 160x56 mesh check gives 9,433 W/m2K, throat
-y+ is 1.53 and the integrated gas-side wall heat load is 2.06 MW (2.00 MW
-excluding the injector-face corner singularity, 11.3 percent of jet power). The Bartz target of +/-20 percent is not met and is reported as
-measured; the mass conservation and off-design trends pass.
+Mach 2.690 (1D matched thrust 13,844 N). The tightened RANS three-mesh study
+(160x56 coarse, 200x80 medium, 240x100 fine with throat y+ 0.70) gives fine
+throat h_g = 8,882 W/m2K against modified Bartz 14,051 W/m2K (-36.8 percent);
+the modified Bartz value without the sigma factor is 10,241 W/m2K (-13.3
+percent), the medium and coarse meshes give 8,778 and 8,501 W/m2K, and the
+medium-to-fine changes are +1.18 percent (h_g) and +0.98 percent (clamped
+Q_total). The fine RANS boundary-flux mass imbalance is 0.051 percent, throat
+y+ is 0.70 (0.72 maximum for s >= 10 mm), and throat h_g and Q_total vary by
+less than 0.01 percent over the final 1000 iterations. Energy residual drops
+6.76 decades; density drops 5.44 decades and sits on a steady floor with a
+0.145-decade final-1000 ripple (flagged for review under the residual-floor
+clause). The integrated clamped gas-side wall heat load is 2,034 kW (barrel
+1,454 kW, convergent + throat 282 kW, bell 297 kW) against modified Bartz
+2,428 kW. Pr_t 0.85 on the medium mesh changes throat h_g by +2.25 percent and
+Q_total by +1.29 percent, so Pr_t accounts for +1.40 percentage points of the
+vs-Bartz offset; the rest is boundary-layer history, SST mixing and the
+empirical sigma factor. The Phase 3 CHT wall boundary-condition table is
+`analysis/results/phase2_cht_wall_bc.csv` with the s < 15 mm singularity
+clamped to 6,749 W/m2K (mean raw h_g over 15 to 25 mm).
 
 ---
 
@@ -640,13 +653,13 @@ general tolerance note ISO 2768-mK.
 - The full 360 flange and modal models use a smeared liner; local channel stiffness and mass are represented by the quarter-sector results and documented.
 - The single-channel fluid STEP is a 45-section ruled OCC loft (exact through every station); a smooth B-spline loft overshoots across the dense throat stations. Its volume matches the SolidCraft channel difference within 0.2 percent.
 - 3D contact and bolt elements are not available in CrucibleFEA; the flange FEA is bonded with equivalent preload, and NASA-STD-5020B margins are analytical.
-- Phase 2 is delivered with SU2 8.4.0 axisymmetric Euler and RANS SST. The VortexCFD compressible axisymmetric RANS extension remains in the tools repository but is not validated on wall-resolved grids and is not used for the delivered tables.
+- Phase 2 is delivered with SU2 8.4.0 axisymmetric Euler and RANS SST (SST-2003m, Tu = 5 percent, mu_t/mu = 10, Pr_t = 0.90 delivered and 0.85 sensitivity) on coarse 160x56, medium 200x80 and fine 240x100 meshes. The VortexCFD compressible axisymmetric RANS extension remains in the tools repository but is not validated on wall-resolved grids and is not used for the delivered tables.
 - The Phase 2 RANS is steady SST with a calorically perfect gas, isothermal 800 K wall and constant Prandtl number; radiation, wall catalysis and finite-rate chemistry are not modeled. The off-design Euler cases remain supersonic and attached at the exit; boundary-layer separation and shock cells are outside the inviscid model.
-- The Phase 2 RANS steady-state residual is limited by the adaptive CFL limit cycle (density residual about -5.5 on the 200x80 mesh, -4.6 on the 160x56 mesh); the wall heat flux and throat h_g were verified by mesh refinement and iteration continuation, with the tabulated values carrying the reported resolution band.
+- The Phase 2 RANS fine mesh reaches a steady residual floor: the energy residual drops 6.76 decades, while the density residual drops 5.44 decades and carries a 0.145-decade final-1000 ripple around a steady floor; this misses the strict 0.02-decade floor criterion and is flagged for review. The largest residual nodes are at the idealized leading-edge corner (s = 0 to 1.5 mm, r near 55.8 to 55.9 mm). Throat h_g and Q_total are stable to 0.000 percent over the final 1000 iterations. The RANS mass imbalance is the SU2 boundary-flux marker analysis; the nodal plane integral carries a no-slip corner bias of about 0.1 to 0.4 percent. The coarse and medium reference runs are used only for the three-mesh convergence comparison.
 - The v1 nozzle CFD repository test environment currently fails test collection because of missing optional dependencies; the new repo imports adapted modules and does not rely on that environment.
 - The external transfer line is not part of the strength or modal model.
 - The locked Rev B injector is a single-manifold assembly representing the fuel/coolant circuit and the mechanical head-end load path; separate LOX manifolding is outside scope.
-- The revised 1.0 to 1.6 MW heat-load estimate drives the LCH4 bulk across the pseudo-critical band near 210 K at 80 bar to estimated outlet densities of 54 to 31 kg/m3. At 18 mm transfer-line ID the bulk velocity would be about 87 to 151 m/s at those densities; this is a Phase 3 line-sizing check using the real bulk outlet state, with a larger 24 mm ID / 28 mm OD fallback recorded if pressure drop or two-phase margin fails. The Phase 2 RANS integrates to 2.06 MW (2.00 MW excluding the injector-face corner singularity, 11.3 percent of jet power), above this screening range; Phase 3 must use the Phase 2 h_g(z) profile and re-check the outlet state and line sizing.
+- The revised 1.0 to 1.6 MW heat-load estimate drives the LCH4 bulk across the pseudo-critical band near 210 K at 80 bar to estimated outlet densities of 54 to 31 kg/m3. At 18 mm transfer-line ID the bulk velocity would be about 87 to 151 m/s at those densities; this is a Phase 3 line-sizing check using the real bulk outlet state, with a larger 24 mm ID / 28 mm OD fallback recorded if pressure drop or two-phase margin fails. The Phase 2 clamped RANS integrates to 2,034 kW (raw 2,081 kW; 11.1 percent of jet power), above this screening range; the zonal split is barrel 1,454 kW, convergent + throat 282 kW, bell 297 kW (modified Bartz 2,428 kW). Phase 3 must use the exported `analysis/results/phase2_cht_wall_bc.csv` profile (h_g for s < 15 mm clamped to 6,749 W/m2K, the mean raw value over s = 15 to 25 mm) and re-check the outlet state and line sizing. The Pr_t sensitivity (+2.25 percent h_g, +1.29 percent Q_total from 0.90 to 0.85) is smaller than the -36.8 percent offset of the modified Bartz correlation.
 - Bolt preload changes with temperature through the CTE mismatch between A-286, Inconel 625 and 316L; the NASA-STD-5020B audit includes this delta at the hot-fire interface temperature.
 
 ---
@@ -719,14 +732,17 @@ Phase 2 SU2 delivery (2026-12-23): after the VortexCFD axisymmetric RANS
 extension proved unstable on wall-resolved grids, SU2 8.4.0 was adopted as
 the delivered Phase 2 solver. Axisymmetric Euler cases (design, 70,900 Pa and
 131,700 Pa back pressure) on a 240x72 mesh converge below rms[Rho] = -8 with
-0.033 percent mass imbalance; the wall-resolved RANS SST design case provides
-the wall heat flux, h_g and T_aw. Gate results, tables and the exact Bartz
-constants are in `analysis/results/phase2_cfd_validation.json` and
-`phase2_cfd_tables.md`, with figures in `analysis/figures/phase2_*.png`.
-The Euler cases give 5.201 kg/s and 0.033 percent imbalance; the RANS throat
-h_g is 8,777 W/m2K against 14,051 W/m2K modified Bartz (-37.5 percent, reported
-as measured), and the integrated wall heat load is 2.06 MW. Phase 3 thermal
-work has not started.
+0.033 percent mass imbalance. The tightened RANS study adds a 240x100 fine
+mesh (throat y+ 0.70) beside the 160x56 coarse and 200x80 medium references;
+the fine throat h_g is 8,882 W/m2K against 14,051 W/m2K modified Bartz (-36.8
+percent), the fine boundary-flux mass imbalance is 0.051 percent, and the
+medium-to-fine changes are +1.18 percent (h_g) and +0.98 percent (Q_total).
+Energy residual drops 6.76 decades and density 5.44 decades on a steady floor
+with a 0.145-decade ripple (flagged for review; see
+`analysis/results/phase2_cfd_validation.json`). The table, clamped CHT
+boundary-condition CSV, zonal heat loads, Pr_t sensitivity and figures are in
+`phase2_cfd_tables.md`, `phase2_cht_wall_bc.csv` and `phase2_*.png`. Phase 3
+thermal work has not started.
 
 ### Rev A confirmed decisions
 
