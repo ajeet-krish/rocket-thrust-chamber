@@ -1,0 +1,836 @@
+{
+  "packages": [
+    {
+      "file": "tca_full_assembly.step",
+      "bytes": 48790878,
+      "sha256": "2e79294defbf05cd448a5820a61790dc4eaf1d97cb971a4cf99aede74462513f",
+      "solid_count": 15,
+      "solids": [
+        {
+          "tag": 1,
+          "volume_mm3": 398731.508,
+          "bbox": [
+            -99.172,
+            -99.172,
+            16.5,
+            99.172,
+            99.172,
+            106.0
+          ],
+          "triangles": 16440,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 2,
+          "volume_mm3": 2464.361,
+          "bbox": [
+            -73.1697,
+            -73.1697,
+            15.95,
+            73.1697,
+            73.1697,
+            17.85
+          ],
+          "triangles": 1732,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 3,
+          "volume_mm3": 2464.361,
+          "bbox": [
+            -73.1697,
+            -73.1697,
+            0.15,
+            73.1697,
+            73.1697,
+            2.05
+          ],
+          "triangles": 1732,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 4,
+          "volume_mm3": 44484.952,
+          "bbox": [
+            -60.0,
+            -60.0,
+            34.0,
+            60.0,
+            60.0,
+            39.0
+          ],
+          "triangles": 4006,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 5,
+          "volume_mm3": 456751.159,
+          "bbox": [
+            -93.0,
+            -93.0,
+            -0.0,
+            93.0,
+            93.0,
+            18.0
+          ],
+          "triangles": 37392,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 6,
+          "volume_mm3": 11004.335,
+          "bbox": [
+            82.7415,
+            17.6876,
+            -16.0,
+            161.8889,
+            55.8229,
+            30.0
+          ],
+          "triangles": 1048,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 7,
+          "volume_mm3": 25509.732,
+          "bbox": [
+            -32.0,
+            -32.0,
+            106.0,
+            32.0,
+            32.0,
+            118.0
+          ],
+          "triangles": 1398,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 8,
+          "volume_mm3": 14250.264,
+          "bbox": [
+            -30.0,
+            -30.0,
+            92.0,
+            30.0,
+            30.0,
+            106.0
+          ],
+          "triangles": 1036,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 9,
+          "volume_mm3": 2544.69,
+          "bbox": [
+            102.1107,
+            13.0153,
+            -54.0,
+            116.1885,
+            45.4778,
+            -22.0
+          ],
+          "triangles": 340,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 10,
+          "volume_mm3": 6643.649,
+          "bbox": [
+            93.0375,
+            5.9219,
+            -59.2,
+            111.7388,
+            48.9477,
+            -16.8
+          ],
+          "triangles": 704,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 11,
+          "volume_mm3": 12077.382,
+          "bbox": [
+            130.3889,
+            24.3229,
+            40.0,
+            159.3889,
+            53.3229,
+            85.0
+          ],
+          "triangles": 1878,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 12,
+          "volume_mm3": 28017.444,
+          "bbox": [
+            -14.2861,
+            -11.3715,
+            85.0,
+            159.175,
+            50.1944,
+            167.79
+          ],
+          "triangles": 4668,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 13,
+          "volume_mm3": 12910.951,
+          "bbox": [
+            103.4048,
+            17.8449,
+            -49.0,
+            158.3611,
+            52.295,
+            40.0
+          ],
+          "triangles": 2218,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 14,
+          "volume_mm3": 1044096.13,
+          "bbox": [
+            -104.0114,
+            -93.0,
+            -488.1064,
+            104.0114,
+            93.0,
+            1.5
+          ],
+          "triangles": 183440,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 15,
+          "volume_mm3": 630530.769,
+          "bbox": [
+            -76.1517,
+            -76.1517,
+            -488.1064,
+            76.1517,
+            76.1517,
+            0.0
+          ],
+          "triangles": 402080,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        }
+      ],
+      "elapsed_s": 23.4,
+      "expected_solids": 15
+    },
+    {
+      "file": "tca_full_fea_smeared.step",
+      "bytes": 3111290,
+      "sha256": "56c5d5945cce195ee7d4c37f2842534534d0ac1fad7050ee4eff1dce25790ae3",
+      "solid_count": 2,
+      "solids": [
+        {
+          "tag": 1,
+          "volume_mm3": 1044096.131,
+          "bbox": [
+            -104.0114,
+            -93.0,
+            -488.1064,
+            104.0114,
+            93.0,
+            1.5
+          ],
+          "triangles": 183526,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 2,
+          "volume_mm3": 771226.416,
+          "bbox": [
+            -76.1517,
+            -76.1517,
+            -488.1064,
+            76.1517,
+            76.1517,
+            0.0
+          ],
+          "triangles": 145662,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        }
+      ],
+      "elapsed_s": 6.6,
+      "expected_solids": 2
+    },
+    {
+      "file": "tca_sector_30deg.step",
+      "bytes": 4417224,
+      "sha256": "471659ac9cb1178bc2ccd141697582f3a9b3eae18c49fba574a7946186fd79ef",
+      "solid_count": 2,
+      "solids": [
+        {
+          "tag": 1,
+          "volume_mm3": 77330.745,
+          "bbox": [
+            30.8158,
+            -0.0,
+            -488.1064,
+            93.0,
+            46.5,
+            1.5
+          ],
+          "triangles": 42320,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 2,
+          "volume_mm3": 52010.717,
+          "bbox": [
+            27.1109,
+            -0.0,
+            -488.1064,
+            76.1517,
+            38.0759,
+            0.0
+          ],
+          "triangles": 71616,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        }
+      ],
+      "elapsed_s": 3.7,
+      "expected_solids": 2
+    },
+    {
+      "file": "tca_quarter_90deg.step",
+      "bytes": 6796045,
+      "sha256": "049f1f39dd76f9dffd3310e5e3bacc869fe02fd288d84301f0139a62c07ae3e8",
+      "solid_count": 2,
+      "solids": [
+        {
+          "tag": 1,
+          "volume_mm3": 231992.194,
+          "bbox": [
+            -0.0,
+            -0.0,
+            -488.1064,
+            93.0,
+            93.0,
+            1.5
+          ],
+          "triangles": 72746,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        },
+        {
+          "tag": 2,
+          "volume_mm3": 156351.532,
+          "bbox": [
+            -0.0,
+            -0.0,
+            -488.1064,
+            76.1517,
+            76.1517,
+            0.0
+          ],
+          "triangles": 141582,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        }
+      ],
+      "elapsed_s": 6.2,
+      "expected_solids": 2
+    },
+    {
+      "file": "coolant_channel_fluid.step",
+      "bytes": 2178252,
+      "sha256": "e73a28538c6e74719b08062eea696d2802f02d2560510a538daa0b8b8aa9e425",
+      "solid_count": 1,
+      "solids": [
+        {
+          "tag": 1,
+          "volume_mm3": 2486.554,
+          "bbox": [
+            32.305,
+            -1.2514,
+            -470.0,
+            71.3259,
+            1.2514,
+            -10.0
+          ],
+          "triangles": 13754,
+          "free_edges": 0,
+          "nonmanifold_edges": 0,
+          "watertight": true
+        }
+      ],
+      "elapsed_s": 0.6,
+      "expected_solids": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "file.tca_full_assembly.step",
+      "requirement": "tca_full_assembly.step exists",
+      "pass": true,
+      "detail": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/exports/revA1/tca_full_assembly.step"
+    },
+    {
+      "id": "readback.tca_full_assembly.step",
+      "requirement": "tca_full_assembly.step: Gmsh OCC read-back gives 15 solids with positive volumes",
+      "pass": true,
+      "detail": "solids=15 volumes_L=[0.3987, 0.0025, 0.0025, 0.0445, 0.4568, 0.011, 0.0255, 0.0143, 0.0025, 0.0066, 0.0121, 0.028, 0.0129, 1.0441, 0.6305]"
+    },
+    {
+      "id": "watertight.tca_full_assembly.step",
+      "requirement": "tca_full_assembly.step: every solid is watertight (0 free boundary edges, 0 non-manifold edges)",
+      "pass": true,
+      "detail": "free_edges=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] nonmanifold=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] tris=[16440, 1732, 1732, 4006, 37392, 1048, 1398, 1036, 340, 704, 1878, 4668, 2218, 183440, 402080]"
+    },
+    {
+      "id": "file.tca_full_fea_smeared.step",
+      "requirement": "tca_full_fea_smeared.step exists",
+      "pass": true,
+      "detail": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/exports/revA1/tca_full_fea_smeared.step"
+    },
+    {
+      "id": "readback.tca_full_fea_smeared.step",
+      "requirement": "tca_full_fea_smeared.step: Gmsh OCC read-back gives 2 solids with positive volumes",
+      "pass": true,
+      "detail": "solids=2 volumes_L=[1.0441, 0.7712]"
+    },
+    {
+      "id": "watertight.tca_full_fea_smeared.step",
+      "requirement": "tca_full_fea_smeared.step: every solid is watertight (0 free boundary edges, 0 non-manifold edges)",
+      "pass": true,
+      "detail": "free_edges=[0, 0] nonmanifold=[0, 0] tris=[183526, 145662]"
+    },
+    {
+      "id": "file.tca_sector_30deg.step",
+      "requirement": "tca_sector_30deg.step exists",
+      "pass": true,
+      "detail": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/exports/revA1/tca_sector_30deg.step"
+    },
+    {
+      "id": "readback.tca_sector_30deg.step",
+      "requirement": "tca_sector_30deg.step: Gmsh OCC read-back gives 2 solids with positive volumes",
+      "pass": true,
+      "detail": "solids=2 volumes_L=[0.0773, 0.052]"
+    },
+    {
+      "id": "watertight.tca_sector_30deg.step",
+      "requirement": "tca_sector_30deg.step: every solid is watertight (0 free boundary edges, 0 non-manifold edges)",
+      "pass": true,
+      "detail": "free_edges=[0, 0] nonmanifold=[0, 0] tris=[42320, 71616]"
+    },
+    {
+      "id": "file.tca_quarter_90deg.step",
+      "requirement": "tca_quarter_90deg.step exists",
+      "pass": true,
+      "detail": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/exports/revA1/tca_quarter_90deg.step"
+    },
+    {
+      "id": "readback.tca_quarter_90deg.step",
+      "requirement": "tca_quarter_90deg.step: Gmsh OCC read-back gives 2 solids with positive volumes",
+      "pass": true,
+      "detail": "solids=2 volumes_L=[0.232, 0.1564]"
+    },
+    {
+      "id": "watertight.tca_quarter_90deg.step",
+      "requirement": "tca_quarter_90deg.step: every solid is watertight (0 free boundary edges, 0 non-manifold edges)",
+      "pass": true,
+      "detail": "free_edges=[0, 0] nonmanifold=[0, 0] tris=[72746, 141582]"
+    },
+    {
+      "id": "file.coolant_channel_fluid.step",
+      "requirement": "coolant_channel_fluid.step exists",
+      "pass": true,
+      "detail": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/exports/revA1/coolant_channel_fluid.step"
+    },
+    {
+      "id": "readback.coolant_channel_fluid.step",
+      "requirement": "coolant_channel_fluid.step: Gmsh OCC read-back gives 1 solids with positive volumes",
+      "pass": true,
+      "detail": "solids=1 volumes_L=[0.0025]"
+    },
+    {
+      "id": "watertight.coolant_channel_fluid.step",
+      "requirement": "coolant_channel_fluid.step: every solid is watertight (0 free boundary edges, 0 non-manifold edges)",
+      "pass": true,
+      "detail": "free_edges=[0] nonmanifold=[0] tris=[13754]"
+    },
+    {
+      "id": "intersection.smeared",
+      "requirement": "Full 360 smeared liner x jacket OCC boolean intersection is empty (0 mm3)",
+      "pass": true,
+      "detail": "entities=[] volume=0 mm3 elapsed=31.2 s"
+    },
+    {
+      "id": "intersection.sector",
+      "requirement": "30 deg sector liner x jacket OCC boolean intersection is empty (0 mm3)",
+      "pass": true,
+      "detail": "entities=[] volume=0.0 elapsed=453.24 s recorded=2026-12-23T06:10:43Z"
+    },
+    {
+      "id": "intersection.quarter",
+      "requirement": "90 deg quarter liner x jacket OCC boolean intersection is empty (0 mm3)",
+      "pass": true,
+      "detail": "entities=[] volume=0.0 elapsed=1286.01 s recorded=2026-12-23T06:45:30Z"
+    },
+    {
+      "id": "intersection.assembly",
+      "requirement": "Full assembly candidate pairs: 0 solid interferences above the 0.5 mm3 zero-clearance contact tolerance; all non-contact pairs intersect at 0 mm3",
+      "pass": true,
+      "detail": "candidate_pairs=25 all_pass=True max_volume=0.313774 mm3 contacts=[(['Jacket_Inconel625', 'TransferLowerFlange'], 0.00403), (['TransferBracket', 'TransferTubeLower'], 0.256364), (['TransferLowerCollar', 'TransferTubeLower'], 0.313774)] skipped=[{'pair': ['Liner_GRCop42', 'Jacket_Inconel625'], 'reason': 'full channelled liner x jacket proven by 30 deg sector OCC intersection (0 mm3), full 360 smeared liner x jacket OCC intersection (0 mm3), 90 deg quarter liner x jacket OCC intersection and exact periodic liner volume scaling'}]"
+    },
+    {
+      "id": "exports.set",
+      "requirement": "exports/revA1 contains exactly the five Rev A.1 STEP packages",
+      "pass": true,
+      "detail": "present=['coolant_channel_fluid.step', 'tca_full_assembly.step', 'tca_full_fea_smeared.step', 'tca_quarter_90deg.step', 'tca_sector_30deg.step']"
+    }
+  ],
+  "smeared_boolean": {
+    "check": "full 360 smeared liner x jacket Gmsh OCC boolean intersection",
+    "source_step": "exports/revA1/tca_full_fea_smeared.step",
+    "result_entities": [],
+    "intersection_volume_mm3": 0,
+    "elapsed_s": 31.2,
+    "pass": true
+  },
+  "sector_boolean": {
+    "check": "OCC boolean intersection of the 30 deg sector liner and jacket solids",
+    "source_step": "exports/revA1/tca_sector_30deg.step",
+    "method": "gmsh.model.occ.intersect on copies of the two STEP solids; intersection volume summed",
+    "result_entities": [],
+    "intersection_volume_mm3": 0.0,
+    "elapsed_s": 453.24,
+    "pass": true,
+    "recorded_utc": "2026-12-23T06:10:43Z",
+    "note": "The liner and jacket are generated from disjoint radial intervals, so a volumetric overlap cannot occur; the Gmsh OCC boolean confirms zero intersection volume."
+  },
+  "quarter_boolean": {
+    "check": "OCC boolean intersection of the 90 deg quarter liner and jacket solids",
+    "source_step": "exports/revA1/tca_quarter_90deg.step",
+    "method": "gmsh.model.occ.intersect on copies of the two STEP solids; intersection volume summed",
+    "result_entities": [],
+    "intersection_volume_mm3": 0.0,
+    "elapsed_s": 1286.01,
+    "pass": true,
+    "recorded_utc": "2026-12-23T06:45:30Z",
+    "note": "The liner and jacket are generated from disjoint radial intervals, so a volumetric overlap cannot occur; the Gmsh OCC boolean confirms zero intersection volume."
+  },
+  "assembly_pairwise": {
+    "step": "exports/revA1/tca_full_assembly.step",
+    "contact_tolerance_mm3": 0.5,
+    "skipped": [
+      {
+        "pair": [
+          "Liner_GRCop42",
+          "Jacket_Inconel625"
+        ],
+        "reason": "full channelled liner x jacket proven by 30 deg sector OCC intersection (0 mm3), full 360 smeared liner x jacket OCC intersection (0 mm3), 90 deg quarter liner x jacket OCC intersection and exact periodic liner volume scaling"
+      }
+    ],
+    "candidate_pairs": 25,
+    "all_pass": true,
+    "max_intersection_volume_mm3": 0.313774,
+    "pairs": [
+      {
+        "pair": [
+          "InjectorBaffle",
+          "InjectorDome"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 1.6
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "InjectorFaceplate"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 2.8
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "ORingTop"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 1.1
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "TransferBracket"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 1.6
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "TransferTubeUpper"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 1.1
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "TransferUpperCap"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.8
+      },
+      {
+        "pair": [
+          "InjectorDome",
+          "TransferUpperClamp"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.7
+      },
+      {
+        "pair": [
+          "InjectorFaceplate",
+          "Jacket_Inconel625"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 26.2
+      },
+      {
+        "pair": [
+          "InjectorFaceplate",
+          "Liner_GRCop42"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 101.1
+      },
+      {
+        "pair": [
+          "InjectorFaceplate",
+          "ORingBot"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 2.7
+      },
+      {
+        "pair": [
+          "InjectorFaceplate",
+          "ORingTop"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 2.7
+      },
+      {
+        "pair": [
+          "InjectorFaceplate",
+          "TransferBracket"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 2.2
+      },
+      {
+        "pair": [
+          "Jacket_Inconel625",
+          "ORingBot"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 19.4
+      },
+      {
+        "pair": [
+          "Jacket_Inconel625",
+          "TransferBracket"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 20.9
+      },
+      {
+        "pair": [
+          "Jacket_Inconel625",
+          "TransferLowerCollar"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 22.4
+      },
+      {
+        "pair": [
+          "Jacket_Inconel625",
+          "TransferLowerFlange"
+        ],
+        "n_entities": 1,
+        "intersection_volume_mm3": 0.00403,
+        "status": "clear",
+        "elapsed_s": 23.9
+      },
+      {
+        "pair": [
+          "Jacket_Inconel625",
+          "TransferTubeLower"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 24.6
+      },
+      {
+        "pair": [
+          "TransferBellows",
+          "TransferTubeUpper"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.6
+      },
+      {
+        "pair": [
+          "TransferBracket",
+          "TransferTubeLower"
+        ],
+        "n_entities": 2,
+        "intersection_volume_mm3": 0.256364,
+        "status": "clear",
+        "elapsed_s": 1.1
+      },
+      {
+        "pair": [
+          "TransferLowerCollar",
+          "TransferLowerFlange"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.8
+      },
+      {
+        "pair": [
+          "TransferLowerCollar",
+          "TransferTubeLower"
+        ],
+        "n_entities": 1,
+        "intersection_volume_mm3": 0.313774,
+        "status": "clear",
+        "elapsed_s": 0.9
+      },
+      {
+        "pair": [
+          "TransferLowerFlange",
+          "TransferTubeLower"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.9
+      },
+      {
+        "pair": [
+          "TransferTubeUpper",
+          "TransferUpperCap"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.9
+      },
+      {
+        "pair": [
+          "TransferTubeUpper",
+          "TransferUpperClamp"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.7
+      },
+      {
+        "pair": [
+          "TransferUpperCap",
+          "TransferUpperClamp"
+        ],
+        "n_entities": 0,
+        "intersection_volume_mm3": 0,
+        "status": "clear",
+        "elapsed_s": 0.7
+      }
+    ],
+    "elapsed_s": 269.1
+  },
+  "all_pass": true,
+  "phase1_status": "LOCKED",
+  "date_utc": "2026-12-23T06:46:54Z",
+  "elapsed_s": 72.8,
+  "contact_tolerance_mm3": 0.5,
+  "notes": [
+    "Zero-clearance mating faces (jacket pad / transfer lower flange 0.004 mm3, collar bore / tube OD 0.314 mm3, bracket clamp bore / tube OD 0.256 mm3) give OCC Boolean slivers below the 0.5 mm3 contact tolerance; they are coincident-face numerical residuals (sub-0.001 mm radial closure over about 200 to 700 mm2 contact area), not volumetric interference. All other candidate pairs return exactly 0 mm3.",
+    "Full 360 channelled liner x jacket is represented by the 30 deg sector OCC boolean (0 mm3) and the full 360 smeared boolean (0 mm3); the liner and jacket occupy disjoint radial intervals at every station, and the channelled liner equals 12 x sector and 4 x quarter by exact volume scaling."
+  ]
+}

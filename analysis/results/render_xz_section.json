@@ -1,0 +1,104 @@
+{
+  "outputs": [
+    "exports/revA1/renders/xz_section_full.png",
+    "exports/revA1/renders/xz_section_forward_detail.png",
+    "exports/revA1/renders/xz_section_throat_aft_detail.png",
+    "exports/revA1/renders/xz_section_wall_detail.png"
+  ],
+  "injector_slice": {
+    "solids": 19,
+    "steel_tris": 12767,
+    "oring_tris": 272
+  },
+  "text_overlap_checks": [
+    {
+      "figure": "full XZ half-section",
+      "text_boxes": 16,
+      "overlaps": 0,
+      "texts": [
+        "Rev B injector\n316L, 18 mm faceplate",
+        "TCA flange + pilot lip\nr 90-93, Z 0..+1.5",
+        "10 mm head wall\nchannels start Z = -10",
+        "Forward 45 deg cavity\nZ -10 to -49.17, R 67",
+        "60 channels\n1.0 / 1.0 / 4.0 mm walls",
+        "TVC ring s 280-310\nR_out 68.83",
+        "Aft conformal plenum\ns 434.1-478.0, R_out 80.1",
+        "Exit ring\nR_out 83.15",
+        "Rao bell D_e 143.88\ntheta_n 24, theta_e 10",
+        "Throat D_t 62.61 at s 366.79",
+        "Z = 0 datum",
+        "axis label",
+        "legend",
+        "title",
+        "xlabel",
+        "ylabel"
+      ],
+      "output": "exports/revA1/renders/xz_section_full.png",
+      "geometry": "full XZ half-section"
+    },
+    {
+      "figure": "forward interface detail",
+      "text_boxes": 16,
+      "overlaps": 0,
+      "texts": [
+        "Locked Rev B faceplate\n(18 mm, 316L)",
+        "Dome / LCH4 fuel inlet (locked Rev B)",
+        "Pilot lip r 90-93,\nZ 0..+1.5 in recess",
+        "Gland land at Z = 0\nr 64.25-67.75",
+        "Lower O-ring in faceplate gland\nr 64.25-67.75, Z 0..2.2",
+        "Bolt hole dia 9\ndrilled through flange",
+        "10 mm head wall\n(channel ends at s = 10)",
+        "Channel roof opens to the\nforward manifold cavity, s 10-49.17",
+        "45 deg double-conical cavity: cones meet Z = -17.17,\ncylindrical band to Z = -42, floor cone to Z = -49.17, R 67",
+        "Inconel 625 shroud R 71, 4.0 mm wall,\n2.5 mm root fillet to the flange",
+        "TCA flange 12 x dia 9 holes\non dia 162 BCD (az 0..330)",
+        "Forward outlet ports dia 18 at az 15 / 195,\nZ = -38 (out of this cut plane)",
+        "legend",
+        "title",
+        "xlabel",
+        "ylabel"
+      ],
+      "output": "exports/revA1/renders/xz_section_forward_detail.png",
+      "geometry": "forward interface detail"
+    },
+    {
+      "figure": "throat and aft manifold detail",
+      "text_boxes": 12,
+      "overlaps": 0,
+      "texts": [
+        "Throat D_t 62.61 mm at s 366.79\nchannel 1.883 x 2.278 mm, A 3.657 mm2",
+        "Hot wall 1.0 mm GRCop-42",
+        "Closeout 1.0 mm GRCop-42",
+        "Inconel 625 jacket 4.0 mm",
+        "Aft conformal plenum: straight s 447-471, depth 8.5,\n45 deg end cones, cavity s 434.1-478.0",
+        "Aft inlet port dia 20 at az 0 / 180,\nZ = -459 (bore shown in section)",
+        "Exit ring R_out 83.15,\ns 479.3-488.11, 3 mm build",
+        "Rao 80 % bell, D_e 143.88 mm\nat Z = -488.11",
+        "legend",
+        "title",
+        "xlabel",
+        "ylabel"
+      ],
+      "output": "exports/revA1/renders/xz_section_throat_aft_detail.png",
+      "geometry": "throat and aft manifold detail"
+    },
+    {
+      "figure": "barrel wall detail",
+      "text_boxes": 8,
+      "overlaps": 0,
+      "texts": [
+        "GRCop-42 hot wall 1.0 mm",
+        "LCH4 channel: 2.40 mm floor, 2.476 mm spring,\n1.80 mm straight side + 1.031 mm crown, h_total 2.831 mm",
+        "GRCop-42 closeout 1.0 mm",
+        "Inconel 625 jacket 4.0 mm",
+        "legend",
+        "title",
+        "xlabel",
+        "ylabel"
+      ],
+      "output": "exports/revA1/renders/xz_section_wall_detail.png",
+      "geometry": "barrel wall detail"
+    }
+  ],
+  "note": "Injector is a Gmsh OCC Y=0 slab slice of the locked STEP with the old adapter ring removed, projected to XZ; TCA polygons are the exact Rev A.1 basis polygons used by the SolidCraft build. All annotation, legend, title and axis-label text boxes were checked pairwise: 0 overlaps."
+}

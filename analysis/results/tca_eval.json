@@ -1,0 +1,1615 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 590079.488602586,
+      "bbox": {
+        "max": [
+          76.152,
+          76.15200000000002,
+          0.0
+        ],
+        "min": [
+          -76.152,
+          -76.152,
+          -488.1064
+        ]
+      },
+      "center_of_mass": [
+        -3.4472645442574677e-13,
+        -5.687023474472814e-13,
+        -237.67983907167346
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 10222,
+      "face_types": {
+        "cone": 1803,
+        "cylinder": 66,
+        "other": 1500,
+        "plane": 126
+      },
+      "faces": 3495,
+      "kernel": {
+        "edges": 10654,
+        "faces": 3710,
+        "shells": 1,
+        "vertices": 6830
+      },
+      "mass_g": 840.7918599378038,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Liner_GRCop42",
+      "notes": [],
+      "vertices": 6613,
+      "volume_mm3": 651776.6356107006
+    },
+    {
+      "area_mm2": 492990.4232354512,
+      "bbox": {
+        "max": [
+          97.90526175207697,
+          110.00000000000001,
+          1.5000000000000002
+        ],
+        "min": [
+          -97.90526175207697,
+          -110.00000000000001,
+          -488.1064
+        ]
+      },
+      "center_of_mass": [
+        -0.05396623600921844,
+        0.2014047390868343,
+        -216.89866744134713
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 1344,
+      "face_types": {
+        "cone": 590,
+        "cylinder": 48,
+        "plane": 31
+      },
+      "faces": 669,
+      "kernel": {
+        "edges": 1680,
+        "faces": 836,
+        "shells": 1,
+        "vertices": 867
+      },
+      "mass_g": 1343.473958880898,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Jacket_Inconel625",
+      "notes": [],
+      "vertices": 698,
+      "volume_mm3": 1041452.6813030215
+    },
+    {
+      "area_mm2": 48758.98253078686,
+      "bbox": {
+        "max": [
+          137.57035701216284,
+          45.64647737636097,
+          148.0
+        ],
+        "min": [
+          -12.00000027856407,
+          -11.99999896038484,
+          -62.00000000000001
+        ]
+      },
+      "center_of_mass": [
+        92.72521238216564,
+        24.84564726474826,
+        73.18063929172675
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 162,
+      "face_types": {
+        "cylinder": 80,
+        "plane": 2
+      },
+      "faces": 82,
+      "kernel": {
+        "edges": 240,
+        "faces": 82,
+        "shells": 1,
+        "vertices": 160
+      },
+      "mass_g": 62.542453866679566,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "TransferLine_316L",
+      "notes": [],
+      "vertices": 82,
+      "volume_mm3": 48482.52237727098
+    }
+  ],
+  "body_count": 3,
+  "params": [],
+  "sketches": [
+    {
+      "curves": 830,
+      "dof": 1660,
+      "id": 1,
+      "name": "LinerProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 826,
+      "dof": 1652,
+      "id": 3,
+      "name": "JacketShellProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 6,
+      "dof": 12,
+      "id": 5,
+      "name": "ForwardFlangeProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 4,
+      "dof": 8,
+      "id": 7,
+      "name": "ShroudFwdProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 16,
+      "dof": 32,
+      "id": 9,
+      "name": "ShroudAftProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 4,
+      "dof": 8,
+      "id": 11,
+      "name": "ExitLipProfile",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 28,
+      "name": "CH00_s028",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 29,
+      "name": "CH01_s040",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 30,
+      "name": "CH02_s060",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 31,
+      "name": "CH03_s090",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 32,
+      "name": "CH04_s120",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 33,
+      "name": "CH05_s160",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 34,
+      "name": "CH06_s200",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 35,
+      "name": "CH07_s240",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 36,
+      "name": "CH08_s280",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 37,
+      "name": "CH09_s300",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 38,
+      "name": "CH10_s313",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 39,
+      "name": "CH11_s316",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 40,
+      "name": "CH12_s320",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 41,
+      "name": "CH13_s323",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 42,
+      "name": "CH14_s327",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 43,
+      "name": "CH15_s331",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 44,
+      "name": "CH16_s335",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 45,
+      "name": "CH17_s340",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 46,
+      "name": "CH18_s342",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 47,
+      "name": "CH19_s344",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 48,
+      "name": "CH20_s347",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 49,
+      "name": "CH21_s350",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 50,
+      "name": "CH22_s352",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 51,
+      "name": "CH23_s354",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 52,
+      "name": "CH24_s357",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 53,
+      "name": "CH25_s360",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 54,
+      "name": "CH26_s362",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 55,
+      "name": "CH27_s364",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 56,
+      "name": "CH28_s367",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 57,
+      "name": "CH29_s368",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 58,
+      "name": "CH30_s370",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 59,
+      "name": "CH31_s373",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 60,
+      "name": "CH32_s376",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 61,
+      "name": "CH33_s381",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 62,
+      "name": "CH34_s387",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 63,
+      "name": "CH35_s395",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 64,
+      "name": "CH36_s405",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 65,
+      "name": "CH37_s415",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 66,
+      "name": "CH38_s430",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 67,
+      "name": "CH39_s445",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 68,
+      "name": "CH40_s459",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 69,
+      "name": "CH41_s468",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 17,
+      "dof": 34,
+      "id": 70,
+      "name": "CH42_s470",
+      "profiles": 1,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 4,
+      "dof": 8,
+      "id": 73,
+      "name": "FwdPlenumProfile_Liner",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 4,
+      "dof": 8,
+      "id": 75,
+      "name": "FwdPlenumProfile_Jacket",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 23,
+      "dof": 46,
+      "id": 77,
+      "name": "AftPlenumProfile_Liner",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 23,
+      "dof": 46,
+      "id": 79,
+      "name": "AftPlenumProfile_Jacket",
+      "profiles": 1,
+      "status": "solved",
+      "visible": false,
+      "wires_ok": true
+    },
+    {
+      "curves": 45,
+      "dof": 92,
+      "id": 90,
+      "name": "TransferPath",
+      "profiles": 0,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    },
+    {
+      "curves": 2,
+      "dof": 2,
+      "id": 91,
+      "name": "TransferProfile",
+      "profiles": 2,
+      "status": "solved",
+      "visible": true,
+      "wires_ok": true
+    }
+  ],
+  "timeline": [
+    {
+      "error": null,
+      "id": 1,
+      "ms": 3.428375,
+      "name": "LinerProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 2,
+      "ms": 558.641541,
+      "name": "LinerRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 3,
+      "ms": 3.188458,
+      "name": "JacketShellProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 4,
+      "ms": 508.06462500000004,
+      "name": "JacketShellRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 5,
+      "ms": 0.053459,
+      "name": "ForwardFlangeProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 6,
+      "ms": 4.551458,
+      "name": "ForwardFlangeRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 7,
+      "ms": 0.030375,
+      "name": "ShroudFwdProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 8,
+      "ms": 2.084667,
+      "name": "ShroudFwdRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 9,
+      "ms": 0.06995799999999999,
+      "name": "ShroudAftProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 10,
+      "ms": 8.283875,
+      "name": "ShroudAftRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 11,
+      "ms": 0.0405,
+      "name": "ExitLipProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 12,
+      "ms": 2.8534580000000003,
+      "name": "ExitLipRevolve",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 13,
+      "ms": 1.1179160000000001,
+      "name": "BossFwdOutNeck1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 14,
+      "ms": 1.163083,
+      "name": "BossFwdOutFlange1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 15,
+      "ms": 1.167208,
+      "name": "BossFwdOutNeck2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 16,
+      "ms": 1.072541,
+      "name": "BossFwdOutFlange2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 17,
+      "ms": 1.137833,
+      "name": "BossFwdPurgeNeck",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 18,
+      "ms": 1.226042,
+      "name": "BossFwdPurgeFlange",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 19,
+      "ms": 1.05175,
+      "name": "BossAftInNeck1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 20,
+      "ms": 0.988875,
+      "name": "BossAftInFlange1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 21,
+      "ms": 0.992375,
+      "name": "BossAftInNeck2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 22,
+      "ms": 1.0230000000000001,
+      "name": "BossAftInFlange2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 23,
+      "ms": 0.9660829999999999,
+      "name": "BossAftPurgeNeck1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 24,
+      "ms": 0.957792,
+      "name": "BossAftPurgeFlange1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 25,
+      "ms": 0.919625,
+      "name": "BossAftPurgeNeck2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 26,
+      "ms": 0.907667,
+      "name": "BossAftPurgeFlange2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 27,
+      "ms": 458.791875,
+      "name": "JacketUnion",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CombineFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 28,
+      "ms": 0.091209,
+      "name": "CH00_s028",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 29,
+      "ms": 0.032084,
+      "name": "CH01_s040",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 30,
+      "ms": 0.017124999999999998,
+      "name": "CH02_s060",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 31,
+      "ms": 0.016625,
+      "name": "CH03_s090",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 32,
+      "ms": 0.016125,
+      "name": "CH04_s120",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 33,
+      "ms": 0.015833,
+      "name": "CH05_s160",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 34,
+      "ms": 0.015959,
+      "name": "CH06_s200",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 35,
+      "ms": 0.016082999999999997,
+      "name": "CH07_s240",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 36,
+      "ms": 0.022792,
+      "name": "CH08_s280",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 37,
+      "ms": 0.017207999999999998,
+      "name": "CH09_s300",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 38,
+      "ms": 0.015708,
+      "name": "CH10_s313",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 39,
+      "ms": 0.064708,
+      "name": "CH11_s316",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 40,
+      "ms": 0.055666,
+      "name": "CH12_s320",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 41,
+      "ms": 0.08141599999999999,
+      "name": "CH13_s323",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 42,
+      "ms": 0.06525,
+      "name": "CH14_s327",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 43,
+      "ms": 0.058165999999999995,
+      "name": "CH15_s331",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 44,
+      "ms": 0.05325,
+      "name": "CH16_s335",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 45,
+      "ms": 0.052125,
+      "name": "CH17_s340",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 46,
+      "ms": 0.054042,
+      "name": "CH18_s342",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 47,
+      "ms": 0.057583,
+      "name": "CH19_s344",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 48,
+      "ms": 0.051125000000000004,
+      "name": "CH20_s347",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 49,
+      "ms": 0.057292,
+      "name": "CH21_s350",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 50,
+      "ms": 0.052417000000000005,
+      "name": "CH22_s352",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 51,
+      "ms": 0.054375,
+      "name": "CH23_s354",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 52,
+      "ms": 0.054292,
+      "name": "CH24_s357",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 53,
+      "ms": 0.051666000000000004,
+      "name": "CH25_s360",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 54,
+      "ms": 0.050832999999999996,
+      "name": "CH26_s362",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 55,
+      "ms": 0.055208,
+      "name": "CH27_s364",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 56,
+      "ms": 0.050167,
+      "name": "CH28_s367",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 57,
+      "ms": 0.050917000000000004,
+      "name": "CH29_s368",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 58,
+      "ms": 0.050917000000000004,
+      "name": "CH30_s370",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 59,
+      "ms": 0.051209,
+      "name": "CH31_s373",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 60,
+      "ms": 0.055791999999999994,
+      "name": "CH32_s376",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 61,
+      "ms": 0.050583,
+      "name": "CH33_s381",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 62,
+      "ms": 0.052,
+      "name": "CH34_s387",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 63,
+      "ms": 0.05275,
+      "name": "CH35_s395",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 64,
+      "ms": 0.050083,
+      "name": "CH36_s405",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 65,
+      "ms": 0.052292,
+      "name": "CH37_s415",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 66,
+      "ms": 0.054041,
+      "name": "CH38_s430",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 67,
+      "ms": 0.055209,
+      "name": "CH39_s445",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 68,
+      "ms": 0.051084,
+      "name": "CH40_s459",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 69,
+      "ms": 0.05,
+      "name": "CH41_s468",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 70,
+      "ms": 0.051042,
+      "name": "CH42_s470",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 71,
+      "ms": 3826.12125,
+      "name": "ChannelCut",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "LoftFeature",
+      "warning": "the cut leaves a closed cavity inside `Liner_GRCop42` that opens on no face, taking 2384.26 mm³ (extend the tool through the face to open it)"
+    },
+    {
+      "error": null,
+      "id": 72,
+      "ms": 231564.867042,
+      "name": "Channels60",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CircularPatternFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 73,
+      "ms": 0.078292,
+      "name": "FwdPlenumProfile_Liner",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 74,
+      "ms": 3285.506708,
+      "name": "FwdPlenumCut_Liner",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 75,
+      "ms": 0.022375,
+      "name": "FwdPlenumProfile_Jacket",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 76,
+      "ms": 195.527084,
+      "name": "FwdPlenumCut_Jacket",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 77,
+      "ms": 0.129542,
+      "name": "AftPlenumProfile_Liner",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 78,
+      "ms": 23184.881084,
+      "name": "AftPlenumCut_Liner",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 79,
+      "ms": 0.034792000000000003,
+      "name": "AftPlenumProfile_Jacket",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 80,
+      "ms": 199.565834,
+      "name": "AftPlenumCut_Jacket",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "RevolveFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 81,
+      "ms": 92.308458,
+      "name": "BoreFwdOut1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 82,
+      "ms": 92.360291,
+      "name": "BoreFwdOut2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 83,
+      "ms": 89.921084,
+      "name": "BoreFwdPurge",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 84,
+      "ms": 113.990458,
+      "name": "BoreAftIn1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 85,
+      "ms": 114.848125,
+      "name": "BoreAftIn2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 86,
+      "ms": 90.66258400000001,
+      "name": "BoreAftPurge1",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 87,
+      "ms": 91.400292,
+      "name": "BoreAftPurge2",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 88,
+      "ms": 80.008791,
+      "name": "BoltHole",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CylinderFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 89,
+      "ms": 189.772417,
+      "name": "BoltHoles12",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "CircularPatternFeature",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 90,
+      "ms": 0.149542,
+      "name": "TransferPath",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 91,
+      "ms": 0.033834,
+      "name": "TransferProfile",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "Sketch",
+      "warning": null
+    },
+    {
+      "error": null,
+      "id": 92,
+      "ms": 3787.399,
+      "name": "TransferLineSweep",
+      "rolled_back": false,
+      "suppressed": false,
+      "type": "SweepFeature",
+      "warning": null
+    }
+  ],
+  "total": {
+    "area_mm2": 1131828.894368824,
+    "edges": 11728,
+    "faces": 4246,
+    "mass_g": 2246.808272685381,
+    "open_bodies_skipped": 0,
+    "vertices": 7393,
+    "volume_mm3": 1741711.839290993
+  }
+}

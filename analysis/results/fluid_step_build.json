@@ -1,0 +1,17 @@
+{
+  "stations": 45,
+  "solids": 1,
+  "volume_mm3": 2486.5541800999836,
+  "bbox": [
+    32.3049999,
+    -1.2514001000000001,
+    -470.0000001,
+    71.3259001,
+    1.2514001000000001,
+    -9.9999999
+  ],
+  "method": "Gmsh OCC addThruSections ruled loft (exact through all 45 parametric stations)",
+  "solidcraft_volume_mm3": 2481.904903638654,
+  "solidcraft_definition": "(smeared liner - full 60-channel liner volume) / 60",
+  "relative_difference_vs_solidcraft": 0.0018732693805122366
+}

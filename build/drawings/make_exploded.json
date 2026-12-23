@@ -1,0 +1,36 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "TransferTubeLower_316L",
+     "TransferTubeUpper_316L",
+     "TransferBellows_316L",
+     "TransferLowerFlange_316L",
+     "TransferLowerCollar_316L",
+     "TransferUpperCap_316L",
+     "TransferUpperClamp_316L",
+     "TransferBracket_316L"
+    ],
+    "copy": true,
+    "translate": [
+     130.399987,
+     34.940571,
+     0.0
+    ],
+    "body_names": [
+     "EXP_TransferTubeLower_316L",
+     "EXP_TransferTubeUpper_316L",
+     "EXP_TransferBellows_316L",
+     "EXP_TransferLowerFlange_316L",
+     "EXP_TransferLowerCollar_316L",
+     "EXP_TransferUpperCap_316L",
+     "EXP_TransferUpperClamp_316L",
+     "EXP_TransferBracket_316L"
+    ],
+    "name": "ExplodeTransferLine"
+   }
+  }
+ ]
+}

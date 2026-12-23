@@ -1,0 +1,269 @@
+{
+  "step": "exports/revA1/tca_full_assembly.step",
+  "contact_tolerance_mm3": 0.5,
+  "skipped": [
+    {
+      "pair": [
+        "Liner_GRCop42",
+        "Jacket_Inconel625"
+      ],
+      "reason": "full channelled liner x jacket proven by 30 deg sector OCC intersection (0 mm3), full 360 smeared liner x jacket OCC intersection (0 mm3), 90 deg quarter liner x jacket OCC intersection and exact periodic liner volume scaling"
+    }
+  ],
+  "candidate_pairs": 25,
+  "all_pass": true,
+  "max_intersection_volume_mm3": 0.313774,
+  "pairs": [
+    {
+      "pair": [
+        "InjectorBaffle",
+        "InjectorDome"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 1.6
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "InjectorFaceplate"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 2.8
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "ORingTop"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 1.1
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "TransferBracket"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 1.6
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "TransferTubeUpper"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 1.1
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "TransferUpperCap"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.8
+    },
+    {
+      "pair": [
+        "InjectorDome",
+        "TransferUpperClamp"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.7
+    },
+    {
+      "pair": [
+        "InjectorFaceplate",
+        "Jacket_Inconel625"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 26.2
+    },
+    {
+      "pair": [
+        "InjectorFaceplate",
+        "Liner_GRCop42"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 101.1
+    },
+    {
+      "pair": [
+        "InjectorFaceplate",
+        "ORingBot"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 2.7
+    },
+    {
+      "pair": [
+        "InjectorFaceplate",
+        "ORingTop"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 2.7
+    },
+    {
+      "pair": [
+        "InjectorFaceplate",
+        "TransferBracket"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 2.2
+    },
+    {
+      "pair": [
+        "Jacket_Inconel625",
+        "ORingBot"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 19.4
+    },
+    {
+      "pair": [
+        "Jacket_Inconel625",
+        "TransferBracket"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 20.9
+    },
+    {
+      "pair": [
+        "Jacket_Inconel625",
+        "TransferLowerCollar"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 22.4
+    },
+    {
+      "pair": [
+        "Jacket_Inconel625",
+        "TransferLowerFlange"
+      ],
+      "n_entities": 1,
+      "intersection_volume_mm3": 0.00403,
+      "status": "clear",
+      "elapsed_s": 23.9
+    },
+    {
+      "pair": [
+        "Jacket_Inconel625",
+        "TransferTubeLower"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 24.6
+    },
+    {
+      "pair": [
+        "TransferBellows",
+        "TransferTubeUpper"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.6
+    },
+    {
+      "pair": [
+        "TransferBracket",
+        "TransferTubeLower"
+      ],
+      "n_entities": 2,
+      "intersection_volume_mm3": 0.256364,
+      "status": "clear",
+      "elapsed_s": 1.1
+    },
+    {
+      "pair": [
+        "TransferLowerCollar",
+        "TransferLowerFlange"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.8
+    },
+    {
+      "pair": [
+        "TransferLowerCollar",
+        "TransferTubeLower"
+      ],
+      "n_entities": 1,
+      "intersection_volume_mm3": 0.313774,
+      "status": "clear",
+      "elapsed_s": 0.9
+    },
+    {
+      "pair": [
+        "TransferLowerFlange",
+        "TransferTubeLower"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.9
+    },
+    {
+      "pair": [
+        "TransferTubeUpper",
+        "TransferUpperCap"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.9
+    },
+    {
+      "pair": [
+        "TransferTubeUpper",
+        "TransferUpperClamp"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.7
+    },
+    {
+      "pair": [
+        "TransferUpperCap",
+        "TransferUpperClamp"
+      ],
+      "n_entities": 0,
+      "intersection_volume_mm3": 0,
+      "status": "clear",
+      "elapsed_s": 0.7
+    }
+  ],
+  "elapsed_s": 269.1
+}

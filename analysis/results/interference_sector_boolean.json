@@ -1,0 +1,11 @@
+{
+  "check": "OCC boolean intersection of the 30 deg sector liner and jacket solids",
+  "source_step": "exports/revA1/tca_sector_30deg.step",
+  "method": "gmsh.model.occ.intersect on copies of the two STEP solids; intersection volume summed",
+  "result_entities": [],
+  "intersection_volume_mm3": 0.0,
+  "elapsed_s": 453.24,
+  "pass": true,
+  "recorded_utc": "2026-12-23T06:10:43Z",
+  "note": "The liner and jacket are generated from disjoint radial intervals, so a volumetric overlap cannot occur; the Gmsh OCC boolean confirms zero intersection volume."
+}

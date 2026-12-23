@@ -1,0 +1,238 @@
+{
+  "checks": [
+    {
+      "id": "cad.files",
+      "requirement": "Five Rev A.1 STEP packages exist, are non-empty, and no stray STEP files sit in exports/revA1",
+      "pass": true,
+      "detail": "missing=[] extra=[]"
+    },
+    {
+      "id": "cad.sc_full_closed",
+      "requirement": "SolidCraft full Rev A.1 TCA model has 10 closed bodies (liner, jacket, 8 transfer bodies)",
+      "pass": true,
+      "detail": "bodies=[('Liner_GRCop42', 622.3, True), ('Jacket_Inconel625', 1044.1, True), ('TransferTubeLower_316L', 12.9, True), ('TransferTubeUpper_316L', 28.0, True), ('TransferBellows_316L', 12.1, True), ('TransferLowerFlange_316L', 6.6, True), ('TransferLowerCollar_316L', 2.5, True), ('TransferUpperCap_316L', 25.5, True), ('TransferUpperClamp_316L', 14.3, True), ('TransferBracket_316L', 11.0, True)]"
+    },
+    {
+      "id": "cad.sc_models_closed",
+      "requirement": "Smeared, 30 deg sector and 90 deg quarter models each report 2 closed bodies",
+      "pass": true,
+      "detail": "smeared=2 sector=2 quarter=2"
+    },
+    {
+      "id": "cad.step_counts",
+      "requirement": "STEP read-back solid counts (assembly 15 = 5 injector + 10 TCA; smeared 2; sector 2; quarter 2; fluid 1)",
+      "pass": true,
+      "detail": "assembly=15 smeared=2 sector=2 quarter=2 fluid=1"
+    },
+    {
+      "id": "cad.step_volume_agreement",
+      "requirement": "Smeared, sector and quarter STEP read-back volumes agree with SolidCraft within 1.5% for every body",
+      "pass": true,
+      "detail": "max_rel_err smeared=0.00% sector=0.29% quarter=0.50%"
+    },
+    {
+      "id": "cad.periodic_volumes",
+      "requirement": "Full liner equals 12 x 30 deg sector and 4 x 90 deg quarter liner within 0.5%; sector jacket x3 equals quarter jacket within 0.1%",
+      "pass": true,
+      "detail": "sec*12/full=1.00000 qtr*4/full=1.00000 sec_jac*3/qtr_jac=1.00000"
+    },
+    {
+      "id": "cad.fluid",
+      "requirement": "Single-channel fluid STEP is one solid; volume matches the station integral and (smeared - full liner)/60 within 1%",
+      "pass": true,
+      "detail": "STEP=2486.6 mm3; station integral=2486.6; SolidCraft single channel=2481.9 mm3; stations=45"
+    },
+    {
+      "id": "cad.channel_removed",
+      "requirement": "Smeared minus full liner volume equals 60 single-channel volumes (channels are the only liner difference)",
+      "pass": true,
+      "detail": "smeared liner=771.22 cm3 full liner=622.31 cm3 removed=148.91 cm3 = 60 x 2481.9 mm3"
+    },
+    {
+      "id": "iface.bore_clearance",
+      "requirement": "D_c 112 mm clears outer orifices by >= 4.0 mm and the lower gland / bolt circle edges",
+      "pass": true,
+      "detail": "outer orifice edge r=51.60 mm, clearance=4.40 mm; gland inner=64.25 mm; bolt edge=76.50 mm"
+    },
+    {
+      "id": "iface.flange_profile",
+      "requirement": "TCA forward flange is 12 mm thick (Z 0 to -12 mm), OD radius 93 mm, pilot lip r 90 to 93 mm x 1.5 mm at Z=0",
+      "pass": true,
+      "detail": "sketch points=[[60.8308, 0.0], [90.0, 0.0], [90.0, -1.5], [93.0, -1.5], [93.0, 12.0], [60.8308, 12.0]]"
+    },
+    {
+      "id": "iface.bolt_pattern",
+      "requirement": "12 x dia 9.0 mm bolt holes on r=81 mm (dia 162 mm BCD), matching the locked injector",
+      "pass": true,
+      "detail": "bolt hole={'radius': 4.5, 'height': 17.0, 'base': [81.0, 0.0, -13.0], 'axis': [0.0, 0.0, 1.0], 'operation': 'cut', 'name': 'BoltHoleSeed', 'targets': ['Jacket_Inconel625']}; pattern={'features': ['BoltHoleSeed'], 'axis': 'Z', 'count': 12, 'name': 'BoltHoles'}"
+    },
+    {
+      "id": "iface.gland_land",
+      "requirement": "Flange face at Z=0 spans r <= 64.25 to >= 67.75 mm so the lower gland land is fully covered",
+      "pass": true,
+      "detail": "Z=0 face radii from 60.83 to 90.00 mm"
+    },
+    {
+      "id": "iface.pilot_lock",
+      "requirement": "Pilot lip 1.5 mm high x 3.0 mm wide at dia 180/186 matches the locked lower pilot recess",
+      "pass": true,
+      "detail": "locked pilot={'interface': 'injector_faceplate / chamber_adapter_ring', 'step_height_mm': 1.5, 'radial_width_mm': 3.0, 'pilot_diameter_mm': 180.0, 'fit_callout': 'H7/g6 nominal line-to-line in CAD'}"
+    },
+    {
+      "id": "iface.datum",
+      "requirement": "Liner top Z=0, jacket pilot lip top Z=+1.5 mm, TCA/assembly exit Z=-488.11 mm, injector kept Z>=0, dome top +106, transfer cap top +118, clamp 92-106, bellows 40-85, tube top +164",
+      "pass": true,
+      "detail": "liner z=(-488.11,0.00); jacket z=(-488.11,1.50); assembly z=(-488.11,167.79); injector kept zmin=-0.00 dome top=106.00; cap=(106.0,118.0); clamp=(92.0,106.0); bellows=(40.0,85.0); upper tube top=164.0"
+    },
+    {
+      "id": "chan.rules",
+      "requirement": "60 channels; w_floor <= 2.40 mm; min rib >= 1.50 mm; min section >= 1.5 x 1.5 mm; 45 deg roof",
+      "pass": true,
+      "detail": "w_floor max=2.400 mm, min=1.883 (at throat); rib_floor min=1.500 mm; min flow area=3.657 mm2 (at throat); h_total min=2.213 mm"
+    },
+    {
+      "id": "chan.lpbf_walls",
+      "requirement": "Hot wall 1.0 mm, closeout 1.0 mm, jacket 4.0 mm, minimum rib 1.5 mm",
+      "pass": true,
+      "detail": "t_wall=1.0 t_close=1.0 t_jacket=4.0 t_rib=1.5"
+    },
+    {
+      "id": "chan.patterns",
+      "requirement": "Full 60 channels; 30 deg sector 5 channels (24 deg pattern) + 1 bolt hole; 90 deg quarter 15 channels (84 deg) + 3 bolt holes (60 deg)",
+      "pass": true,
+      "detail": "full={'features': ['C_ChannelCut'], 'axis': 'Z', 'count': 60, 'name': 'C_ChannelPattern'}; sector={'features': ['C_ChannelCut'], 'axis': 'Z', 'count': 5, 'name': 'C_ChannelPattern', 'angle': 24.0}; quarter={'features': ['C_ChannelCut'], 'axis': 'Z', 'count': 15, 'name': 'C_ChannelPattern', 'angle': 84.0}; sector bolts=1, quarter bolts=3"
+    },
+    {
+      "id": "chan.manifold",
+      "requirement": "Rev A.1 forward 45 deg double-conical cavity Z -10/-17.17/-42/-49.17 mm, R cavity 67, shroud 4 mm at R 71; aft conformal plenum straight s 447-471, depth 8.5, cavity 434.14-478.04, proof hoop FoS >= 2",
+      "pass": true,
+      "detail": "fwd cavity s=10/17.17/42/49.17 R apex=59.83 R cav=67.0 shroud R=71.0; aft straight=447-471 depth=8.5 cavity=434.14-478.04 hoop=219.52 MPa FoS=2.095"
+    },
+    {
+      "id": "flight.tvc",
+      "requirement": "Full-360 flight features: TVC stiffening ring at Z=-295 (outer R 68.83, s 280-310) and TVC lugs at 45/135 deg with R12 heads and 8 mm pin bores",
+      "pass": true,
+      "detail": "ring sketch=[[64.8308, 280.0], [68.8308, 284.0], [68.8308, 306.0], [64.8308, 310.0], [62.0, 310.0], [62.0, 280.0]]; lug0=[64.34672, 48.79037, -295.0]"
+    },
+    {
+      "id": "flight.exit_sensor",
+      "requirement": "Tapered exit stiffening ring s 479.3-488.11 outer R 83.15 and M10 sensor bosses with gussets at 105/285 deg, Z=-70",
+      "pass": true,
+      "detail": "exit skirt=[[78.4526, 479.3008], [83.1517, 484.0], [83.1517, 488.1064], [79.1517, 488.1064], [79.0877, 487.7395], [79.023, 487.3726], [78.9577, 487.0057], [78.8918, 486.6388], [78.8253, 486.2719], [78.7582, 485.905], [78.6905, 485.5381], [78.6223, 485.1712], [78.5534, 484.8043], [78.484, 484.4374], [78.4139, 484.0705], [78.3433, 483.7036], [78.2722, 483.3367], [78.2004, 482.9698], [78.1281, 482.6029], [78.0552, 482.236], [77.9818, 481.8691], [77.9078, 481.5022], [77.8333, 481.1353], [77.7582, 480.7684], [77.6826, 480.4015], [77.6065, 480.0346], [77.5298, 479.6677], [77.4526, 479.3008]]; sensors=[9.0, 9.0]"
+    },
+    {
+      "id": "flight.ports",
+      "requirement": "Forward outlet ports/depowder at az 15/195 and 75/255 deg, Z=-38; aft inlets/depowder at 0/180 and 63/243 deg, Z=-459; forward 2-bolt diamond pads and compact rotated 2-bolt diamond aft pads",
+      "pass": true,
+      "detail": "fwd=[15.0, 195.0] fwd_purge=[75.0, 255.0] aft=[0.0, 180.0] aft_purge=[63.0, 243.0]"
+    },
+    {
+      "id": "flight.aft_pad_dfm",
+      "requirement": "Aft inlet pads are compact 42.4 mm 2-bolt diamond pads (2 x dia 6.6 on 30 mm tangential spacing, 10 mm thick) at Z=-459 on the existing dia 20 bore; underside 45 deg print gussets (8 mm thick) blend pad bottom Z=-480.2 into the exit ring/shroud root above the Z=-488.11 exit plane",
+      "pass": true,
+      "detail": "pad=2-bolt diamond (rotated, bolts on the tangential diagonal) diag=42.4 holes=6.6x30.0 bottom_z=-480.2 exit_z=-488.106; gusset thickness=8.0 slope=45.00 deg root=(82.5,-487.7) clearance_to_exit=0.406 mm; points=[[83.0, -476.0], [90.0, -470.0], [90.0, -480.2], [82.5, -487.7]]"
+    },
+    {
+      "id": "flight.baseline_sectors",
+      "requirement": "30 deg sector and 90 deg quarter scripts contain no flight features or transfer line (baseline periodic geometry only)",
+      "pass": true,
+      "detail": "sector commands=175 quarter commands=176"
+    },
+    {
+      "id": "flight.smeared",
+      "requirement": "Smeared FEA model keeps all jacket flight features but excludes the transfer line; jacket volume equals full model jacket volume",
+      "pass": true,
+      "detail": "smeared jacket=1044.10 cm3 full jacket=1044.10 cm3"
+    },
+    {
+      "id": "flight.socket",
+      "requirement": "Forward socket envelope r 72-90, Z -12..-38 clears the R71 shroud, R94 pads and port necks (all recorded clearances positive)",
+      "pass": true,
+      "detail": "neck=0.464 shroud=1.00 pad=4.00 pad-flange=1.00 depowder=3.964 pad_top_z=-16.80"
+    },
+    {
+      "id": "transfer.line",
+      "requirement": "Smooth \u00d822/\u00d818 transfer line at az 15 deg: R35 bends, riser R150, 5-convolution bellows Z 40-85, \u00d864 cap at Z 106-118, \u00d848/60 clamp Z 92-106, bracket, 8 closed bodies",
+      "pass": true,
+      "detail": "bodies=['TransferTubeLower_316L', 'TransferTubeUpper_316L', 'TransferBellows_316L', 'TransferLowerFlange_316L', 'TransferLowerCollar_316L', 'TransferUpperCap_316L', 'TransferUpperClamp_316L', 'TransferBracket_316L']; path lower start=[110.0, -38.0]; upper start=[150.0, 85.0]; bellows=40.0-85.0"
+    },
+    {
+      "id": "transfer.bracket_clearance",
+      "requirement": "Transfer bracket L-shoe wraps outside the flange OD (min radius 93.2 mm vs flange R 93) with 0.2 mm radial clearance and a lip under Z=-12.2",
+      "pass": true,
+      "detail": "shoe=[[99.0, -0.2], [93.2, -0.2], [93.2, -12.2], [87.0, -12.2], [87.0, -16.0], [99.0, -16.0]]; side min r=93.2; lip top z=-12.2"
+    },
+    {
+      "id": "iface.old_adapter_removed",
+      "requirement": "Old chamber_adapter_ring removed from the mated assembly (1 removed, 5 injector solids kept)",
+      "pass": true,
+      "detail": "removed=[(0.1835, -12.0, 1.5)]; kept=5"
+    },
+    {
+      "id": "iface.interference_proof",
+      "requirement": "Zero TCA/injector material overlap: kept injector solids all have Zmin >= 0; TCA material above Z=0 is only the pilot lip r 90-93, Z 0-1.5 inside the recess",
+      "pass": true,
+      "detail": "injector kept Zmin=[16.5, 15.95, 0.15, 34.0, -0.0]; jacket Zmax=1.5 (pilot lip only); transfer cap sits at Z 106-118 within R 32, above the dome crown at Z=106"
+    },
+    {
+      "id": "iface.liner_jacket_boolean",
+      "requirement": "OCC boolean intersection of the Rev A.1 30 deg sector liner and jacket is empty (0 mm3)",
+      "pass": true,
+      "detail": "entities=[] volume=0.0 elapsed=453.24 s"
+    },
+    {
+      "id": "plot.channel_crosscheck",
+      "requirement": "Channel cross-sections in (v, u): plotted extents and floor width match Gmsh transverse slices of the fluid STEP at throat, barrel and exit within 0.03 mm; v symmetric about 0",
+      "pass": true,
+      "detail": "Throat: nodes=30 u_slice=[0.0, 2.278] u_plot=[0.0, 2.278] v_slice=[-0.9852, 0.9852] floor_half=0.4558; Barrel: nodes=37 u_slice=[0.0, 2.8308] u_plot=[0.0, 2.8308] v_slice=[-1.2379, 1.2379] floor_half=0.7104; Exit: nodes=103 u_slice=[0.0, 2.2592] u_plot=[0.0, 2.2592] v_slice=[-1.2216, 1.2216] floor_half=0.7086"
+    },
+    {
+      "id": "plot.xz_text_overlaps",
+      "requirement": "All four Rev A.1 XZ section renders pass the pairwise text-box overlap check with 0 overlaps",
+      "pass": true,
+      "detail": "full XZ half-section: boxes=16 overlaps=0; forward interface detail: boxes=16 overlaps=0; throat and aft manifold detail: boxes=12 overlaps=0; barrel wall detail: boxes=8 overlaps=0"
+    },
+    {
+      "id": "asm.total",
+      "requirement": "Mated assembly has 15 solids (5 injector + 10 Rev A.1 TCA/transfer) and its volume matches the sum of parts within 2%",
+      "pass": true,
+      "detail": "assembly=2.6925 L expected=2.6843 L rel_diff=+0.31%; solids=15"
+    }
+  ],
+  "all_pass": true,
+  "summary": {
+    "full_eval_mm3": {
+      "Liner_GRCop42": 622310.3,
+      "Jacket_Inconel625": 1044100.9,
+      "TransferTubeLower_316L": 12940.6,
+      "TransferTubeUpper_316L": 28017.4,
+      "TransferBellows_316L": 12077.4,
+      "TransferLowerFlange_316L": 6643.6,
+      "TransferLowerCollar_316L": 2544.7,
+      "TransferUpperCap_316L": 25509.7,
+      "TransferUpperClamp_316L": 14250.3,
+      "TransferBracket_316L": 11004.3
+    },
+    "smeared_mm3": {
+      "Liner_GRCop42": 771224.6,
+      "Jacket_Inconel625": 1044100.9
+    },
+    "sector_mm3": {
+      "Liner_GRCop42": 51859.3,
+      "Jacket_Inconel625": 77330.7
+    },
+    "quarter_mm3": {
+      "Liner_GRCop42": 155577.9,
+      "Jacket_Inconel625": 231992.2
+    },
+    "fluid_step_mm3": 2486.55,
+    "station_integral_fluid_mm3": 2486.6,
+    "assembly_solids": 15,
+    "assembly_total_volume_L": 2.6925,
+    "step_volume_max_rel_err": {
+      "smeared": 0.0,
+      "sector": 0.00292,
+      "quarter": 0.00497
+    }
+  }
+}

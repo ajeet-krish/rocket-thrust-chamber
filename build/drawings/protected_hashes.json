@@ -1,0 +1,18 @@
+{
+ "cad/tca_revA1_full.sc": "88e150820753bc6ea762d8738c267986105692811452e5b4d70e4eeb0690a3b4",
+ "cad/tca_revA1_fea_smeared.sc": "0cf9ab0818d1d750495d1c4e6add057122f555446484cd8dc7207fb379811e06",
+ "cad/thrust_chamber_revA.sc": "7c2a2c667923431fc378b391c1c215894fbb41a1058024aa88dea7b4c13a763f",
+ "DESIGN_SPEC.md": "0b107a92d515540d1c762018580c9aeac7b2fe7f08087855127bc6493053dd18",
+ "third_party/injector_revB/rocket_injector_thick_plate_solids.step": "ae7fec7425a10e623670b394f55b75d15d07301c53411357a56189b7ad76e29e",
+ "third_party/injector_revB/injector_verification.json": "c74870599f5d426500923c37bdc5eb86f885574b638e18f06779330fd8bd6f07",
+ "exports/revA/coolant_channel_fluid.step": "4548218315b221a902638f6cae743ac04d9fdc3bc50f64b4f6a7925f8e047d91",
+ "exports/revA/tca_clean.step": "f7ac3cc54dbfd14de7dc497d80ab3ca69b1469896ed03613784bb1ccbb4822d4",
+ "exports/revA/tca_full_assembly.step": "95a7540baebe39bf757b2546a68cc9d65d647dbb9c11421bb291f241f309df93",
+ "exports/revA/tca_only.step": "f20fbae7c93a01637abf501d68414e05e336c6f37a85219731325a5215ec2f56",
+ "exports/revA/tca_sector_30deg.step": "33399a18ae06289532fd22f474535ad6d277317afbd801d21e3ed925ef484453",
+ "exports/revA1/coolant_channel_fluid.step": "e73a28538c6e74719b08062eea696d2802f02d2560510a538daa0b8b8aa9e425",
+ "exports/revA1/tca_full_assembly.step": "2e79294defbf05cd448a5820a61790dc4eaf1d97cb971a4cf99aede74462513f",
+ "exports/revA1/tca_full_fea_smeared.step": "56c5d5945cce195ee7d4c37f2842534534d0ac1fad7050ee4eff1dce25790ae3",
+ "exports/revA1/tca_quarter_90deg.step": "049f1f39dd76f9dffd3310e5e3bacc869fe02fd288d84301f0139a62c07ae3e8",
+ "exports/revA1/tca_sector_30deg.step": "471659ac9cb1178bc2ccd141697582f3a9b3eae18c49fba574a7946186fd79ef"
+}

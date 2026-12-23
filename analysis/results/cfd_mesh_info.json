@@ -1,0 +1,26 @@
+{
+  "euler": {
+    "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_euler.su2",
+    "nx": 140,
+    "nr": 32,
+    "nnode": 4653,
+    "nelem": 4480,
+    "first_cell_height_throat_mm": 0.978280657570567,
+    "growth": 1.0,
+    "wall_radius_min_mm": 31.304981042258145,
+    "throat_s_mm": 366.78743859050627,
+    "exit_s_mm": 488.1064108587443
+  },
+  "rans": {
+    "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans.su2",
+    "nx": 160,
+    "nr": 56,
+    "nnode": 9177,
+    "nelem": 8960,
+    "first_cell_height_throat_mm": 0.001189592910342756,
+    "growth": 1.1608104485451105,
+    "wall_radius_min_mm": 31.30507658796726,
+    "throat_s_mm": 366.78743859050627,
+    "exit_s_mm": 488.1064108587443
+  }
+}

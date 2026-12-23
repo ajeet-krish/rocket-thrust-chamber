@@ -1,0 +1,99 @@
+{
+  "bodies": [
+    {
+      "area_mm2": 53936.70807430571,
+      "bbox": {
+        "max": [
+          76.1517,
+          38.075849999999996,
+          0.0
+        ],
+        "min": [
+          27.110925265471852,
+          0.0,
+          -488.1064
+        ]
+      },
+      "center_of_mass": [
+        54.73530755458691,
+        14.666278452494959,
+        -234.87488460433406
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 2513,
+      "face_types": {
+        "cone": 721,
+        "cylinder": 11,
+        "other": 85,
+        "plane": 16
+      },
+      "faces": 833,
+      "kernel": {
+        "edges": 3122,
+        "faces": 1036,
+        "shells": 1,
+        "vertices": 2078
+      },
+      "mass_g": 66.89848768920795,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Liner_GRCop42",
+      "notes": [],
+      "vertices": 1672,
+      "volume_mm3": 51859.292782331744
+    },
+    {
+      "area_mm2": 40550.85235402923,
+      "bbox": {
+        "max": [
+          93.0,
+          46.49999999999999,
+          1.5
+        ],
+        "min": [
+          30.81578194286168,
+          0.0,
+          -488.1064
+        ]
+      },
+      "center_of_mass": [
+        62.9662601581103,
+        16.871758580863187,
+        -202.06315821480223
+      ],
+      "closed": true,
+      "density_g_cm3": 1.29,
+      "edges": 1985,
+      "face_types": {
+        "cone": 647,
+        "cylinder": 10,
+        "plane": 7
+      },
+      "faces": 664,
+      "kernel": {
+        "edges": 2526,
+        "faces": 844,
+        "shells": 1,
+        "vertices": 1684
+      },
+      "mass_g": 99.75666113647527,
+      "material": "Default",
+      "measured_by": "smlib",
+      "name": "Jacket_Inconel625",
+      "notes": [],
+      "vertices": 1322,
+      "volume_mm3": 77330.7450670351
+    }
+  ],
+  "body_count": 2,
+  "total": {
+    "area_mm2": 94487.56042833494,
+    "edges": 4498,
+    "faces": 1497,
+    "mass_g": 166.65514882568323,
+    "open_bodies_skipped": 0,
+    "vertices": 2994,
+    "volume_mm3": 129190.03784936684
+  }
+}

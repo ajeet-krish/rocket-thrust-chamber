@@ -1,0 +1,4 @@
+{"commands":[
+ {"command":"file.insert_step","params":{"path":"/Users/ajeet/Projects/CAD/rocket-thrust-chamber/third_party/injector_revB/rocket_injector_thick_plate_solids.step","flatten":true}},
+ {"command":"solid.remove","params":{"bodies":["chamber_adapter_ring"]}}
+]}

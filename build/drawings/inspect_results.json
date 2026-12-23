@@ -1,0 +1,5261 @@
+[
+  {
+    "design": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/build/drawings/master_source.sc",
+    "drawing": "254bf9e55859b",
+    "name": "TCA Rev A.1 probe",
+    "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/build/drawings/probe_views.scdwg"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        71.5,
+        259.342199752349
+      ],
+      "min": [
+        40.5,
+        150.65780024765098
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "named": "left",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "y": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        93.0,
+        163.99999702818826
+      ],
+      "min": [
+        -93.0,
+        -488.1064
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        56.0,
+        205.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:6",
+        "value": "1:6"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "787df387933aa",
+    "source": "732d19f6cb965",
+    "view": "3160255209195"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        136.15799026798703,
+        259.342199752349
+      ],
+      "min": [
+        91.84200973201297,
+        150.65780024765098
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "named": "back",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        104.01140043588327,
+        163.99999702818826
+      ],
+      "min": [
+        -161.88448277996125,
+        -488.1064
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        114.0,
+        205.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:6",
+        "value": "1:6"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "787df387933aa",
+    "source": "732d19f6cb965",
+    "view": "b287934500000"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        195.39795283406715,
+        254.6527317534142
+      ],
+      "min": [
+        164.60204716593287,
+        155.34726824658577
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.5497526669373016,
+        -0.7796492367474458,
+        0.2998650910567099
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -0.8172581338804688,
+        -0.5762717610695614,
+        0.0
+      ],
+      "y": [
+        -0.17280378410653463,
+        0.24506718473290365,
+        0.9539816178341963
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5385016977027748,
+      "max": [
+        103.04962062075874,
+        105.2693423089816
+      ],
+      "min": [
+        -81.72581338804689,
+        -490.56343873198904
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        180.0,
+        205.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:6",
+        "value": "1:6"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "787df387933aa",
+    "source": "732d19f6cb965",
+    "view": "71d0c5c716640"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": true,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        332.2949542429406,
+        257.5098530565241
+      ],
+      "min": [
+        267.7050457570594,
+        152.49014694347596
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.5497526669373016,
+        -0.7796492367474458,
+        0.2998650910567099
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -0.8172581338804688,
+        -0.5762717610695614,
+        0.0
+      ],
+      "y": [
+        -0.17280378410653463,
+        0.24506718473290365,
+        0.9539816178341963
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        103.04962062075874,
+        139.55479794629966
+      ],
+      "min": [
+        -284.4898302945286,
+        -490.56343873198904
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        300.0,
+        205.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:6",
+        "value": "1:6"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "787df387933aa",
+    "source": "732d19f6cb965",
+    "view": "777c0ad689725"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        64.80228008717665,
+        256.96064
+      ],
+      "min": [
+        23.197719912823345,
+        159.03936
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "named": "back",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -1.0,
+        0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        104.01140043588327,
+        1.5000000000000002
+      ],
+      "min": [
+        -104.01140043588327,
+        -488.1064
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        44.0,
+        208.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:5",
+        "value": "1:5"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "2bb4e8fcc7f58",
+    "source": "732d19f6cb965",
+    "view": "9dd1953ba913f"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        113.6,
+        256.96064
+      ],
+      "min": [
+        76.4,
+        159.03936
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "named": "left",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "y": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        93.0,
+        1.5000000000000002
+      ],
+      "min": [
+        -93.0,
+        -488.1064
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        95.0,
+        208.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:5",
+        "value": "1:5"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "2bb4e8fcc7f58",
+    "source": "732d19f6cb965",
+    "view": "d814ac0a06fe3"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        182.80228008717665,
+        230.6
+      ],
+      "min": [
+        141.19771991282335,
+        193.4
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.0,
+        0.0,
+        -1.0
+      ],
+      "named": "top",
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        1.0,
+        -0.0,
+        0.0
+      ],
+      "y": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.5635458389549999,
+      "max": [
+        104.01140043588327,
+        93.0
+      ],
+      "min": [
+        -104.01140043588327,
+        -93.0
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        162.0,
+        212.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:5",
+        "value": "1:5"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "2bb4e8fcc7f58",
+    "source": "732d19f6cb965",
+    "view": "284126cc97cb3"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        86.8737252438009,
+        217.89999962852352
+      ],
+      "min": [
+        37.12627475619909,
+        162.10000037147645
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.25881904510252074,
+        -0.9659258262890683,
+        0.0
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -0.9659258262890683,
+        -0.25881904510252074,
+        0.0
+      ],
+      "y": [
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.19352528923422202,
+      "max": [
+        31.99540062395682,
+        163.99999702818826
+      ],
+      "min": [
+        -166.99440132645046,
+        -59.2
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        62.0,
+        190.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:4",
+        "value": "1:4"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "01a49a51505b7",
+    "source": "732d19f6cb965",
+    "view": "7b85fbede69b1"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        135.9988501559892,
+        217.89999962852352
+      ],
+      "min": [
+        120.0011498440108,
+        162.10000037147645
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.9659258262890683,
+        0.25881904510252074,
+        0.0
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        0.25881904510252074,
+        -0.9659258262890683,
+        0.0
+      ],
+      "y": [
+        -0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "extents": {
+      "error_mm": 0.19352528923422202,
+      "max": [
+        31.995400623956822,
+        163.99999702818826
+      ],
+      "min": [
+        -31.995400623956822,
+        -59.2
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        128.0,
+        190.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:4",
+        "value": "1:4"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "01a49a51505b7",
+    "source": "732d19f6cb965",
+    "view": "d51e8d5b42e03"
+  },
+  {
+    "balloons": [],
+    "bodies": [
+      {
+        "body": "Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "TransferTubeLower_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferTubeUpper_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBellows_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerFlange_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferLowerCollar_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperCap_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferUpperClamp_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "TransferBracket_316L",
+        "drawn": true,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeLower_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferTubeUpper_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBellows_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerFlange_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferLowerCollar_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperCap_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferUpperClamp_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "EXP_TransferBracket_316L",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Liner_GRCop42",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_Jacket_Inconel625",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_faceplate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_baffle_plate",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_injector_dome",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_upper",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "CUT_oring_lower",
+        "drawn": false,
+        "path": []
+      },
+      {
+        "body": "injector_faceplate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "baffle_plate",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "injector_dome",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_upper",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      },
+      {
+        "body": "oring_lower",
+        "drawn": false,
+        "path": [
+          185
+        ]
+      }
+    ],
+    "boundary_mm": {
+      "max": [
+        219.72054615603096,
+        217.67312094966093
+      ],
+      "min": [
+        172.27945384396904,
+        162.32687905033904
+      ]
+    },
+    "choices": {
+      "scale": [
+        "50:1",
+        "20:1",
+        "10:1",
+        "5:1",
+        "2:1",
+        "1.5:1",
+        "1:1",
+        "1:2",
+        "1:3",
+        "1:4",
+        "1:5",
+        "1:6",
+        "1:8",
+        "1:10",
+        "1:20",
+        "1:50",
+        "1:100",
+        "1:200",
+        "1:500",
+        "1:1000",
+        "1:2000",
+        "1:5000",
+        "1:10000"
+      ],
+      "visual_style": [
+        "visible",
+        "visible_hidden",
+        "shaded",
+        "shaded_visible",
+        "shaded_visible_hidden",
+        "unlit_visible"
+      ]
+    },
+    "dimensions": [],
+    "direction": {
+      "direction": [
+        0.5497526669373016,
+        -0.7796492367474458,
+        0.2998650910567099
+      ],
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "x": [
+        -0.8172581338804688,
+        -0.5762717610695614,
+        0.0
+      ],
+      "y": [
+        -0.17280378410653463,
+        0.24506718473290365,
+        0.9539816178341963
+      ]
+    },
+    "extents": {
+      "error_mm": 0.19352528923422202,
+      "max": [
+        31.980253370322572,
+        153.52562177941246
+      ],
+      "min": [
+        -157.78411587792516,
+        -67.85934581787512
+      ],
+      "provenance": "display_mesh",
+      "status": "approximate"
+    },
+    "kind": "base",
+    "place": {
+      "at": [
+        196.0,
+        190.0
+      ]
+    },
+    "reference_shown_percent": 0.0,
+    "rotation": 0.0,
+    "settings": {
+      "configuration": {
+        "drawn": null,
+        "from": "default",
+        "set": null,
+        "value": "active"
+      },
+      "exploded": {
+        "from": "default",
+        "set": null,
+        "value": "assembled"
+      },
+      "hide": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "hide_bodies": {
+        "from": "this",
+        "set": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ],
+        "value": [
+          {
+            "body": "Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "injector_faceplate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "baffle_plate",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "injector_dome",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_upper",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "oring_lower",
+            "path": [
+              185
+            ]
+          },
+          {
+            "body": "EXP_TransferTubeLower_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferTubeUpper_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBellows_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerFlange_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferLowerCollar_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperCap_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferUpperClamp_316L",
+            "path": []
+          },
+          {
+            "body": "EXP_TransferBracket_316L",
+            "path": []
+          },
+          {
+            "body": "CUT_Liner_GRCop42",
+            "path": []
+          },
+          {
+            "body": "CUT_Jacket_Inconel625",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_faceplate",
+            "path": []
+          },
+          {
+            "body": "CUT_baffle_plate",
+            "path": []
+          },
+          {
+            "body": "CUT_injector_dome",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_upper",
+            "path": []
+          },
+          {
+            "body": "CUT_oring_lower",
+            "path": []
+          }
+        ]
+      },
+      "line_group": {
+        "from": "drawing",
+        "set": null,
+        "value": "0.5"
+      },
+      "occurrences": {
+        "from": "default",
+        "set": null,
+        "value": null
+      },
+      "overlays": {
+        "drawn": [],
+        "from": "default",
+        "set": null,
+        "value": []
+      },
+      "pose": {
+        "from": "default",
+        "set": null,
+        "value": "designed"
+      },
+      "reference_hides_model": {
+        "from": "default",
+        "set": null,
+        "value": false
+      },
+      "reference_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      },
+      "scale": {
+        "from": "this",
+        "set": "1:4",
+        "value": "1:4"
+      },
+      "shows": {
+        "from": "default",
+        "set": null,
+        "value": "all"
+      },
+      "tangent_edges": {
+        "from": "this",
+        "set": "hide",
+        "value": "hide"
+      },
+      "visual_style": {
+        "from": "default",
+        "set": null,
+        "value": "visible"
+      }
+    },
+    "sheet": "01a49a51505b7",
+    "source": "732d19f6cb965",
+    "view": "f272eb7706c5c"
+  }
+]

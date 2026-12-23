@@ -1,0 +1,605 @@
+{
+  "project": "Liquid Rocket Injector Plate & Manifold",
+  "revision": "B2",
+  "date": "2026-12-17",
+  "units": {
+    "length": "mm",
+    "volume": "mm^3",
+    "mass": "g",
+    "angle": "deg"
+  },
+  "material_densities_g_cm3": {
+    "316L_stainless_steel": 8.0,
+    "EPDM_elastomer": 1.25,
+    "LOX_CFD_domain": 1.141
+  },
+  "design_revision_B": {
+    "architecture": [
+      "injector_dome",
+      "baffle_plate",
+      "injector_faceplate",
+      "chamber_adapter_ring",
+      "oring_upper",
+      "oring_lower"
+    ],
+    "baffle_drop_in": {
+      "separate_body": "baffle_plate",
+      "internal_shoulder": {
+        "body": "injector_dome",
+        "width_mm": 2.0,
+        "thickness_mm": 2.0,
+        "inner_diameter_mm": 116.0,
+        "shoulder_bottom_z_mm": 39.0,
+        "assembly": "press/slip fit in chamber_id bore, seated against machined shoulder; zero overlap"
+      }
+    },
+    "o_ring_grooves": {
+      "upper": {
+        "face": "injector_faceplate top face Z=18",
+        "centerline_radius_mm": 66.0,
+        "width_mm": 3.5,
+        "depth_mm": 2.2,
+        "root_fillets_mm": 0.4,
+        "floor_z_mm": 15.8
+      },
+      "lower": {
+        "face": "injector_faceplate bottom face Z=0",
+        "centerline_radius_mm": 66.0,
+        "width_mm": 3.5,
+        "depth_mm": 2.2,
+        "root_fillets_mm": 0.4,
+        "floor_z_mm": 2.2
+      },
+      "seals": {
+        "bodies": [
+          "oring_upper",
+          "oring_lower"
+        ],
+        "compressed_cross_section_mm": [
+          3.2,
+          1.9
+        ],
+        "clearance_to_walls_floor_face_mm": 0.15,
+        "round_radius_mm": 0.4
+      }
+    },
+    "pilot_spigots": {
+      "upper": {
+        "interface": "injector_dome / injector_faceplate",
+        "step_height_mm": 1.5,
+        "radial_width_mm": 3.0,
+        "pilot_diameter_mm": 180.0,
+        "fit_callout": "H7/g6 nominal line-to-line in CAD"
+      },
+      "lower": {
+        "interface": "injector_faceplate / chamber_adapter_ring",
+        "step_height_mm": 1.5,
+        "radial_width_mm": 3.0,
+        "pilot_diameter_mm": 180.0,
+        "fit_callout": "H7/g6 nominal line-to-line in CAD"
+      }
+    },
+    "flange_fastener_clearance": {
+      "flange_od_mm": 186.0,
+      "bolt_circle_d_mm": 162.0,
+      "bolt_bcd_mm": 162.0,
+      "bolt_hole_d_mm": 9.0,
+      "bolt_count": 12,
+      "bolt_circle_radius_mm": 81.0,
+      "dome_root_fillet_outer_tangency_radius_mm": 72.0,
+      "radial_clearance_mm": 9.0,
+      "criterion_0p85_head_dia_mm": 8.5,
+      "pass": true,
+      "expansion_from_R0_mm": {
+        "flange_od": 6.0,
+        "bolt_circle_d": 6.0
+      },
+      "note": "9.0 mm radial clearance from bolt center to R4 root fillet tangency; flat flange land r72..r93 supports 12X SHCS heads and washers."
+    },
+    "orifice_L_over_D": {
+      "baseline": {
+        "L_mm": 14.0,
+        "D_mm": 2.8,
+        "L_over_D": 5.0
+      },
+      "thick_plate": {
+        "L_mm": 18.0,
+        "D_mm": 3.2,
+        "L_over_D": 5.625
+      },
+      "orifice_count": 49,
+      "pattern": {
+        "center": 1,
+        "ring1": {
+          "count": 8,
+          "radius_mm": 20.0,
+          "bcd_mm": 40.0
+        },
+        "ring2": {
+          "count": 16,
+          "radius_mm": 36.0,
+          "bcd_mm": 72.0
+        },
+        "ring3": {
+          "count": 24,
+          "radius_mm": 50.0,
+          "bcd_mm": 100.0
+        }
+      }
+    }
+  },
+  "baseline": {
+    "file": "rocket_injector_baseline.sc",
+    "plate_thickness_mm": 14.0,
+    "orifice_d_mm": 2.8,
+    "bodies": {
+      "injector_faceplate": {
+        "volume_mm3": 353987.6531,
+        "volume_cm3": 353.9877,
+        "mass_g": 2831.9012,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 80,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            14.0
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            -0.0
+          ]
+        }
+      },
+      "baffle_plate": {
+        "volume_mm3": 44484.952,
+        "volume_cm3": 44.485,
+        "mass_g": 355.8796,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 15,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            35.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            30.0
+          ]
+        }
+      },
+      "chamber_adapter_ring": {
+        "volume_mm3": 183487.9004,
+        "volume_cm3": 183.4879,
+        "mass_g": 1467.9032,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 19,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            1.5
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            -12.0
+          ]
+        }
+      },
+      "injector_dome": {
+        "volume_mm3": 398311.4826,
+        "volume_cm3": 398.3115,
+        "mass_g": 3186.4919,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 31,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            102.0
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            12.5
+          ]
+        }
+      },
+      "oring_upper": {
+        "volume_mm3": 2464.3609,
+        "volume_cm3": 2.4644,
+        "mass_g": 3.0805,
+        "density_g_cm3": 1.25,
+        "material": "EPDM Elastomer",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 8,
+        "bbox_mm": {
+          "max": [
+            67.6,
+            67.6,
+            13.85
+          ],
+          "min": [
+            -67.6,
+            -67.6,
+            11.95
+          ]
+        }
+      },
+      "oring_lower": {
+        "volume_mm3": 2464.3609,
+        "volume_cm3": 2.4644,
+        "mass_g": 3.0805,
+        "density_g_cm3": 1.25,
+        "material": "EPDM Elastomer",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 8,
+        "bbox_mm": {
+          "max": [
+            67.6,
+            67.6,
+            2.05
+          ],
+          "min": [
+            -67.6,
+            -67.6,
+            0.15
+          ]
+        }
+      }
+    },
+    "body_count": 6,
+    "all_closed": true,
+    "interference": {
+      "count": 0,
+      "pairs_candidate": 7,
+      "pairs_intersected": 3,
+      "pairs_checked": 6
+    },
+    "total_solid_volume_mm3": 985200.7099,
+    "total_dry_assembly_mass_g": 7848.3369,
+    "timeline_issues": []
+  },
+  "thick_plate": {
+    "file": "rocket_injector_thick_plate.sc",
+    "plate_thickness_mm": 18.0,
+    "orifice_d_mm": 3.2,
+    "bodies": {
+      "injector_faceplate": {
+        "volume_mm3": 456751.1594,
+        "volume_cm3": 456.7512,
+        "mass_g": 3654.0093,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 80,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            18.0
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            -0.0
+          ]
+        }
+      },
+      "baffle_plate": {
+        "volume_mm3": 44484.952,
+        "volume_cm3": 44.485,
+        "mass_g": 355.8796,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 15,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            39.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            34.0
+          ]
+        }
+      },
+      "chamber_adapter_ring": {
+        "volume_mm3": 183487.9004,
+        "volume_cm3": 183.4879,
+        "mass_g": 1467.9032,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 19,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            1.5
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            -12.0
+          ]
+        }
+      },
+      "injector_dome": {
+        "volume_mm3": 398311.4826,
+        "volume_cm3": 398.3115,
+        "mass_g": 3186.4919,
+        "density_g_cm3": 8.0,
+        "material": "316L Stainless Steel",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 31,
+        "bbox_mm": {
+          "max": [
+            93.0,
+            93.0,
+            106.0
+          ],
+          "min": [
+            -93.0,
+            -93.0,
+            16.5
+          ]
+        }
+      },
+      "oring_upper": {
+        "volume_mm3": 2464.3609,
+        "volume_cm3": 2.4644,
+        "mass_g": 3.0805,
+        "density_g_cm3": 1.25,
+        "material": "EPDM Elastomer",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 8,
+        "bbox_mm": {
+          "max": [
+            67.6,
+            67.6,
+            17.85
+          ],
+          "min": [
+            -67.6,
+            -67.6,
+            15.95
+          ]
+        }
+      },
+      "oring_lower": {
+        "volume_mm3": 2464.3609,
+        "volume_cm3": 2.4644,
+        "mass_g": 3.0805,
+        "density_g_cm3": 1.25,
+        "material": "EPDM Elastomer",
+        "closed": true,
+        "watertight_single_shell": true,
+        "faces": 8,
+        "bbox_mm": {
+          "max": [
+            67.6,
+            67.6,
+            2.05
+          ],
+          "min": [
+            -67.6,
+            -67.6,
+            0.15
+          ]
+        }
+      }
+    },
+    "body_count": 6,
+    "all_closed": true,
+    "interference": {
+      "count": 0,
+      "pairs_candidate": 7,
+      "pairs_intersected": 3,
+      "pairs_checked": 6
+    },
+    "total_solid_volume_mm3": 1087964.2162,
+    "total_dry_assembly_mass_g": 8670.445,
+    "timeline_issues": [],
+    "drawing_release": true
+  },
+  "fluid_domains": {
+    "groove_exclusion": {
+      "groove_inner_radius_mm": 64.25,
+      "groove_outer_radius_mm": 67.75,
+      "max_fluid_radius_mm": 60.0,
+      "pass": true,
+      "why": "All four fluid domains lie within radius 60.0 mm (inlet/plenum/orifice envelope); both O-ring grooves are at radius 64.25..67.75 mm and are strictly outside fluid_domain."
+    },
+    "variants": {
+      "baffled_baseline": {
+        "volume_mm3": 694779.7471,
+        "volume_cm3": 694.7797,
+        "mass_g": 792.7437,
+        "closed": true,
+        "single_connected_shell": true,
+        "faces": 74,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            102.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            -25.0
+          ]
+        },
+        "max_radius_mm": 60.0
+      },
+      "unbaffled_baseline": {
+        "volume_mm3": 739264.6991,
+        "volume_cm3": 739.2647,
+        "mass_g": 843.501,
+        "closed": true,
+        "single_connected_shell": true,
+        "faces": 61,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            102.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            -25.0
+          ]
+        },
+        "max_radius_mm": 60.0
+      },
+      "baffled_thick_plate": {
+        "volume_mm3": 697649.1522,
+        "volume_cm3": 697.6492,
+        "mass_g": 796.0177,
+        "closed": true,
+        "single_connected_shell": true,
+        "faces": 74,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            106.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            -25.0
+          ]
+        },
+        "max_radius_mm": 60.0
+      },
+      "unbaffled_thick_plate": {
+        "volume_mm3": 742134.1041,
+        "volume_cm3": 742.1341,
+        "mass_g": 846.775,
+        "closed": true,
+        "single_connected_shell": true,
+        "faces": 61,
+        "bbox_mm": {
+          "max": [
+            60.0,
+            60.0,
+            106.0
+          ],
+          "min": [
+            -60.0,
+            -60.0,
+            -25.0
+          ]
+        },
+        "max_radius_mm": 60.0
+      }
+    }
+  },
+  "step_readback": {
+    "exports/rocket_injector_baseline_solids.step": {
+      "pass": true,
+      "bodies": {
+        "injector_faceplate": 353987.653,
+        "baffle_plate": 44484.952,
+        "chamber_adapter_ring": 183487.9,
+        "injector_dome": 398311.483,
+        "oring_upper": 2464.361,
+        "oring_lower": 2464.361
+      }
+    },
+    "exports/rocket_injector_thick_plate_solids.step": {
+      "pass": true,
+      "bodies": {
+        "injector_faceplate": 456751.159,
+        "baffle_plate": 44484.952,
+        "chamber_adapter_ring": 183487.9,
+        "injector_dome": 398311.483,
+        "oring_upper": 2464.361,
+        "oring_lower": 2464.361
+      }
+    },
+    "exports/rocket_injector_baseline_fluid.step": {
+      "pass": true,
+      "bodies": {
+        "fluid_domain": 694779.747
+      }
+    },
+    "exports/rocket_injector_thick_plate_fluid.step": {
+      "pass": true,
+      "bodies": {
+        "fluid_domain": 697649.152
+      }
+    },
+    "exports/injector_unbaffled_fluid.step": {
+      "pass": true,
+      "bodies": {
+        "fluid_domain": 739264.699
+      }
+    },
+    "exports/injector_unbaffled_thick_plate_fluid.step": {
+      "pass": true,
+      "bodies": {
+        "fluid_domain": 742134.104
+      }
+    }
+  },
+  "drawings": {
+    "format": "ISO A3 landscape, 420 x 297 mm, third-angle projection, ASME Y14.5-2018, general tolerances ISO 2768-mK, document status FOR MFG",
+    "sheets": {
+      "1": {
+        "file": "drawings/INJ-101-ASSY_revB2.pdf",
+        "png": "drawings/INJ-101-ASSY_revB2.png",
+        "drawing_number": "INJ-101-ASSY",
+        "sheet": "1 OF 3",
+        "title": "LIQUID ROCKET INJECTOR ASSEMBLY",
+        "mass_g": 8670.445
+      },
+      "2": {
+        "file": "drawings/INJ-101-001_revB2.pdf",
+        "png": "drawings/INJ-101-001_revB2.png",
+        "drawing_number": "INJ-101-001",
+        "sheet": "2 OF 3",
+        "title": "INJECTOR DOME / MANIFOLD",
+        "mass_g": 3186.4919
+      },
+      "3": {
+        "file": "drawings/INJ-101-002_revB2.pdf",
+        "png": "drawings/INJ-101-002_revB2.png",
+        "drawing_number": "INJ-101-002",
+        "sheet": "3 OF 3",
+        "title": "SHOWERHEAD FACEPLATE",
+        "mass_g": 3654.0093
+      }
+    },
+    "combined_pdf": "drawings/rocket_injector_drawing_package_revB2.pdf"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "tca-linked-projects/1",
+  "project": "Regeneratively Cooled Thrust Chamber Assembly (TCA), Rev A",
+  "generated_utc": "2026-12-22T23:14:35Z",
+  "policy": "Source repositories are read-only. Copied inputs are byte-identical and SHA-256 verified before every run.",
+  "sources": [
+    {
+      "name": "liquid-rocket-injector-plate",
+      "path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate",
+      "role": "Locked Rev B thick-plate injector geometry, seal gland and flange interface; released Rev B3 drawing package.",
+      "git_head": "779891de46dfa9a416dda501f990ed31f6e7e61f",
+      "git_branch": "main",
+      "read_only": true,
+      "imports": [
+        {
+          "local_path": "third_party/injector_revB/rocket_injector_thick_plate_solids.step",
+          "source_path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/exports/rocket_injector_thick_plate_solids.step",
+          "sha256": "ae7fec7425a10e623670b394f55b75d15d07301c53411357a56189b7ad76e29e",
+          "bytes": 1077927
+        },
+        {
+          "local_path": "third_party/injector_revB/injector_verification.json",
+          "source_path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/audit/verification.json",
+          "sha256": "c74870599f5d426500923c37bdc5eb86f885574b638e18f06779330fd8bd6f07",
+          "bytes": 14693
+        },
+        {
+          "local_path": "third_party/injector_revB/rocket_injector_drawing_package_revB3.pdf",
+          "source_path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/drawings/rocket_injector_drawing_package_revB3.pdf",
+          "sha256": "0653e31bbc311f3d58560cfc9f0ea2ea3941d59e02ea40e5576c3937efbe572f",
+          "bytes": 436387
+        }
+      ],
+      "locked_models": [
+        {
+          "source_path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/rocket_injector_thick_plate.sc",
+          "sha256": "d28821410de77def262b2cc2a62d1ba94c79a9b5b6337cf0d140b1fecb0a22d7",
+          "bytes": 1900441
+        },
+        {
+          "source_path": "/Users/ajeet/Projects/CAD/liquid-rocket-injector-plate/rocket_injector_baseline.sc",
+          "sha256": "a44ea4c58fd24b71b97fa51412f62488a92129712f70d19edb907664246179d5",
+          "bytes": 1886528
+        }
+      ]
+    },
+    {
+      "name": "Rocket Nozzle CFD",
+      "path": "/Users/ajeet/Projects/aerodynamics/Rocket Nozzle CFD",
+      "role": "Rao parabolic bell contour, isentropic relations and preset family for the hot-gas nozzle study.",
+      "git_head": "42277369c20a4bfb46a7e8abc1cd340d3fba2bf3",
+      "git_branch": "main",
+      "read_only": true,
+      "imports": [
+        {
+          "local_path": "third_party/nozzle_cfd/config.py",
+          "source_path": "/Users/ajeet/Projects/aerodynamics/Rocket Nozzle CFD/src/nozzle/config.py",
+          "sha256": "6c14ac1b06fcbbd33f5372e21dba1f3857744c0650903ccfef4416201a72e50c",
+          "bytes": 6552
+        },
+        {
+          "local_path": "third_party/nozzle_cfd/geometry.py",
+          "source_path": "/Users/ajeet/Projects/aerodynamics/Rocket Nozzle CFD/src/nozzle/geometry.py",
+          "sha256": "c6d386760cfe6f5e47f04346d61e486f2cac1c06eb7f5eb4a3568f7c03ffb755",
+          "bytes": 19470
+        },
+        {
+          "local_path": "third_party/nozzle_cfd/presets.py",
+          "source_path": "/Users/ajeet/Projects/aerodynamics/Rocket Nozzle CFD/src/nozzle/presets.py",
+          "sha256": "bf763f16308b41b08ee9c85e80e5e4d4897ad5868192aa7edee15e4f96a0838e",
+          "bytes": 3703
+        },
+        {
+          "local_path": "third_party/nozzle_cfd/isentropic.py",
+          "source_path": "/Users/ajeet/Projects/aerodynamics/Rocket Nozzle CFD/src/validation/isentropic.py",
+          "sha256": "0cb64f5e283b2d100906d3028e9e18d50525b39ecf5f94fb355f7358cc0b96b8",
+          "bytes": 7059
+        }
+      ],
+      "locked_models": []
+    }
+  ]
+}

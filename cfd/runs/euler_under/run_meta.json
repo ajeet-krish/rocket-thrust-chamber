@@ -1,0 +1,9 @@
+{
+  "kind": "euler",
+  "case": "under",
+  "p_back": 70900.0,
+  "returncode": 0,
+  "elapsed_s": 11.3,
+  "run_dir": "cfd/runs/euler_under",
+  "log": "cfd/runs/euler_under/su2.log"
+}

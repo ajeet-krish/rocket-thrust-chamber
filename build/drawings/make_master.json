@@ -1,0 +1,58 @@
+{
+ "commands": [
+  {
+   "command": "solid.move",
+   "params": {
+    "bodies": [
+     "Liner_GRCop42",
+     "Jacket_Inconel625",
+     "injector_faceplate",
+     "baffle_plate",
+     "injector_dome",
+     "oring_upper",
+     "oring_lower"
+    ],
+    "copy": true,
+    "translate": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "body_names": [
+     "CUT_Liner_GRCop42",
+     "CUT_Jacket_Inconel625",
+     "CUT_injector_faceplate",
+     "CUT_baffle_plate",
+     "CUT_injector_dome",
+     "CUT_oring_upper",
+     "CUT_oring_lower"
+    ],
+    "name": "CopyForCutaway"
+   }
+  },
+  {
+   "command": "solid.box",
+   "params": {
+    "name": "CutawayY0",
+    "corner": [
+     -300.0,
+     0.0,
+     -600.0
+    ],
+    "length": 600.0,
+    "width": 300.0,
+    "height": 900.0,
+    "operation": "cut",
+    "targets": [
+     "CUT_Liner_GRCop42",
+     "CUT_Jacket_Inconel625",
+     "CUT_injector_faceplate",
+     "CUT_baffle_plate",
+     "CUT_injector_dome",
+     "CUT_oring_upper",
+     "CUT_oring_lower"
+    ]
+   }
+  }
+ ]
+}
