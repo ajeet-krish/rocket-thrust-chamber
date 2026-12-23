@@ -2,8 +2,13 @@
   "kind": "rans",
   "case": "design",
   "p_back": 101325.0,
-  "returncode": 0,
-  "elapsed_s": 98.0,
+  "mesh": "tca_rans_fine.su2 (200x80)",
+  "stages": [
+    {"stage": 1, "iterations": 6000, "restart": false, "config": "config_stage1.cfg", "history": "history_stage1.csv", "log": "su2_stage1.log"},
+    {"stage": 2, "iterations": 12000, "restart": true, "config": "config.cfg", "history": "history.csv", "log": "su2.log"}
+  ],
+  "total_iterations": 18000,
+  "solver": "SU2 8.4.0 axisymmetric RANS SST-2003m, Roe MUSCL, isothermal wall 800 K",
   "run_dir": "cfd/runs/rans_design",
-  "log": "cfd/runs/rans_design/su2.log"
+  "note": "final flow.vtu and restart.dat are from stage 2; coarse 160x56 30000-iteration check is in cfd/runs/rans_design_coarse"
 }

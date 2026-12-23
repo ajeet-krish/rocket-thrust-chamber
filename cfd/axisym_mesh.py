@@ -142,7 +142,13 @@ if __name__ == "__main__":
     import json
     out = ROOT / "cfd" / "meshes"
     info_e = write_su2(out / "tca_euler.su2", 140, 32, 0.0)
+    info_ef = write_su2(out / "tca_euler_fine.su2", 240, 72, 0.0)
     info_r = write_su2(out / "tca_rans.su2", 160, 56, 3.8e-5)
+    info_rf = write_su2(out / "tca_rans_fine.su2", 200, 80, 1.0e-5)
     (ROOT / "analysis" / "results" / "cfd_mesh_info.json").write_text(
-        json.dumps({"euler": info_e, "rans": info_r}, indent=2) + "\n"
+        json.dumps(
+            {"euler": info_e, "euler_fine": info_ef, "rans": info_r, "rans_fine": info_rf},
+            indent=2,
+        )
+        + "\n"
     )

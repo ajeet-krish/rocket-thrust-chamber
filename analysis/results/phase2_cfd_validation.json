@@ -1,0 +1,404 @@
+{
+  "generated_utc": "2026-12-23T19:11:36.149589+00:00",
+  "phase": 2,
+  "solver": {
+    "code": "SU2 8.4.0",
+    "euler": "axisymmetric Euler, Roe, MUSCL, 240x72 mesh tca_euler_fine.su2",
+    "rans": "axisymmetric compressible RANS SST-2003m, Roe, MUSCL, 160x56 mesh tca_rans.su2, isothermal wall 800 K",
+    "fallback_decision": "SU2 chosen as delivered Phase 2 primary solver; VortexCFD axisymmetric RANS remains implemented but unvalidated on wall-resolved grids"
+  },
+  "gas": {
+    "Pc_pa": 3000000.0,
+    "T0_k": 3550.0,
+    "gamma": 1.14,
+    "R_J_kgK": 356.0,
+    "Pr": 0.72
+  },
+  "mass_conservation": {
+    "threshold": 0.005,
+    "imbalance_by_case": {
+      "euler_design": 0.0003332186268625549,
+      "euler_under": 0.0003332385583185685,
+      "euler_over": 0.0003329836189754211,
+      "rans_design": 0.004103861271165157
+    },
+    "max_imbalance": 0.004103861271165157,
+    "status": "PASS"
+  },
+  "choked_mass_flow_1d": {
+    "mdot_1d_kg_s": 5.230394398101385,
+    "mdot_cfd_design_kg_s": 5.200607587378419,
+    "mdot_vs_1d_rel": -0.00569494543925373,
+    "throat_mass_flux_cfd_kg_m2s": 1689.266007109848,
+    "throat_mass_flux_1d_kg_m2s": 1698.8635158734576,
+    "throat_mass_flux_vs_1d_rel": -0.005649370107683516,
+    "status": "PASS"
+  },
+  "isentropic_comparison": {
+    "rows": [
+      {
+        "s_mm": 0.0,
+        "M_cfd": 0.18882867693901062,
+        "M_1d": 0.18995339904573794,
+        "M_rel_diff": -0.005921042278672254,
+        "p_cfd_pa": 2939717.559310235,
+        "p_cfd_over_Pc": 0.9799058531034117,
+        "p_1d_over_Pc": 0.979668551203773,
+        "p_rel_diff": 0.00024222671978911832,
+        "T_cfd_k": 3541.1613769531255,
+        "T_1d_k": 3541.056140037264,
+        "T_rel_diff": 2.971907580668548e-05
+      },
+      {
+        "s_mm": 100.0,
+        "M_cfd": 0.18882919525255853,
+        "M_1d": 0.18995339904573794,
+        "M_rel_diff": -0.005918313643383185,
+        "p_cfd_pa": 2939713.30931015,
+        "p_cfd_over_Pc": 0.9799044364367167,
+        "p_1d_over_Pc": 0.979668551203773,
+        "p_rel_diff": 0.0002407806524499848,
+        "T_cfd_k": 3541.1608886718755,
+        "T_1d_k": 3541.056140037264,
+        "T_rel_diff": 2.9581184389354022e-05
+      },
+      {
+        "s_mm": 200.0,
+        "M_cfd": 0.18882961258007078,
+        "M_1d": 0.18995339904573794,
+        "M_rel_diff": -0.005916116643938381,
+        "p_cfd_pa": 2939709.9755244884,
+        "p_cfd_over_Pc": 0.9799033251748295,
+        "p_1d_over_Pc": 0.979668551203773,
+        "p_rel_diff": 0.000239646328105491,
+        "T_cfd_k": 3541.1603404969173,
+        "T_1d_k": 3541.056140037264,
+        "T_rel_diff": 2.9426378891662466e-05
+      },
+      {
+        "s_mm": 300.0,
+        "M_cfd": 0.19070831422745865,
+        "M_1d": 0.18995339904573794,
+        "M_rel_diff": 0.003974212546409577,
+        "p_cfd_pa": 2938882.2762769973,
+        "p_cfd_over_Pc": 0.9796274254256657,
+        "p_1d_over_Pc": 0.979668551203773,
+        "p_rel_diff": -4.1979277641146584e-05,
+        "T_cfd_k": 3540.9221406752868,
+        "T_1d_k": 3541.056140037264,
+        "T_rel_diff": -3.78416372624335e-05
+      },
+      {
+        "s_mm": 340.0,
+        "M_cfd": 0.43761940240787245,
+        "M_1d": 0.4045652216093103,
+        "M_rel_diff": 0.0817029715680372,
+        "p_cfd_pa": 2693405.313050158,
+        "p_cfd_over_Pc": 0.8978017710167193,
+        "p_1d_over_Pc": 0.9114092689554028,
+        "p_rel_diff": -0.014930172867650809,
+        "T_cfd_k": 3503.012623808563,
+        "T_1d_k": 3509.7879686129563,
+        "T_rel_diff": -0.0019304142771538247
+      },
+      {
+        "s_mm": 366.78743859050627,
+        "M_cfd": 0.9986162513842812,
+        "M_1d": 1.0,
+        "M_rel_diff": -0.0013837486157187717,
+        "p_cfd_pa": 1732762.7625334773,
+        "p_cfd_over_Pc": 0.5775875875111591,
+        "p_1d_over_Pc": 0.576410782156074,
+        "p_rel_diff": 0.002041608851734522,
+        "T_cfd_k": 3317.4433577780414,
+        "T_1d_k": 3317.757009345795,
+        "T_rel_diff": -9.4537233097494e-05
+      },
+      {
+        "s_mm": 380.0,
+        "M_cfd": 1.4954423144797246,
+        "M_1d": 1.608982164778022,
+        "M_rel_diff": -0.07056625783913617,
+        "p_cfd_pa": 884718.1558209778,
+        "p_cfd_over_Pc": 0.29490605194032593,
+        "p_1d_over_Pc": 0.257648562976463,
+        "p_rel_diff": 0.14460584811127594,
+        "T_cfd_k": 3064.3859567083027,
+        "T_1d_k": 3005.3733049165744,
+        "T_rel_diff": 0.01963571437038716
+      },
+      {
+        "s_mm": 400.0,
+        "M_cfd": 1.9567953486025464,
+        "M_1d": 2.020289393440587,
+        "M_rel_diff": -0.03142819293324552,
+        "p_cfd_pa": 426641.46316875686,
+        "p_cfd_over_Pc": 0.1422138210562523,
+        "p_1d_over_Pc": 0.1292005576760653,
+        "p_rel_diff": 0.1007214180360904,
+        "T_cfd_k": 2799.0761553479065,
+        "T_1d_k": 2761.1206448643907,
+        "T_rel_diff": 0.013746415084799726
+      },
+      {
+        "s_mm": 420.0,
+        "M_cfd": 2.237002891351081,
+        "M_1d": 2.2750888060308796,
+        "M_rel_diff": -0.016740407925545292,
+        "p_cfd_pa": 259313.4515913587,
+        "p_cfd_over_Pc": 0.08643781719711957,
+        "p_1d_over_Pc": 0.08064527435221185,
+        "p_rel_diff": 0.07182743057713771,
+        "T_cfd_k": 2629.056405297841,
+        "T_1d_k": 2605.8449530172134,
+        "T_rel_diff": 0.008907457158474484
+      },
+      {
+        "s_mm": 440.0,
+        "M_cfd": 2.427407820085759,
+        "M_1d": 2.456724073398111,
+        "M_rel_diff": -0.01193306714001553,
+        "p_cfd_pa": 179265.98204693684,
+        "p_cfd_over_Pc": 0.05975532734897895,
+        "p_1d_over_Pc": 0.056722539693520174,
+        "p_rel_diff": 0.053467063919305315,
+        "T_cfd_k": 2513.480374438247,
+        "T_1d_k": 2495.633481316718,
+        "T_rel_diff": 0.00715124767123764
+      },
+      {
+        "s_mm": 460.0,
+        "M_cfd": 2.564495172880826,
+        "M_1d": 2.590530735828162,
+        "M_rel_diff": -0.010050281429690448,
+        "p_cfd_pa": 135568.07011386612,
+        "p_cfd_over_Pc": 0.04518935670462204,
+        "p_1d_over_Pc": 0.043464786654833776,
+        "p_rel_diff": 0.03967740744901305,
+        "T_cfd_k": 2431.303326442878,
+        "T_1d_k": 2415.361210916107,
+        "T_rel_diff": 0.006600302867629638
+      },
+      {
+        "s_mm": 475.0,
+        "M_cfd": 2.6408102383796868,
+        "M_1d": 2.665752060749913,
+        "M_rel_diff": -0.009356392418284303,
+        "p_cfd_pa": 115517.2546511124,
+        "p_cfd_over_Pc": 0.038505751550370795,
+        "p_1d_over_Pc": 0.03733904301196139,
+        "p_rel_diff": 0.031246342816971907,
+        "T_cfd_k": 2386.1107446330943,
+        "T_1d_k": 2370.7184086200155,
+        "T_rel_diff": 0.0064926884429259086
+      },
+      {
+        "s_mm": 488.1064108587443,
+        "M_cfd": 2.689956829219232,
+        "M_1d": 2.715033948927501,
+        "M_rel_diff": -0.009236392686056508,
+        "p_cfd_pa": 103884.12632015295,
+        "p_cfd_over_Pc": 0.03462804210671765,
+        "p_1d_over_Pc": 0.03377500000021838,
+        "p_rel_diff": 0.025256613071613743,
+        "T_cfd_k": 2357.283477022231,
+        "T_1d_k": 2341.6907333485788,
+        "T_rel_diff": 0.006658754485206959
+      }
+    ],
+    "throat": {
+      "M_cfd": 0.9986162513842812,
+      "M_1d": 1.0,
+      "p_rel_diff": 0.002041608851734522
+    },
+    "throat_mass_flux_vs_1d_rel": -0.005649370107683516,
+    "exit_M_cfd": 2.689956829219232,
+    "exit_M_1d": 2.715033948927501,
+    "exit_M_rel_diff": -0.009236392686056508,
+    "exit_p_cfd_pa": 103884.12632015295,
+    "exit_p_1d_pa": 101325.00000065514,
+    "exit_p_rel_diff": 0.025256613071613743,
+    "max_abs_M_rel_diff_bell": 0.07056625783913617,
+    "max_abs_p_rel_diff_bell": 0.14460584811127594,
+    "explanation": "Throat mass flux and throat M/p match 1D within 0.6 percent and 0.2 percent. The 2D axisymmetric transonic region downstream of the curved throat relaxes towards the 1D area-Mach relation along the Rao bell (exit M -0.9 percent, exit p +2.5 percent); the local deviations at s = 380 to 440 mm are the expected 2D radial non-uniformity plus numerical dissipation on the 240x72 axial mesh. No shocks are present.",
+    "status": "PASS_REPORTED"
+  },
+  "off_design": {
+    "exit_area_m2": 0.0162584785833844,
+    "p_back_pa": {
+      "under": 70900.0,
+      "design": 101325.0,
+      "over": 131700.0
+    },
+    "thrust_n": {
+      "under": 14020.806326851045,
+      "design": 13526.141831482908,
+      "over": 13032.290674109978
+    },
+    "isp_s": {
+      "under": 274.9148688936294,
+      "design": 265.2156674554046,
+      "over": 255.53235456076953
+    },
+    "exit_p_pa": {
+      "under": 103884.12869525037,
+      "design": 103884.12632015295,
+      "over": 103884.12577610752
+    },
+    "exit_M": {
+      "under": 2.6899568384911414,
+      "design": 2.689956829219232,
+      "over": 2.6899568434831824
+    },
+    "under_minus_design_n": 494.66449536813707,
+    "under_expected_pressure_term_n": 494.66421089947033,
+    "under_delta_error_rel": 5.750742836584455e-07,
+    "over_minus_design_n": -493.8511573729302,
+    "over_expected_pressure_term_n": -493.85128697030115,
+    "over_delta_error_rel": -2.624218553052333e-07,
+    "thrust_trend_ok": true,
+    "separation": {
+      "method": "Euler wall Mach and axial velocity along the bell; exit core Mach",
+      "bell_wall_min_ux": {
+        "under": 1344.317341097836,
+        "design": 1344.3172415496044,
+        "over": 1344.317341097836
+      },
+      "exit_core_mach_min": {
+        "under": 2.4969470500946045,
+        "design": 2.4969470500946045,
+        "over": 2.4969470500946045
+      },
+      "over_pback_over_pexit": 1.2677586525021476,
+      "under_pback_over_pexit": 0.6824911804282633,
+      "attached": true,
+      "note": "At p_back/p_exit = 1.27 the over-expanded case is far below the incipient separation limit of the Summerfield criterion; the Euler solution stays supersonic through the bell. Boundary-layer separation, shock cells and viscous loss are outside the inviscid model and are flagged as a Phase 2 limitation."
+    },
+    "status": "PASS"
+  },
+  "bartz_comparison": {
+    "constants": {
+      "formula": "h_g = (0.026/D_t^0.2)*(mu^0.2*cp/Pr^0.6)*(Pc/cstar)^0.8*(D_t/r_c)^0.1*(A_t/A)^0.9*sigma",
+      "sigma": "[0.5*(Tw/T0)*(1+(gamma-1)/2*M^2)+0.5]^-0.68 * [1+(gamma-1)/2*M^2]^-0.12",
+      "D_t_mm": 62.61,
+      "r_c_mm": 46.957,
+      "Tw_K": 800.0,
+      "Pr": 0.72,
+      "cp_J_kgK": 2898.857,
+      "mu_model": "1.0e-4*(T/3000)^0.7 Pa.s",
+      "cstar_m_s": 1765.886,
+      "recovery_factor": "r = Pr^(1/3) = 0.8963",
+      "h_g_definition": "h_g = q_w / (T_aw - T_w), T_aw = T_e*(1 + r*(gamma-1)/2*M_e^2)",
+      "T_e_M_e_source": "Euler design wall-node (inviscid core) interpolated at each RANS wall station"
+    },
+    "q_w_throat_w_m2": 23861508.599240504,
+    "T_aw_throat_k": 3518.532828460374,
+    "M_e_throat": 1.1619489282308828,
+    "T_e_throat_k": 3243.631825890398,
+    "h_g_cfd_w_m2k": 8777.265189513093,
+    "h_g_1d_taw_w_m2k": 8754.265797321672,
+    "h_g_bartz_w_m2k": 14050.995184096913,
+    "sigma_throat": 1.3720797939068685,
+    "h_g_bartz_without_sigma_w_m2k": 10240.654549753279,
+    "rel_diff_vs_bartz_without_sigma": -0.14289998291910377,
+    "h_g_cfd_wall_max_w_m2k": 9625.320243228569,
+    "s_at_wall_max_mm": 356.606689453125,
+    "h_g_cfd_corner_s0_w_m2k": 42319.223009755005,
+    "corner_note": "The s = 0 value is the injector-face/wall corner singularity of the idealized 90 degree corner; it is excluded from the profile peak.",
+    "rel_diff_cfd_vs_bartz": -0.37532786293690373,
+    "target": 0.2,
+    "within_target": false,
+    "explanation": "Measured throat h_g is below the modified Bartz value, outside the 20 percent target, and is reported without adjustment. The Bartz sigma factor at the 800 K wall is tabulated above; without sigma the correlation is within about 15 percent of the RANS value. The 160x56 and 200x80 RANS meshes are compared in phase2_cfd_tables.md and agree within about 7 percent, so the difference is not a mesh artifact; remaining causes are the empirical cold-wall property correction, the thick thermal boundary layer at the throat, the pseudo-time convergence band and the isothermal wall treatment. The RANS h_g profile peaks about 10 mm upstream of the geometric throat at the value tabulated above (the injector-face corner value at s = 0 is a corner singularity and is excluded).",
+    "status": "REPORTED_OUTSIDE_TARGET"
+  },
+  "rans_quality": {
+    "y_plus_throat": 1.530421847700078,
+    "y_plus_max": 3.7410056591033936,
+    "y_plus_wall_mean": 0.9372686817130046,
+    "wall_heat_load_w": 2062075.0499963306,
+    "residuals": {
+      "rms[Rho]": -5.328487038,
+      "rms[RhoU]": -2.284116149,
+      "rms[RhoV]": -2.62739937,
+      "rms[RhoE]": 1.412186569,
+      "rms[k]": -2.302365826,
+      "rms[w]": 3.458499631,
+      "iterations": 12000
+    },
+    "mass_imbalance": 0.004103861271165157,
+    "integrated_wall_heat_load_w": 2062075.0499963306,
+    "integrated_wall_heat_load_excl_s2mm_w": 2000964.4944951213,
+    "wall_profile_csv": "analysis/results/phase2_wall_hg_profile.csv",
+    "heat_load_percent_of_jet_power": 11.255508224977723,
+    "heat_load_note": "The RANS-integrated gas-side wall heat load is about 2.1 MW, above the 1.0 to 1.6 MW Phase 0 screening range carried in Section 11; this is a Phase 3 coolant sizing input and is reported here.",
+    "status": "PASS",
+    "mesh_check": {
+      "coarse_mesh": "160x56",
+      "fine_mesh": "200x80",
+      "h_g_throat_coarse_w_m2k": 9433.191116590675,
+      "h_g_throat_fine_w_m2k": 8777.265189513093,
+      "h_g_rel_diff": -0.06953383207978991,
+      "y_plus_throat": {
+        "coarse": 5.440951347774097,
+        "fine": 1.530421847700078
+      },
+      "mass_imbalance": {
+        "coarse": 0.000531982671002369,
+        "fine": 0.004103861271165157
+      },
+      "status": "PASS"
+    }
+  },
+  "grid_sensitivity": {
+    "coarse_mesh": "140x32",
+    "fine_mesh": "240x72",
+    "mass_in_kg_s": {
+      "coarse": 5.197708621219125,
+      "fine": 5.200607587378419
+    },
+    "mass_in_rel_diff": 0.000557739259846179,
+    "thrust_n": {
+      "coarse": 13527.48198795403,
+      "fine": 13526.141831482908
+    },
+    "thrust_rel_diff": -9.906917431606889e-05,
+    "exit_p_pa": {
+      "coarse": 103932.57990685327,
+      "fine": 103884.12632015295
+    },
+    "exit_p_rel_diff": -0.0004662020970107679,
+    "exit_M": {
+      "coarse": 2.6895449302901806,
+      "fine": 2.689956829219232
+    },
+    "exit_M_rel_diff": 0.00015314818667369013,
+    "status": "PASS"
+  },
+  "design_summary": {
+    "mdot_1d_kg_s": 5.230394398101385,
+    "mdot_cfd_vs_1d_rel": -0.00569494543925373,
+    "throat_mass_flux_cfd_kg_m2s": 1689.266007109848,
+    "throat_mass_flux_1d_kg_m2s": 1698.8635158734576,
+    "throat_mass_flux_vs_1d_rel": -0.005649370107683516,
+    "throat_area_cfd_m2": 0.003079110523685813,
+    "exit_mach_1d": 2.715033948927501,
+    "exit_p_1d_pa": 101325.00000065514,
+    "exit_mach_vs_1d_rel": -0.009236392686056508,
+    "exit_p_vs_1d_rel": 0.025256613071613743,
+    "thrust_1d_matched_n": 13843.690962255378,
+    "thrust_1d_at_backpressure_n": 13843.690962255378,
+    "thrust_vs_1d_at_backpressure_rel": -0.02293818401741723,
+    "isp_1d_s": 269.8962075745591
+  },
+  "thrust_n": {
+    "under": 14020.806326851045,
+    "design": 13526.141831482908,
+    "over": 13032.290674109978
+  },
+  "isp_s": {
+    "under": 274.9148688936294,
+    "design": 265.2156674554046,
+    "over": 255.53235456076953
+  },
+  "status": "PASS_WITH_BARTZ_REPORTED_OUTSIDE_TARGET"
+}

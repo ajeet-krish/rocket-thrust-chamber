@@ -1,0 +1,9 @@
+{
+  "kind": "euler",
+  "case": "design",
+  "p_back": 101325.0,
+  "returncode": 0,
+  "elapsed_s": 13.7,
+  "run_dir": "cfd/runs/euler_design",
+  "log": "cfd/runs/euler_design/su2.log"
+}

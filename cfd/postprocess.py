@@ -66,7 +66,8 @@ def mach_from_area(ar: float, supersonic: bool) -> float:
 
 
 def r_wall_mm(s_mm: float) -> float:
-    return GEOM.r_inner(X0 + s_mm / 1e3) * 1e3
+    x = min(max(X0 + s_mm / 1e3, GEOM.x_start), GEOM.l_div - 1e-12)
+    return GEOM.r_inner(x) * 1e3
 
 
 def isentropic_state(s_mm: float) -> dict:
@@ -319,6 +320,19 @@ def process_run(kind: str, name: str) -> dict:
         "stations": station_cmp,
     }
 
+    # exit-plane and separation diagnostics
+    exit_col = cols[-1]
+    bell_cols = [ci for ci in range(len(cols)) if ux[ci] * 1e3 > S_THROAT_MM]
+    result["flow_checks"] = {
+        "exit_mach_min": float(np.min(mach[exit_col])),
+        "exit_mach_max": float(np.max(mach[exit_col])),
+        "exit_core_mach_min": float(np.min(mach[exit_col[:-1]])),
+        "min_ux": float(np.min(ux_v)),
+        "reverse_flow_points": int(np.sum(ux_v < -1.0)),
+        "bell_wall_min_ux": float(min(ux_v[cols[ci][-1]] for ci in bell_cols)),
+        "bell_wall_min_mach": float(min(mach[cols[ci][-1]] for ci in bell_cols)),
+    }
+
     # turbulent / RANS wall quantities
     if kind == "rans":
         hf = np.asarray(pd["Heat_Flux"], dtype=float)
@@ -355,6 +369,7 @@ def process_run(kind: str, name: str) -> dict:
             wall_pts.append(
                 {
                     "s_mm": s,
+                    "r_mm": float(y[iw] * 1e3),
                     "q_w_w_m2": q,
                     "h_g_w_m2k": float(h),
                     "h_g_1d_taw_w_m2k": float(h_1d),
@@ -408,6 +423,32 @@ def process_run(kind: str, name: str) -> dict:
             "wall_heat_load_w": heat_load,
             "edge_source": "euler_design wall-node core",
         }
+        prof_path = ROOT / "analysis" / "results" / "phase2_wall_hg_profile.csv"
+        with prof_path.open("w") as fh:
+            fh.write(
+                "s_mm,r_mm,q_w_w_m2,h_g_w_m2k,bartz_local_hg_w_m2k,t_aw_k,M_e,T_e_k,y_plus,skin_friction\n"
+            )
+            for w in wall_pts:
+                fh.write(
+                    f"{w['s_mm']:.4f},{w['r_mm']:.5f},{w['q_w_w_m2']:.6e},{w['h_g_w_m2k']:.4f},"
+                    f"{w['bartz_local_hg_w_m2k']:.4f},{w['t_aw_k']:.3f},{w['M_e']:.5f},"
+                    f"{w['T_e_k']:.3f},{w['y_plus']:.4f},{w['skin_friction']:.6e}\n"
+                )
+    hist_path = run_dir / "history.csv"
+    if hist_path.exists():
+        import csv
+
+        hrows = list(csv.reader(hist_path.open()))
+        if len(hrows) > 1:
+            hdr = [c.strip().strip('"') for c in hrows[0]]
+            last = hrows[-1]
+            rec = {}
+            for key in ("rms[Rho]", "rms[RhoU]", "rms[RhoV]", "rms[RhoE]", "rms[k]", "rms[w]"):
+                if key in hdr:
+                    rec[key] = float(last[hdr.index(key)])
+            if "Inner_Iter" in hdr:
+                rec["iterations"] = int(float(last[hdr.index("Inner_Iter")])) + 1
+            result["residuals"] = rec
     out_path = ROOT / "analysis" / "results" / f"cfd_{kind}_{name}.json"
     out_path.write_text(json.dumps(result, indent=2) + "\n")
     print(

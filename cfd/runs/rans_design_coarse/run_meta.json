@@ -1,0 +1,9 @@
+{
+  "kind": "rans",
+  "case": "design",
+  "p_back": 101325.0,
+  "returncode": 0,
+  "elapsed_s": 593.7,
+  "run_dir": "cfd/runs/rans_design",
+  "log": "cfd/runs/rans_design/su2.log"
+}

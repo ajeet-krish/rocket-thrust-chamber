@@ -11,6 +11,18 @@
     "throat_s_mm": 366.78743859050627,
     "exit_s_mm": 488.1064108587443
   },
+  "euler_fine": {
+    "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_euler_fine.su2",
+    "nx": 240,
+    "nr": 72,
+    "nnode": 17593,
+    "nelem": 17280,
+    "first_cell_height_throat_mm": 0.43481569865858416,
+    "growth": 1.0,
+    "wall_radius_min_mm": 31.30673030341806,
+    "throat_s_mm": 366.78743859050627,
+    "exit_s_mm": 488.1064108587443
+  },
   "rans": {
     "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans.su2",
     "nx": 160,
@@ -20,6 +32,18 @@
     "first_cell_height_throat_mm": 0.001189592910342756,
     "growth": 1.1608104485451105,
     "wall_radius_min_mm": 31.30507658796726,
+    "throat_s_mm": 366.78743859050627,
+    "exit_s_mm": 488.1064108587443
+  },
+  "rans_fine": {
+    "path": "/Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/meshes/tca_rans_fine.su2",
+    "nx": 200,
+    "nr": 80,
+    "nnode": 16281,
+    "nelem": 16000,
+    "first_cell_height_throat_mm": 0.00031305891265362326,
+    "growth": 1.1251730431576723,
+    "wall_radius_min_mm": 31.305891265362323,
     "throat_s_mm": 366.78743859050627,
     "exit_s_mm": 488.1064108587443
   }
