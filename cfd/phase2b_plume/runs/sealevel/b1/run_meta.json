@@ -3,17 +3,18 @@
   "name": "b1",
   "order": 2,
   "cfl": 1.5,
-  "iters": 2500,
-  "restart_from": "a4",
-  "outlet_far": false,
+  "cfl_adapt": true,
+  "iters": 2000,
+  "restart_from": "runs/sealevel/a4/restart_a4.csv",
   "returncode": 0,
-  "elapsed_s": 307.7,
+  "elapsed_s": 1613.2,
   "last": {
-    "Inner_Iter": "2499",
-    "rms[Rho]": "-1.561661372",
-    "rms[RhoE]": "4.908028742",
-    "Linear_Solver_Iterations": "4",
-    "Avg_Massflow(inlet)": "5.16502798",
-    "Avg_Massflow(outlet)": "-129.2094214"
+    "Inner_Iter": "1999",
+    "rms[Rho]": "-1.687947038",
+    "rms[RhoE]": "4.705141072",
+    "rms[nu]": "-3.192628406",
+    "Linear_Solver_Iterations": "7",
+    "Avg_Massflow(inlet)": "5.192617393",
+    "Avg_Massflow(outlet)": "-106.2633793"
   }
 }

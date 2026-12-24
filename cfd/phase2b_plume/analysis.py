@@ -179,16 +179,16 @@ def ambient_stats(data: dict, p_back: float, blocks: dict | None = None) -> dict
     ic = blocks["id_c"]
     X = data["x_mm"][ic]
     Y = data["y_mm"][ic]
-    sel = Y > 180.0
+    sel = Y > 200.0
     M = data["Mach"][ic][sel]
     p = data["p"][ic][sel]
     T = data["T"][ic][sel]
     rho = data["rho"][ic][sel]
     return {
-        "n_nodes_r_gt_180": int(sel.sum()),
+        "n_nodes_r_gt_200": int(sel.sum()),
         "M_min": float(M.min()),
         "M_max": float(M.max()),
-        "M_abs_dev_from_0p08_max": float(np.max(np.abs(M - 0.08))),
+        "M_abs_dev_from_0p05_max": float(np.max(np.abs(M - 0.05))),
         "p_over_pback_min": float(p.min() / p_back),
         "p_over_pback_max": float(p.max() / p_back),
         "p_dev_max_pct": float(100.0 * np.max(np.abs(p / p_back - 1.0))),

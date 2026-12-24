@@ -3,16 +3,18 @@
   "name": "a3",
   "order": 1,
   "cfl": 2.0,
+  "cfl_adapt": false,
   "iters": 300,
   "restart_from": "a2",
   "returncode": 0,
-  "elapsed_s": 35.4,
+  "elapsed_s": 179.0,
   "last": {
     "Inner_Iter": "299",
-    "rms[Rho]": "-1.914912043",
-    "rms[RhoE]": "4.285787866",
+    "rms[Rho]": "-2.069335185",
+    "rms[RhoE]": "4.063008052",
+    "rms[nu]": "-3.903406699",
     "Linear_Solver_Iterations": "4",
-    "Avg_Massflow(inlet)": "5.062699538",
-    "Avg_Massflow(outlet)": "-53.24824927"
+    "Avg_Massflow(inlet)": "5.146814241",
+    "Avg_Massflow(outlet)": "-52.00003634"
   }
 }

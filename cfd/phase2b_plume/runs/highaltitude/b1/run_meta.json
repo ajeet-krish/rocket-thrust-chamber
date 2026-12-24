@@ -3,17 +3,18 @@
   "name": "b1",
   "order": 2,
   "cfl": 1.5,
-  "iters": 2500,
-  "restart_from": "a4",
-  "outlet_far": false,
+  "cfl_adapt": true,
+  "iters": 2000,
+  "restart_from": "runs/highaltitude/a4/restart_a4.csv",
   "returncode": 0,
-  "elapsed_s": 308.6,
+  "elapsed_s": 1493.0,
   "last": {
-    "Inner_Iter": "2499",
-    "rms[Rho]": "-1.873465984",
-    "rms[RhoE]": "4.97270415",
-    "Linear_Solver_Iterations": "4",
-    "Avg_Massflow(inlet)": "5.16502499",
-    "Avg_Massflow(outlet)": "-219.9083538"
+    "Inner_Iter": "1999",
+    "rms[Rho]": "-1.568562654",
+    "rms[RhoE]": "5.139778991",
+    "rms[nu]": "-1.740500928",
+    "Linear_Solver_Iterations": "8",
+    "Avg_Massflow(inlet)": "5.213457553",
+    "Avg_Massflow(outlet)": "-317.9293217"
   }
 }

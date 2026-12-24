@@ -25,8 +25,12 @@ FIG = ROOT / "analysis" / "figures"
 RES = ROOT / "analysis" / "results"
 S0, S1, RM = 300.0, 1550.0, 220.0
 SUBTITLE = (
-    "Axisymmetric Euler, single-species gamma = 1.14, R = 356 J/(kg*K); "
-    "neglects viscous shear-layer mixing, ambient gamma = 1.4, and afterburning."
+    "Axisymmetric RANS (Spalart-Allmaras), single-species gamma = 1.14, R = 356 J/(kg*K); "
+    "slip internal nozzle wall; neglects ambient gamma = 1.4 species mixing and afterburning."
+)
+SUBTITLE_LINES = (
+    "Axisymmetric RANS (Spalart-Allmaras), single-species gamma = 1.14, R = 356 J/(kg*K)\n"
+    "slip internal nozzle wall; neglects ambient gamma = 1.4 species mixing and afterburning."
 )
 CASE_TITLES = {
     "overexpanded": "Overexpanded, p_back = 150.0 kPa (NPR 20.0)",
@@ -285,7 +289,7 @@ def fig_centerline(final_by_case, val):
         "Phase 2B plume centerline: Mach number and static pressure ratio", loc="left"
     )
     fig.suptitle(
-        "Nozzle exit s = 488.11 mm (dotted line)\n" + SUBTITLE,
+        "Nozzle exit s = 488.11 mm (dotted line)\n" + SUBTITLE_LINES,
         fontsize=9,
         y=0.995,
     )

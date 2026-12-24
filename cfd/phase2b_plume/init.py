@@ -6,7 +6,8 @@ for gamma = 1.14, P0 = 30 bar, T0 = 3550 K (subsonic branch upstream of the
 throat, supersonic branch downstream, velocity along the local wall slope).
 External blocks: uniform ambient co-flow at p_back, 300 K, M = 0.08.
 Writes an SU2 ASCII restart CSV (PointID, x, y, Density, Momentum_x,
-Momentum_y, Energy) that SU2 reads with RESTART_SOL = YES,
+Momentum_y, Energy, Nu_Tilde) with the SA working variable initialised to
+FREESTREAM_NU_FACTOR * nu(T), read with RESTART_SOL = YES and
 READ_BINARY_RESTART = NO.
 """
 
@@ -116,10 +117,28 @@ def build(case: str) -> dict:
 
     INIT_DIR.mkdir(parents=True, exist_ok=True)
     out = INIT_DIR / f"{case}_init.csv"
+    mu_ref = C.TURB["lam_mu_ref"]
+    t_ref = C.TURB["lam_mu_T_ref"]
+    suth = C.TURB["sutherland"]
+    nu_fac = C.TURB["nu_factor"]
+    # recover T and laminar mu from the conservative state
+    p = (G - 1.0) * (en - 0.5 * (mx * mx + my * my) / rho)
+    t = p / (rho * RGAS)
+    mu = mu_ref * (t / t_ref) ** 1.5 * (t_ref + suth) / (t + suth)
+    nu_tilde = nu_fac * mu / rho
     with out.open("w", newline="") as fh:
         wr = csv.writer(fh)
         wr.writerow(
-            ["PointID", "x", "y", "Density", "Momentum_x", "Momentum_y", "Energy"]
+            [
+                "PointID",
+                "x",
+                "y",
+                "Density",
+                "Momentum_x",
+                "Momentum_y",
+                "Energy",
+                "Nu_Tilde",
+            ]
         )
         for k in range(n_nodes):
             wr.writerow(
@@ -131,6 +150,7 @@ def build(case: str) -> dict:
                     f"{mx[k]:.17e}",
                     f"{my[k]:.17e}",
                     f"{en[k]:.17e}",
+                    f"{nu_tilde[k]:.17e}",
                 ]
             )
     # diagnostics

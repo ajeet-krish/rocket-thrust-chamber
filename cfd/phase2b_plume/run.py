@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run one Phase 2B plume Euler stage with SU2."""
+"""Run one Phase 2B rev 3 plume RANS-SA stage with SU2."""
 
 from __future__ import annotations
 
@@ -12,7 +12,8 @@ import sys
 import time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 import cases as C  # noqa: E402
 
 
@@ -20,8 +21,7 @@ def last_history_row(path: Path) -> dict:
     rows = list(csv.reader(path.open()))
     hdr = [c.strip().strip('"') for c in rows[0]]
     last = rows[-1]
-    d = {hdr[i]: last[i].strip() for i in range(len(hdr))}
-    return d
+    return {hdr[i]: last[i].strip() for i in range(len(hdr))}
 
 
 def main() -> int:
@@ -34,9 +34,9 @@ def main() -> int:
     ap.add_argument("--outfreq", type=int, default=100)
     ap.add_argument("--restart-from", default="")
     ap.add_argument("--restart-ascii", default="")
-    ap.add_argument("--limiter", type=float, default=0.05)
+    ap.add_argument("--limiter", type=float, default=0.10)
     ap.add_argument("--lin-iters", type=int, default=30)
-    ap.add_argument("--outlet-far", action="store_true")
+    ap.add_argument("--cfl-adapt", action="store_true")
     args = ap.parse_args()
 
     p_back = C.CASES[args.case]
@@ -61,7 +61,7 @@ def main() -> int:
         shutil.copy2(src, work / "init.csv")
         restart_mode = "ascii"
         solution_filename = "init.csv"
-    cfg = C.euler_cfg(
+    cfg = C.rans_cfg(
         p_back,
         args.iters,
         order=args.order,
@@ -71,7 +71,7 @@ def main() -> int:
         solution_filename=solution_filename,
         limiter_coeff=args.limiter,
         lin_iters=args.lin_iters,
-        outlet_far=args.outlet_far,
+        cfl_adapt=args.cfl_adapt,
     )
     (work / "config.cfg").write_text(cfg)
     t0 = time.time()
@@ -89,9 +89,9 @@ def main() -> int:
         "name": args.name,
         "order": args.order,
         "cfl": args.cfl,
+        "cfl_adapt": args.cfl_adapt,
         "iters": args.iters,
         "restart_from": args.restart_from or args.restart_ascii,
-        "outlet_far": args.outlet_far,
         "returncode": proc.returncode,
         "elapsed_s": round(elapsed, 1),
     }
@@ -104,6 +104,7 @@ def main() -> int:
                 "Inner_Iter",
                 "rms[Rho]",
                 "rms[RhoE]",
+                "rms[nu]",
                 "Linear_Solver_Iterations",
                 "Avg_Massflow(inlet)",
                 "Avg_Massflow(outlet)",

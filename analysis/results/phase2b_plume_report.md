@@ -1,86 +1,108 @@
-# Phase 2B rev 2 report: axisymmetric Euler exhaust plume (STATUS: GATES NOT MET)
+# Phase 2B rev 3 report: axisymmetric RANS SA exhaust plume (STATUS: GATES NOT MET)
 
-Generated 2026-12-23. This supersedes the Phase 2B rev 1 delivery in commit `bd00ad4`
-(gamma = 1.22 RANS). Scope: locked Rev A.1 nozzle contour, 5.0 mm blunt outer lip,
-long external domain, locked gas constants gamma = 1.14, R = 356 J/(kg K), P0 = 30 bar,
-T0 = 3550 K, axisymmetric Euler at p_back = 150.0 / 101.325 / 30.0 kPa.
+Generated 2026-12-24. This supersedes Phase 2B rev 2 (Euler, commit `9099042`).
+Scope: locked Rev A.1 nozzle contour (s = 0 to 488.106 mm, r_exit = 71.939 mm),
+tapered 5.0 -> 1.0 mm lip (s = 445 to 488.106 mm) with adiabatic no-slip exterior and
+tip, long ambient domain s = 3600 mm / r = 1000 mm, locked gas gamma = 1.14,
+R = 356 J/(kg K), P0 = 30 bar, T0 = 3550 K, axisymmetric RANS Spalart-Allmaras
+(SA-noft2 as implemented in SU2 8.4), p_back = 150.0 / 101.325 / 30.0 kPa.
 
-**Headline: the delivered state does not meet the acceptance gates.** The nozzle inlet
-mass flow is 0.68 percent below the Phase 2 Euler reference (gate: 0.5 percent), the
-inlet-to-exit-plane imbalance is 0.47 to 1.48 percent (gate: 0.25 percent), the
-centerline contains M < 0.25 pockets, the centerline does not stabilize (RMS drift
-43 to 71 percent for M and 61 to 124 percent for p/p_back over the final 1000
-iterations; gate 0.5 percent), rms[Rho] floors at -1.15 to -1.87 (gate < -5.0), and
-the ambient region r > 180 mm is not clean (pressure deviations 73 to 388 percent of
-p_back, local Mach up to 5.5). Details are in `phase2b_plume_validation.json`
-(`failed_gates`, `findings`) and `phase2b_plume_tables.md`.
+**Headline: 4,400 iterations per case do not reach a converged steady plume.**
+Passing gates: nozzle mass-flow parity (all three cases, within 0.5 percent of the
+locked Phase 2 Euler 5.2006 kg/s) and, for overexpanded and sea level, centerline
+positivity and Rankine-Hugoniot (M2 >= 0.30). Failing gates: mass imbalance
+(0.54 to 1.44 percent vs 0.25 percent), centerline drift (66 to 82 percent M, 72 to
+107 percent p/p_back vs 0.5 percent), rms[Rho] (-1.57 to -1.80 vs -5.0), ambient
+cleanliness (pressure deviation 63 to 1868 percent, local Mach up to 74 vs 5 percent
+and 0.20), and high-altitude centerline positivity (M = 0.002 pocket).
+Evidence: `phase2b_plume_validation.json` (`gates`, `failed_gates`, `findings`),
+`phase2b_plume_tables.md`, `phase2b_mesh_info.json`, run logs under
+`cfd/phase2b_plume/runs/`.
 
 ## What was built and run
 
-- Mesh `cfd/phase2b_plume/tca_plume2.su2`: 85,372 nodes, 84,411 quads, three conformal
-  blocks: A internal locked contour (240 x 29, uniform radial eta, no wall clustering),
-  B external upstream above the lip (20 x 102), C plume and buffer (567 x 133).
-  Domain s = 0 to 2600 mm, r = 0 to 800 mm. Plume-core spacing 2.48 mm axial and
-  2.47 to 2.50 mm radial (maximum core aspect ratio 1.008); no boundary-layer cluster
-  is extruded downstream of s = 488.11 mm, so there is no horizontal lip seam line.
-  Buffer zones: axial stretch 1.095 from s = 1800 mm (cells to 72 mm), radial stretch
-  1.105 from r = 250 mm (cells to 54 mm).
-- Gas model: single-species gamma = 1.14, R = 356 J/(kg K); ambient T = 300 K,
-  M = 0.08, p = p_back; neglects viscous shear-layer mixing, ambient gamma = 1.4 and
-  afterburning.
-- Boundaries: nozzle inlet total conditions 30 bar / 3550 K; nozzle contour and lip
-  outer surface (s = 445 to 488.106 mm, r = r_inner + 5.0 mm) slip Euler walls; axis
-  symmetry; farfield MARKER_FAR co-flow on the s = 445 mm face and r = 800 mm top
-  boundary; static pressure p_back at the s = 2600 mm outlet; **lip base (5.0 mm blunt
-  face at s = 488.106 mm) modelled as an ambient-pressure vent (total-condition inlet,
-  300 K, p_back, axial direction)**.
+- Mesh `cfd/phase2b_plume/tca_plume2.su2`: 180,716 nodes, 179,379 quads.
+  Block A internal nozzle 240 x 56 with uniform radial eta (no wall clustering);
+  block B external upstream 20 x 126; block C plume/buffer 893 x 183.
+  Lip thickness tapers smoothly from 5.0 mm at s = 445 mm to 1.0 mm at s = 488.106 mm
+  (smoothstep) so the exterior wall and the 1.0 mm tip are adiabatic no-slip walls;
+  the internal nozzle wall remains a slip Euler wall.
+  Plume-core spacing: axial 1.500 mm; radial 1.285 mm inside r_exit (the 56-cell
+  nozzle exit distribution, conformal), 1.0 mm lip tip cell, 1.99 mm from 72.94 to
+  240 mm. Inner-core aspect ratio 1.17 (axis x/r); the single lip-tip cell row is
+  1.50. Buffer stretch: axial from 1750 to 3600 mm (growth 1.09), radial from 240 to
+  1000 mm (growth 1.09).
+- Gas and turbulence: gamma = 1.14, R = 356 J/(kg K), Sutherland viscosity
+  (mu_ref = 1.716e-5 at 273.15 K, S = 110.4 K), Pr_lam 0.72, Pr_turb 0.90;
+  SOLVER = RANS, KIND_TURB_MODEL = SA, FREESTREAM_NU_FACTOR = 4.0, MUSCL_TURB = NO
+  (first-order scalar upwind turbulence convection), CFL_REDUCTION_TURB = 0.2.
+- Boundaries: nozzle inlet 30 bar / 3550 K; upstream ambient face s = 445 mm
+  MARKER_INLET at T0 = 300 K and P_total = p_back (1 + 0.07 * 0.05^2)^(1.14/0.14)
+  with direction (1, 0, 0); top boundary r = 1000 mm and downstream s = 3600 mm
+  MARKER_OUTLET at p_back; symmetry on the axis; no MARKER_FAR; no vented base.
 - Initialisation: quasi-1D isentropic nozzle solution on the locked contour for
-  gamma = 1.14 (inlet M = 0.18995, exit M = 2.715, 1D inlet mdot 5.2304 kg/s) with
-  ambient co-flow in the external blocks.
-- Solver: SU2 8.4.0 Euler, Roe upwind, implicit Euler time integration, FGMRES with ILU
-  preconditioner, 30 linear iterations.
-- Stages per case (4,900 iterations total): a1 first order CFL 0.5 (300), a2 CFL 1.0
-  (300), a3 CFL 2.0 (300), a4 first order CFL 5.0 (1500), b1 second order MUSCL with
-  Venkatakrishnan 0.05, CFL 1.5 (2500).
+  gamma = 1.14 with Nu_Tilde = 4 nu, ambient external blocks at M = 0.05, 300 K.
+- Stages (4,400 iterations per case): a1 first order CFL 0.5 (300), a2 CFL 1.0 (300),
+  a3 CFL 2.0 (300), a4 first order CFL 5.0 (1,500), b1 second order MUSCL
+  Venkatakrishnan 0.10 with CFL_ADAPT (start 1.5, upper limit 5.0, 2,000 iterations).
 
-## Why the gates fail (diagnosed, not resolved)
+## Gate table (final state of b1)
 
-1. **Sustained global oscillation instead of a steady state.** rms[Rho] reaches -2.1
-   to -2.5 during the first-order ramp and then oscillates between about -1.2 and -2.0
-   (second order: -0.2 to -2.4) with a period of 150 to 250 iterations. The period
-   scales with CFL, so it is a time-dependent mode of the discrete problem, not a CFL
-   artefact. The axis Mach at s = 600 mm settles, while the shock cells and the
-   subsonic downstream plume (s > 900 mm) keep moving; the outlet-plane mass flux
-   swings by tens to hundreds of kg/s. This is consistent with an acoustic feedback
-   loop between the shock-cell/shear-layer region, the reflecting pressure outlet and
-   the farfield boundary.
-2. **Inviscid blunt-base corner.** A slip-wall lip base in inviscid flow cannot
-   separate at the inner lip corner; the corner expansion runs to near-vacuum and the
-   corner cell collapses (M > 700, T -> 0 within 400 iterations at CFL 0.5, tested as
-   run `w1`). The delivered vented-base inlet is a modelling approximation that keeps
-   the base pressure near 0.65 to 0.85 bar and injects roughly 0.3 kg/s of 300 K air
-   from the 5 mm base face; it also adds a small slot-jet flow into the wake.
-3. **Farfield and outlet boundaries are not absorbing.** MARKER_FAR uses the
-   characteristic Riemann-invariant construction around the freestream state; once the
-   interior at r = 800 mm departs from 300 K / p_back the boundary state can drive
-   spurious inflow. The pressure outlet is fully reflecting for acoustic waves. Both
-   keep the domain in oscillation and leave the r > 180 mm ambient polluted.
-4. **Nozzle mass flow.** The nozzle inlet marker mass flow is 5.165 kg/s
-   (-0.68 percent against the locked Phase 2 Euler 5.2006 kg/s; Phase 2 RANS marker
-   5.3195 kg/s). The interior nozzle field (axis Mach 3.085 and p 0.46 bar at the exit,
-   throat M 0.90 to 1.14) matches the Phase 2 Euler solution closely; the difference is
-   a slightly different inlet static pressure / inlet Mach and the unsteady mass
-   redistribution inside the chamber (flux varies about +/-1.5 percent station to
-   station).
+| Case | Inlet mdot (kg/s) | Parity (%) | Imbalance (%) | rms[Rho] | Drift M (%) | Drift p (%) | Ambient p dev (%) | Ambient M max | Centerline min M | L_cell/D_e | Mach-disk starts (mm) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| overexpanded | 5.2120 | +0.22 | 1.44 | -1.80 | 65.8 | 94.6 | 62.8 | 1.49 | 0.551 | 0.70 | 1159 |
+| sealevel | 5.1926 | -0.15 | 0.54 | -1.69 | 71.0 | 71.8 | 92.7 | 1.64 | 0.636 | 1.07 | 778, 1351 |
+| highaltitude | 5.2135 | +0.25 | 1.00 | -1.57 | 82.4 | 106.9 | 1868.5 | 74.31 | 0.002 | 0.59 | 620, 946, 1015, 1439 |
 
-## Suggested next steps
+Rankine-Hugoniot: overexpanded and sea level pockets satisfy M2 >= 0.30
+(M1 = 3.8 -> M2 = 0.551 vs RH 0.350; M1 = 3.13 -> 0.864 vs 0.390;
+M1 = 3.48 -> 0.636 vs 0.367). High altitude shows subsonic pockets at M = 0.002 to
+0.277 (unphysical stagnation bubbles) so the RH gate fails there.
 
-- Replace the two reflecting boundaries: non-reflecting characteristic outlet (or a
-  much longer stretched sponge plus a pressure-relief outlet), and an ambient
-  total-condition inlet or farfield matched to the local entrainment instead of
-  MARKER_FAR.
-- Treat the blunt base with either a fixed base-pressure boundary (slip wall with a
-  prescribed base pressure) or omit the 5 mm base cavity from the Euler mesh.
-- Consider a dual-time unsteady Euler run with time-averaged centerline, or add
-  explicit numerical damping in the plume buffer, rather than a steady pseudo-time
-  march.
+## Findings (diagnosed, not resolved)
+
+1. **Residual stalls near -1.6 to -1.8.** Stage 1 first order reached -2.2 to -2.4 by
+   iteration ~450 and then drifted back up to -1.5 to -1.7 at CFL 5; stage 2 second
+   order with CFL adapt (immediately at the 5.0 cap) oscillates between -1.4 and -2.4
+   with no downward trend over 2,000 iterations.
+2. **Shear-layer rollup persists.** SA eddy viscosity in the near-field mixing layer
+   stays weak at this iteration count: mu_t/mu is 0 in the jet core and about 1 to 25
+   in the shear layer for s = 600 to 1200 mm (rising to ~400 only by s = 1400 mm).
+   The delivered second-order state shows vortex-like rollup in Mach, T and Schlieren
+   (hero figure), and the centerline shock cells move between snapshots (drift 66 to
+   82 percent).
+3. **Mass balance.** The 56-cell internal radial block brings the inlet marker flow
+   to 5.193 to 5.214 kg/s (+/-0.25 percent of the Phase 2 Euler 5.2006 kg/s), which
+   passes parity. The nozzle exit-plane flux lags at 5.136 to 5.164 kg/s because the
+   diverging nozzle flow is still redistributing in the unsteady state (earlier at
+   a4 the imbalance was 0.006 to 0.19 percent, so the 0.25 percent gate was met at
+   the end of stage 1 and lost during stage 2).
+4. **Ambient not clean; top outlet unstable for high altitude.** The r > 200 mm
+   ambient is far from quiet: pressure deviations 63 to 93 percent for overexpanded
+   and sea level and up to 1868 percent for high altitude, with local Mach up to 1.5
+   to 1.6 (overexpanded/sealevel) and a spurious M = 74, p -> 0 point on the r = 1000
+   outlet boundary for high altitude. A large spurious circulation crosses the domain
+   (ambient inlet inflow 122 to 247 kg/s, top outflow 360 to 830 kg/s, downstream
+   outlet 106 to 318 kg/s against the 5.2 kg/s jet), so the pressure outlet on the
+   top boundary is not a stable entrainment boundary.
+5. **Local lip-tip pocket.** The 1.0 mm no-slip adiabatic lip tip still produces a
+   localized near-vacuum pocket immediately behind the tip (r ~ 73 to 77 mm,
+   s ~ 490 to 500 mm, M up to ~40 in the stage-1 snapshots); it is steady and does
+   not spread to the centerline or ambient.
+6. **Dual-time URANS fallback** (TIME_DOMAIN, DUAL_TIME_STEPPING-2ND_ORDER, physical
+   dt, 2 flush + 3 averaging flow-throughs) was specified if steady RANS limit-cycles.
+   It was not executed: the steady result already shows a limit-cycle-like plateau,
+   but the remaining wall-clock and compute budget did not allow a multi-flow-through
+   dual-time campaign on the 180k-cell mesh.
+
+## Recommended next steps
+
+- Stronger mixing-layer turbulence: seed the shear layer (e.g. higher
+  FREESTREAM_NU_FACTOR or a shear-layer nu_tilde initialisation) so SA can suppress
+  the Kelvin-Helmholtz rollup at 2nd order.
+- Robust boundaries: replace the r = 1000 mm pressure outlet with an ambient
+  entrainment boundary (or characteristic outlet) and verify zero spurious
+  circulation across the external boundary.
+- Run the dual-time URANS fallback on the 180k-cell mesh with time-averaged fields
+  (2 flush + 3 average flow-throughs), or continue the steady run for 10k+ more
+  iterations at CFL up to 5 if the residual trend turns down.

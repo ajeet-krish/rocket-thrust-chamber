@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
-"""Phase 2B (rev 2) axisymmetric Euler plume mesh: locked nozzle + long ambient domain.
+"""Phase 2B rev 3 axisymmetric RANS annular-plume mesh: locked nozzle + long ambient domain.
 
 Three conformal structured quad blocks in one SU2 mesh:
-  A  internal Rev A.1 nozzle, s = 0 to 488.106 mm, r = 0 to r_inner(s)
-  B  external upstream, s = 445 to 488.106 mm, r = r_lip(s) to 800 mm
-  C  plume and ambient buffer, s = 488.106 to 2600 mm, r = 0 to 800 mm
+  A  internal Rev A.1 nozzle, s = 0 to 488.106 mm, r = 0 to r_inner(s), 240 x 56
+     with uniform radial eta (no wall clustering)
+  B  external upstream, s = 445 to 488.106 mm, r = r_lip(s) to 1000 mm
+  C  plume and ambient buffer, s = 488.106 to 3600 mm, r = 0 to 1000 mm
 
-Radial spacing in block A is uniform in eta (no wall clustering), so the exit
-column spacing (2.48 mm) continues unchanged through the lip base and across
-the plume core to r = 250 mm: there is no extruded boundary-layer cluster or
-horizontal seam line at the lip radius.  Axial spacing is 2.48 mm from the exit
-to s = 1800 mm and is then stretched to the outlet at s = 2600 mm; radial
-cells are stretched from r = 250 to 800 mm.  The stretched buffer zones damp
-outgoing waves before they reach the farfield and outlet boundaries.
+Lip: the outer exterior tapers smoothly from 5.0 mm at s = 445 mm to a 1.0 mm
+trailing-edge lip at s = 488.106 mm; the exterior wall and the 1.0 mm tip are
+no-slip adiabatic walls, the internal nozzle wall is a slip wall.
+
+Radial spacing inside the exit radius is the 56-cell uniform value (1.285 mm),
+continues with a single 1.0 mm lip-tip cell and then ~1.99 mm to r = 240 mm
+before the buffer stretch to r = 1000 mm.  Axial spacing is 1.50 mm from the
+exit to s = 1750 mm and then stretched to s = 3600 mm.  Core axial/radial
+aspect ratio stays at or below ~1.17.
 """
 
 from __future__ import annotations
@@ -40,18 +43,20 @@ X0 = GEOM.x_start
 L_EXIT = GEOM.l_total_gas_m * 1e3
 R_EXIT = GEOM.r_inner(GEOM.l_div - 1e-12) * 1e3
 S_LIP = 445.0
-LIP_T = 5.0
-S_END = 2600.0
-R_END = 800.0
-S_STRETCH = 1800.0
-R_STRETCH = 250.0
-
-N_A = 29  # internal radial cells (uniform eta); exit spacing R_EXIT / N_A
-N_LIP = 2  # cells across the 5.0 mm lip base
-NX_A = 240  # internal axial cells (same clustering as the locked Phase 2 mesh)
-NX_B = 20  # upstream external axial cells over s = 445 to 488.106 mm
-N_RAD_BUF = 32  # stretched radial cells from r = 250 to 800 mm
-N_AXI_BUF = 38  # stretched axial cells from s = 1800 to 2600 mm
+LIP_T0 = 5.0
+LIP_T1 = 1.0
+S_END = 3600.0
+R_END = 1000.0
+S_STRETCH = 1750.0
+R_STRETCH = 240.0
+H_AX = 1.50
+N_A = 56
+N_LIP = 1
+NX_A = 240
+NX_B = 20
+N_RAD_BUF = 42
+N_AXI_BUF = 52
+H_RAD_CORE = 2.0
 
 
 def r_inner_mm(s_mm: float) -> float:
@@ -60,8 +65,14 @@ def r_inner_mm(s_mm: float) -> float:
     return GEOM.r_inner(x) * 1e3
 
 
+def lip_thickness_mm(s_mm: float) -> float:
+    u = min(max((s_mm - S_LIP) / (L_EXIT - S_LIP), 0.0), 1.0)
+    w = u * u * (3.0 - 2.0 * u)
+    return LIP_T0 + (LIP_T1 - LIP_T0) * w
+
+
 def r_lip_mm(s_mm: float) -> float:
-    return r_inner_mm(s_mm) + LIP_T
+    return r_inner_mm(s_mm) + lip_thickness_mm(s_mm)
 
 
 def geom_segment(x0: float, x1: float, h0: float, n: int) -> tuple[np.ndarray, float]:
@@ -74,16 +85,16 @@ def geom_segment(x0: float, x1: float, h0: float, n: int) -> tuple[np.ndarray, f
 
 
 def axial_block_c() -> tuple[np.ndarray, dict]:
-    n1 = int(round((S_STRETCH - L_EXIT) / (R_EXIT / N_A)))
+    n1 = int(round((S_STRETCH - L_EXIT) / H_AX))
     h1 = (S_STRETCH - L_EXIT) / n1
     a1 = np.linspace(L_EXIT, S_STRETCH, n1 + 1)
     a2, ratio = geom_segment(S_STRETCH, S_END, h1, N_AXI_BUF)
     nodes = np.concatenate([a1, a2[1:]])
     info = {
-        "n_cells_exit_to_1800": n1,
-        "spacing_exit_to_1800_mm": h1,
-        "n_cells_1800_to_2600": N_AXI_BUF,
-        "growth_1800_to_2600": ratio,
+        "n_cells_exit_to_1750": n1,
+        "spacing_exit_to_1750_mm": h1,
+        "n_cells_1750_to_3600": N_AXI_BUF,
+        "growth_1750_to_3600": ratio,
         "last_cell_mm": float(nodes[-1] - nodes[-2]),
     }
     return nodes, info
@@ -92,23 +103,29 @@ def axial_block_c() -> tuple[np.ndarray, dict]:
 def radial_nodes() -> tuple[np.ndarray, dict]:
     h_exit = R_EXIT / N_A
     r_a = np.linspace(0.0, R_EXIT, N_A + 1)
-    r_lip_int = R_EXIT + LIP_T * np.arange(1, N_LIP) / N_LIP
-    start = R_EXIT + LIP_T
-    n_mid = int(round((R_STRETCH - start) / h_exit))
-    h_mid = (R_STRETCH - start) / n_mid
-    mid = start + h_mid * np.arange(1, n_mid + 1)
+    r_tip = R_EXIT + LIP_T1
+    r_over = R_EXIT + LIP_T0
+    n_mid = int(round((R_STRETCH - r_tip) / H_RAD_CORE))
+    h_mid = (R_STRETCH - r_tip) / n_mid
+    mid = r_tip + h_mid * np.arange(n_mid + 1)
     seg, ratio = geom_segment(R_STRETCH, R_END, h_mid, N_RAD_BUF)
-    outer = np.concatenate([[start], mid, seg[1:]])
-    r_c = np.concatenate([r_a, r_lip_int, outer])
+    outer = np.concatenate([mid, seg[1:]])
+    r_c = np.concatenate([r_a, outer])
     info = {
         "h_exit_mm": float(h_exit),
         "n_cells_0_to_exit": N_A,
-        "n_cells_lip_base": N_LIP,
-        "spacing_exit_to_250_mm": float(h_mid),
-        "n_cells_exit_to_250": n_mid,
-        "n_cells_250_to_800": N_RAD_BUF,
-        "growth_250_to_800": ratio,
+        "n_cells_lip_tip": N_LIP,
+        "lip_tip_mm": LIP_T1,
+        "spacing_tip_to_240_mm": float(h_mid),
+        "n_cells_tip_to_240": n_mid,
+        "n_cells_240_to_1000": N_RAD_BUF,
+        "growth_240_to_1000": ratio,
         "last_cell_mm": float(r_c[-1] - r_c[-2]),
+        "r_lip_at_445_mm": float(r_lip_mm(S_LIP)),
+        "r_lip_at_exit_mm": float(r_tip),
+        "lip_taper_start_mm": S_LIP,
+        "lip_taper_thickness_start_mm": LIP_T0,
+        "lip_tip_thickness_mm": LIP_T1,
     }
     return r_c, info
 
@@ -147,8 +164,6 @@ def build() -> dict:
     id_c = np.zeros((nx_c + 1, n_c + 1), dtype=int)
     for j in range(N_A + 1):
         id_c[0, j] = id_a[NX_A, j]
-    for j in range(N_A + 1, N_A + N_LIP):
-        id_c[0, j] = add_node(L_EXIT, r_c[j])
     for k in range(n_out + 1):
         id_c[0, N_A + N_LIP + k] = id_b[NX_B, k]
     for i in range(1, nx_c + 1):
@@ -182,15 +197,13 @@ def build() -> dict:
     ] + [(int(id_c[i, 0]), int(id_c[i + 1, 0])) for i in range(nx_c)]
     markers["wall_lip"] = [
         (int(id_b[i, 0]), int(id_b[i + 1, 0])) for i in range(NX_B)
+    ] + [(int(id_c[0, j]), int(id_c[0, j + 1])) for j in range(N_A, N_A + N_LIP)]
+    markers["inlet_ambient"] = [
+        (int(id_b[0, k]), int(id_b[0, k + 1])) for k in range(n_out)
     ]
-    markers["lip_base"] = [
-        (int(id_c[0, j]), int(id_c[0, j + 1])) for j in range(N_A, N_A + N_LIP)
-    ]
-    markers["farfield"] = (
-        [(int(id_b[0, k]), int(id_b[0, k + 1])) for k in range(n_out)]
-        + [(int(id_b[i, n_out]), int(id_b[i + 1, n_out])) for i in range(NX_B)]
-        + [(int(id_c[i, n_c]), int(id_c[i + 1, n_c])) for i in range(nx_c)]
-    )
+    markers["top"] = [
+        (int(id_b[i, n_out]), int(id_b[i + 1, n_out])) for i in range(NX_B)
+    ] + [(int(id_c[i, n_c]), int(id_c[i + 1, n_c])) for i in range(nx_c)]
     markers["outlet"] = [
         (int(id_c[nx_c, j]), int(id_c[nx_c, j + 1])) for j in range(n_c)
     ]
@@ -238,23 +251,27 @@ def build() -> dict:
             for a, b in pairs:
                 fh.write(f"3 {a} {b}\n")
 
-    core_a = (ax_c[:-1] >= L_EXIT) & (ax_c[1:] <= S_STRETCH)
+    core_a = (ax_c[:-1] >= L_EXIT) & (ax_c[1:] <= 1650.0)
     ds_core = np.diff(ax_c)[core_a]
-    core_r = r_c[r_c <= 180.0]
+    core_r = r_c[r_c <= 200.0]
     dr_core = np.diff(core_r)
     area = np.array(areas)
-    # cell aspect ratio (max side / min side) in the plume core
     aspect_max = 0.0
+    aspect_inner = 0.0
     for i in range(nx_c):
-        if not (L_EXIT <= ax_c[i] and ax_c[i + 1] <= S_STRETCH):
+        if not (L_EXIT <= ax_c[i] and ax_c[i + 1] <= 1650.0):
             continue
         for j in range(n_c):
-            if r_c[j + 1] > 180.0:
+            if r_c[j + 1] > 200.0:
                 break
             q = c_arr[[id_c[i, j], id_c[i + 1, j], id_c[i + 1, j + 1], id_c[i, j + 1]]]
             sides = [np.linalg.norm(q[(k + 1) % 4] - q[k]) for k in range(4)]
-            aspect_max = max(aspect_max, max(sides) / max(min(sides), 1e-12))
+            asp = max(sides) / min(sides)
+            aspect_max = max(aspect_max, asp)
+            if r_c[j + 1] <= R_EXIT + 1e-9:
+                aspect_inner = max(aspect_inner, asp)
     info = {
+        "revision": "rev3 RANS SA",
         "path": str(MESH_PATH.relative_to(ROOT)),
         "nodes": len(coords),
         "elements": len(elems),
@@ -268,9 +285,10 @@ def build() -> dict:
         "max_quad_area_m2": float(area.max()),
         "s_exit_mm": float(L_EXIT),
         "r_exit_mm": float(R_EXIT),
-        "r_lip_exit_mm": float(R_EXIT + LIP_T),
+        "r_lip_exit_mm": float(R_EXIT + LIP_T1),
         "s_lip_start_mm": S_LIP,
-        "lip_thickness_mm": LIP_T,
+        "lip_thickness_start_mm": LIP_T0,
+        "lip_thickness_exit_mm": LIP_T1,
         "s_end_mm": S_END,
         "r_end_mm": R_END,
         "s_stretch_start_mm": S_STRETCH,
@@ -278,6 +296,7 @@ def build() -> dict:
         "plume_core_axial_spacing_mm": [float(ds_core.min()), float(ds_core.max())],
         "plume_core_radial_spacing_mm": [float(dr_core.min()), float(dr_core.max())],
         "plume_core_max_aspect_ratio": float(aspect_max),
+        "inner_core_max_aspect_ratio": float(aspect_inner),
         "radial": r_info,
         "axial_block_c": ax_c_info,
         "internal_axial_spacing_mm": [

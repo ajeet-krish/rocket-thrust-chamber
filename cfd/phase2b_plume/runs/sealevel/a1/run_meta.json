@@ -3,16 +3,18 @@
   "name": "a1",
   "order": 1,
   "cfl": 0.5,
+  "cfl_adapt": false,
   "iters": 300,
   "restart_from": "init/sealevel_init.csv",
   "returncode": 0,
-  "elapsed_s": 29.0,
+  "elapsed_s": 143.8,
   "last": {
     "Inner_Iter": "299",
-    "rms[Rho]": "-1.477562613",
-    "rms[RhoE]": "4.714640493",
+    "rms[Rho]": "-1.749100327",
+    "rms[RhoE]": "4.42386843",
+    "rms[nu]": "-3.775140571",
     "Linear_Solver_Iterations": "3",
-    "Avg_Massflow(inlet)": "5.233506123",
-    "Avg_Massflow(outlet)": "-53.24824927"
+    "Avg_Massflow(inlet)": "5.231230422",
+    "Avg_Massflow(outlet)": "-52.00003634"
   }
 }

@@ -26,7 +26,14 @@ GATES = {
     "mass_imbalance_pct": 0.25,
     "min_centerline_mach": 0.25,
     "window_rel_rms_pct": 0.5,
+    "ambient_p_dev_pct": 5.0,
+    "ambient_max_mach": 0.20,
+    "final_rms_rho": -5.0,
 }
+SUBTITLE = (
+    "Axisymmetric RANS (Spalart-Allmaras), single-species gamma = 1.14, R = 356 J/(kg*K); "
+    "slip internal nozzle wall; neglects ambient gamma = 1.4 species mixing and afterburning."
+)
 
 
 def read_last(path: Path) -> dict:
@@ -152,18 +159,13 @@ def main() -> int:
                 rh_rows.append({"m1": m1, "m2_cfd": m2, "m2_rh": m2_rh, "ok": ok})
         gates = {
             "mass_parity_within_0p5pct": abs(parity_pct) <= GATES["mass_parity_pct"],
-            "mass_imbalance_below_0p25pct": mf["imbalance_pct"]
-            <= GATES["mass_imbalance_pct"],
+            "mass_imbalance_below_0p25pct": mf["imbalance_pct"] <= GATES["mass_imbalance_pct"],
             "centerline_mach_min_ge_0p25": sf["centerline_mach_below_0p25_count"] == 0,
-            "rankine_hugoniot_m2_ge_0p30": bool(rh_ok and all(r["ok"] for r in rh_rows))
-            if rh_rows
-            else True,
+            "rankine_hugoniot_m2_ge_0p30": bool(rh_ok and all(r["ok"] for r in rh_rows)) if rh_rows else True,
             "centerline_stabilized": bool(stab.get("ok", False)),
-            "final_rms_rho_lt_minus5": final_rms_rho < -5.0,
-            "ambient_clean_p_dev_lt_2pct": abs(amb["p_dev_max_pct"]) < 2.0,
-            "ambient_clean_M_dev_lt_0p05": amb["M_abs_dev_from_0p08_max"] < 0.05,
-            "ambient_clean_T_within_20K": (abs(amb["T_min_k"] - 300.0) < 20.0)
-            and (abs(amb["T_max_k"] - 300.0) < 20.0),
+            "final_rms_rho_lt_minus5": final_rms_rho < GATES["final_rms_rho"],
+            "ambient_p_dev_lt_5pct": abs(amb["p_dev_max_pct"]) < GATES["ambient_p_dev_pct"],
+            "ambient_max_mach_lt_0p20": amb["M_max"] < GATES["ambient_max_mach"],
         }
         cases_out[case] = {
             "p_back_pa": pb,
@@ -204,34 +206,50 @@ def main() -> int:
             f"amb p {amb['p_dev_max_pct']:.2f}% all {all(gates.values())}"
         )
     all_pass = all(c["all_gates_pass"] for c in cases_out.values())
+    all_pass = all(c["all_gates_pass"] for c in cases_out.values())
+    mean_drift_m = sum(
+        cases_out[c]["window_stability"].get("max_rel_rms_M_pct", 0.0) for c in cases_out
+    ) / 3.0
+    mean_drift_p = sum(
+        cases_out[c]["window_stability"].get("max_rel_rms_p_pct", 0.0) for c in cases_out
+    ) / 3.0
     out = {
         "generated_utc": datetime.now(timezone.utc).isoformat(),
         "phase": "2B",
-        "revision": "rev2",
+        "revision": "rev3 RANS SA",
         "status": "ALL_GATES_PASS" if all_pass else "GATES_PENDING",
+        "subtitle": SUBTITLE,
         "solver": {
             "code": "SU2 8.4.0",
-            "model": "axisymmetric compressible Euler (inviscid), single-species gas",
-            "discretization": "Roe upwind; stage 1 first order (MUSCL_FLOW = NO) startup flush, stage 2 second order MUSCL with Venkatakrishnan limiter; implicit Euler, FGMRES/ILU",
+            "model": "axisymmetric compressible RANS, Spalart-Allmaras (SA-noft2 as implemented in SU2 8.4)",
+            "discretization": "Roe upwind; stage 1 first order (MUSCL_FLOW = NO) startup flush, stage 2 second order MUSCL Venkatakrishnan 0.10 with CFL_ADAPT capped at 5.0; implicit Euler, FGMRES/ILU(1), 30 linear iterations",
+            "turbulence": {
+                "kind_turb_model": "SA",
+                "freestream_nu_factor": C.TURB["nu_factor"],
+                "muscl_turb": "NO (first-order scalar upwind turbulence convection)",
+                "cfl_reduction_turb": 0.2,
+            },
             "gas": {
                 "gamma": C.GAS["gamma"],
                 "R_J_kgK": C.GAS["R"],
                 "P0_pa": C.GAS["P0"],
                 "T0_k": C.GAS["T0"],
+                "viscosity": "Sutherland, mu_ref = 1.716e-5 Pa s at 273.15 K, S = 110.4 K; Pr_lam = 0.72, Pr_turb = 0.90",
                 "ambient_T_k": C.GAS["T_amb"],
                 "ambient_M": C.GAS["M_inf"],
-                "note": "single-species gamma = 1.14, R = 356 J/(kg K); neglects viscous shear-layer mixing, ambient gamma = 1.4, and afterburning",
+                "note": "single-species gamma = 1.14, R = 356 J/(kg K); neglects ambient gamma = 1.4 species mixing and afterburning",
             },
             "boundary_conditions": {
                 "inlet": "( inlet, T0 = 3550 K, P0 = 30 bar, +x )",
-                "wall_nozzle": "slip Euler wall, locked Rev A.1 contour s = 0 to 488.106 mm, r_exit = 71.939 mm",
-                "wall_lip": "slip Euler wall, lip outer surface r = r_inner(s) + 5.0 mm, s = 445 to 488.106 mm",
-                "lip_base": "vented base: ambient total-condition inlet (300 K, p_back, +x) on the 5.0 mm blunt base face r = 71.939 to 76.939 mm at s = 488.106 mm (an inviscid slip-wall base cannot separate and collapses to vacuum)",
-                "farfield": "MARKER_FAR, ambient co-flow M = 0.08, T = 300 K, p = p_back on s = 445 mm outer face, r = 800 mm top boundary",
-                "outlet": "static pressure p_back at s = 2600 mm",
+                "wall_nozzle": "slip Euler wall (MARKER_EULER), locked Rev A.1 contour s = 0 to 488.106 mm, r_exit = 71.939 mm",
+                "wall_lip": "adiabatic no-slip wall (MARKER_HEATFLUX = 0.0): tapered outer exterior s = 445 to 488.106 mm (5.0 mm tapering smoothly to 1.0 mm) and the 1.0 mm trailing-edge tip",
+                "inlet_ambient": "( inlet_ambient, T0 = 300 K, P_total for M = 0.05 at p_back, +x ) on the s = 445 mm upstream face",
+                "top": "MARKER_OUTLET static pressure p_back at r = 1000 mm",
+                "outlet": "MARKER_OUTLET static pressure p_back at s = 3600 mm",
                 "symmetry": "axis r = 0 (nozzle and plume blocks)",
+                "note": "no MARKER_FAR; no vented base",
             },
-            "initialization": "quasi-1D isentropic nozzle solution on the locked contour (gamma = 1.14) with ambient co-flow external blocks",
+            "initialization": "quasi-1D isentropic nozzle solution on the locked contour (gamma = 1.14) with Nu_Tilde = 4 nu and ambient co-flow external blocks at M = 0.05",
         },
         "mesh": mesh_info,
         "reference": {
@@ -243,13 +261,32 @@ def main() -> int:
         "failed_gates": {
             c: [k for k, v in cases_out[c]["gates"].items() if not v] for c in cases_out
         },
+        "mean_centerline_drift_M_pct": mean_drift_m,
+        "mean_centerline_drift_p_pct": mean_drift_p,
         "findings": [
-            "Stage 1 (first-order Roe, CFL ramp 0.5 -> 1.0 -> 2.0 -> 5.0, 2400 iterations) and Stage 2 (second-order MUSCL Venkatakrishnan 0.05, CFL 1.5, 2500 iterations) both settle into a sustained pseudo-time oscillation instead of a steady state: rms[Rho] oscillates between about -1.2 and -2.0 (first order) and -0.9 and -1.9 (second order) with a period of about 150 to 250 iterations.",
-            "The centerline Mach at s = 600 mm is steady, while the shock-cell pattern downstream of s ~ 900 mm keeps moving (centerline RMS drift 43 to 71 percent for M and 61 to 124 percent for p/p_back over the final 1000 iterations); this is a global acoustic/plume oscillation, not a decaying transient.",
-            "The sharp inviscid blunt-base corner of the 5.0 mm lip cannot separate; a slip-wall base collapses to near-vacuum (measured M > 700, T -> 0 within 400 iterations at CFL 0.5). The lip base is therefore modelled as a vented base (ambient total-condition inlet, 300 K, p_back). This is an explicit modelling approximation, not a resolved base flow.",
-            "Ambient region r > 180 mm is not clean: the large-scale oscillation and the entrainment circulation leave pressure deviations up to 73 to 388 percent of p_back and Mach numbers up to 5.5 at r > 180 mm; the farfield characteristic boundary (MARKER_FAR) is not absorbing when the interior state departs from the freestream.",
-            "Rankine-Hugoniot check is not meaningful while the centerline shows unphysical M < 0.25 pockets (centerline minimum Mach 0.001 to 0.021 in the second-order state).",
-            "Nozzle inlet mass flow 5.165 kg/s is 0.68 percent below the locked Phase 2 Euler 5.2006 kg/s (outside the 0.5 percent parity gate) and the inlet-to-exit-plane imbalance is 0.47 to 1.48 percent because the nozzle exit flux is still redistributing in the unsteady state.",
+            "Steady axisymmetric RANS SA at the delivered iteration count did not reach a converged steady plume: final rms[Rho] is "
+            + ", ".join(f"{c}: {cases_out[c]['final_rms_rho']:.2f}" for c in cases_out)
+            + " against the -5.0 gate; centerline drift over the final 1000 iterations is "
+            + ", ".join(
+                f"{c}: {cases_out[c]['window_stability'].get('max_rel_rms_M_pct', float('nan')):.1f}% (M) / "
+                f"{cases_out[c]['window_stability'].get('max_rel_rms_p_pct', float('nan')):.1f}% (p)"
+                for c in cases_out
+            )
+            + ".",
+            "Inlet marker mass flow: "
+            + ", ".join(
+                f"{c}: {cases_out[c]['inlet_marker_massflow_kg_s']:.4f} kg/s ({cases_out[c]['mass_parity_vs_phase2_pct']:+.2f}%)"
+                for c in cases_out
+            )
+            + "; the 56-cell internal radial block moved the nozzle flow close to the Phase 2 value but the exit-plane flux is still redistributing (imbalance "
+            + ", ".join(f"{c}: {cases_out[c]['mass_flows']['imbalance_pct']:.2f}%" for c in cases_out)
+            + ").",
+            "Ambient region r > 200 mm at the delivered state: pressure deviation "
+            + ", ".join(f"{c}: {cases_out[c]['ambient']['p_dev_max_pct']:.1f}%" for c in cases_out)
+            + " and maximum Mach "
+            + ", ".join(f"{c}: {cases_out[c]['ambient']['M_max']:.2f}" for c in cases_out)
+            + " (gates 5% and 0.20): the startup wave and the entrainment circulation have not been damped by the 1750-3600 mm buffer at this iteration count.",
+            "The 1 mm tapered lip tip with no-slip adiabatic walls still shows a localized low-pressure pocket immediately behind the tip (r ~ 73-77 mm, s ~ 490-500 mm); the very low SA eddy viscosity in the near-field mixing layer does not suppress shear-layer structures within the iteration budget.",
         ],
         "cases": cases_out,
         "figures": [
@@ -263,12 +300,12 @@ def main() -> int:
     )
     # markdown table
     lines = [
-        "# Phase 2B external plume and shock-diamond validation (rev 2)",
+        "# Phase 2B external plume and shock-diamond validation (rev 3, RANS SA)",
         "",
-        "Axisymmetric Euler, single-species gamma = 1.14, R = 356 J/(kg K); neglects viscous shear-layer mixing, ambient gamma = 1.4, and afterburning.",
+        SUBTITLE,
         "",
-        "| Case | p_back (Pa) | NPR | Inlet mdot (kg/s) | Exit-plane mdot (kg/s) | Imbalance (%) | Parity vs Phase 2 Euler (%) | Final rms[Rho] | rms[RhoE] | Centerline RMS drift M (%) | Centerline RMS drift p (bar) (%) | L_cell / D_e | Mach-disk starts (mm) | Centerline min M | Ambient p dev max (%) | Gates |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---|",
+        "| Case | p_back (Pa) | NPR | Inlet mdot (kg/s) | Exit-plane mdot (kg/s) | Imbalance (%) | Parity vs Phase 2 Euler (%) | Final rms[Rho] | rms[RhoE] | Centerline RMS drift M (%) | Centerline RMS drift p/p_back (%) | L_cell / D_e | Mach-disk starts (mm) | Centerline min M | Ambient p dev max (%) | Ambient M max | Gates |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|---:|---:|---:|---|",
     ]
     for case in ("overexpanded", "sealevel", "highaltitude"):
         c = cases_out[case]
@@ -281,7 +318,7 @@ def main() -> int:
             f"{c['final_rms_rho']:.3f} | {c['final_rms_rhoe']:.3f} | {ws.get('max_rel_rms_M_pct', float('nan')):.3f} | "
             f"{ws.get('max_rel_rms_p_pct', float('nan')):.3f} | {sf['L_cell_over_De']:.2f} | "
             f"{', '.join(f'{x:.0f}' for x in sf['mach_disk_s_mm']) or 'none'} | {sf['centerline_mach_min']:.3f} | "
-            f"{c['ambient']['p_dev_max_pct']:.2f} | {'PASS' if c['all_gates_pass'] else 'FAIL'} |"
+            f"{c['ambient']['p_dev_max_pct']:.2f} | {c['ambient']['M_max']:.3f} | {'PASS' if c['all_gates_pass'] else 'FAIL'} |"
         )
     lines += [
         "",

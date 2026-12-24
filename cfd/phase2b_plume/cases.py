@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Phase 2B (rev 2) axisymmetric Euler plume SU2 case definitions.
+"""Phase 2B rev 3 axisymmetric RANS (Spalart-Allmaras) plume case definitions.
 
 Locked Phase 2 gas model: gamma = 1.14, R = 356 J/(kg K), P0 = 30.0 bar,
-T0 = 3550 K.  Ambient co-flow M = 0.08, T = 300 K, static pressure p_back.
+T0 = 3550 K, Sutherland laminar viscosity (mu_ref = 1.716e-5 at 273.15 K,
+S = 110.4 K), Pr_lam = 0.72, Pr_turb = 0.90.  Ambient: M = 0.05, T = 300 K,
+static pressure p_back.
 """
 
 from __future__ import annotations
@@ -23,11 +25,27 @@ GAS = {
     "P0": 3.0e6,
     "T0": 3550.0,
     "T_amb": 300.0,
-    "M_inf": 0.08,
+    "M_inf": 0.05,
+}
+TURB = {
+    "model": "SA",
+    "nu_factor": 4.0,
+    "lam_mu_ref": 1.716e-5,
+    "lam_mu_T_ref": 273.15,
+    "sutherland": 110.4,
+    "Pr_lam": 0.72,
+    "Pr_turb": 0.90,
 }
 
 
-def euler_cfg(
+def p_amb_tot(p_back: float) -> float:
+    """Ambient total pressure for a slow subsonic co-flow M = 0.05 at p_back."""
+    return p_back * (1.0 + 0.5 * (GAS["gamma"] - 1.0) * GAS["M_inf"] ** 2) ** (
+        GAS["gamma"] / (GAS["gamma"] - 1.0)
+    )
+
+
+def rans_cfg(
     p_back: float,
     iters: int,
     order: int = 1,
@@ -35,10 +53,11 @@ def euler_cfg(
     output_freq: int = 100,
     restart_mode: str = "none",
     solution_filename: str = "restart.dat",
-    limiter_coeff: float = 0.05,
+    limiter_coeff: float = 0.10,
     lin_iters: int = 30,
     lin_error: str = "1E-6",
-    outlet_far: bool = False,
+    cfl_adapt: bool = False,
+    cfl_adapt_upper: float = 5.0,
 ) -> str:
     """restart_mode: 'none', 'binary' (restart.dat) or 'ascii' (CSV field)."""
     restart_lines = ""
@@ -56,11 +75,6 @@ def euler_cfg(
         )
     elif restart_mode != "none":
         raise ValueError(restart_mode)
-    outlet_lines = (
-        "MARKER_FAR= ( farfield, outlet )"
-        if outlet_far
-        else f"MARKER_OUTLET= ( outlet, {p_back} )\nMARKER_FAR= ( farfield )"
-    )
     order_lines = (
         "MUSCL_FLOW= NO\n"
         if order == 1
@@ -70,31 +84,49 @@ def euler_cfg(
             f"VENKAT_LIMITER_COEFF= {limiter_coeff}\n"
         )
     )
-    return f"""% Phase 2B plume, axisymmetric Euler, gamma = 1.14, p_back = {p_back:.0f} Pa
-SOLVER= EULER
+    adapt_lines = (
+        f"CFL_ADAPT= YES\nCFL_ADAPT_PARAM= ( 0.5, 1.2, 0.5, {cfl_adapt_upper}, 0.05, 0 )\n"
+        if cfl_adapt
+        else "CFL_ADAPT= NO\n"
+    )
+    p_tot = p_amb_tot(p_back)
+    return f"""% Phase 2B rev3 plume, axisymmetric RANS SA, gamma = 1.14, p_back = {p_back:.0f} Pa
+SOLVER= RANS
 FLUID_MODEL= IDEAL_GAS
+KIND_TURB_MODEL= {TURB["model"]}
 MATH_PROBLEM= DIRECT
 {restart_lines}AXISYMMETRIC= YES
 GAMMA_VALUE= {GAS["gamma"]}
 GAS_CONSTANT= {GAS["R"]}
 SYSTEM_MEASUREMENTS= SI
+VISCOSITY_MODEL= SUTHERLAND
+MU_REF= {TURB["lam_mu_ref"]}
+MU_T_REF= {TURB["lam_mu_T_ref"]}
+SUTHERLAND_CONSTANT= {TURB["sutherland"]}
+PRANDTL_LAM= {TURB["Pr_lam"]}
+PRANDTL_TURB= {TURB["Pr_turb"]}
+FREESTREAM_NU_FACTOR= {TURB["nu_factor"]}
 INIT_OPTION= TD_CONDITIONS
 FREESTREAM_PRESSURE= {p_back}
 FREESTREAM_TEMPERATURE= {GAS["T_amb"]}
 FREESTREAM_OPTION= TEMPERATURE_FS
 MACH_NUMBER= {GAS["M_inf"]}
 AOA= 0.0
-MARKER_EULER= ( wall_nozzle, wall_lip )
+MARKER_EULER= ( wall_nozzle )
+MARKER_HEATFLUX= ( wall_lip, 0.0 )
 MARKER_SYM= ( symmetry )
-MARKER_INLET= ( inlet, {GAS["T0"]}, {GAS["P0"]}, 1.0, 0.0, 0.0, lip_base, {GAS["T_amb"]}, {p_back}, 1.0, 0.0, 0.0 )
-{outlet_lines}
+MARKER_INLET= ( inlet, {GAS["T0"]}, {GAS["P0"]}, 1.0, 0.0, 0.0, inlet_ambient, {GAS["T_amb"]}, {p_tot:.6f}, 1.0, 0.0, 0.0 )
+MARKER_OUTLET= ( top, {p_back}, outlet, {p_back} )
 CONV_NUM_METHOD_FLOW= ROE
 {order_lines}TIME_DISCRE_FLOW= EULER_IMPLICIT
+CONV_NUM_METHOD_TURB= SCALAR_UPWIND
+MUSCL_TURB= NO
+TIME_DISCRE_TURB= EULER_IMPLICIT
+CFL_REDUCTION_TURB= 0.2
 ITER= {iters}
 CFL_NUMBER= {cfl}
-CFL_ADAPT= NO
-CONV_FIELD= RMS_DENSITY
-CONV_RESIDUAL_MINVAL= -10.0
+{adapt_lines}CONV_FIELD= RMS_DENSITY
+CONV_RESIDUAL_MINVAL= -12.0
 CONV_STARTITER= 100
 LINEAR_SOLVER= FGMRES
 LINEAR_SOLVER_PREC= ILU
