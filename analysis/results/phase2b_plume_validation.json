@@ -1,810 +1,1160 @@
 {
-  "generated_utc": "2026-12-23T23:21:59.040219+00:00",
+  "generated_utc": "2026-12-24T04:06:38.497877+00:00",
   "phase": "2B",
-  "status": "PARTIAL_MASS_FLOW_CONFIRMED_CENTERLINE_UNSTEADY_FLAGGED",
-  "status_note": "Nozzle mass flow is steady and confirmed against the gamma = 1.22 one-dimensional choked value; the steady RANS external plume keeps a jittering shock-cell pattern, so the centerline has not reached a time-independent state and the shock-cell locations are reported with the snapshot spread in window_snapshots.",
+  "revision": "rev2",
+  "status": "GATES_PENDING",
   "solver": {
     "code": "SU2 8.4.0",
-    "model": "axisymmetric compressible RANS SST-2003m",
-    "discretization": "Roe upwind, MUSCL with Venkatakrishnan limiter 0.05, implicit Euler time integration, FGMRES/ILU(1) linear solver",
-    "initialization": "internal nozzle block mapped from the verified Phase 2 fine RANS solution (gamma 1.14) with energy recomputed for gamma 1.22; external blocks ambient co-flow; exit profile extruded to s = 600 mm in the plume block",
+    "model": "axisymmetric compressible Euler (inviscid), single-species gas",
+    "discretization": "Roe upwind; stage 1 first order (MUSCL_FLOW = NO) startup flush, stage 2 second order MUSCL with Venkatakrishnan limiter; implicit Euler, FGMRES/ILU",
+    "gas": {
+      "gamma": 1.14,
+      "R_J_kgK": 356.0,
+      "P0_pa": 3000000.0,
+      "T0_k": 3550.0,
+      "ambient_T_k": 300.0,
+      "ambient_M": 0.08,
+      "note": "single-species gamma = 1.14, R = 356 J/(kg K); neglects viscous shear-layer mixing, ambient gamma = 1.4, and afterburning"
+    },
     "boundary_conditions": {
       "inlet": "( inlet, T0 = 3550 K, P0 = 30 bar, +x )",
-      "wall_nozzle": "isothermal 800 K",
-      "wall_lip": "adiabatic (zero heat flux), 5.0 mm blunt lip from s = 445 mm and base at s = 488.11 mm",
-      "farfield_left": "ambient entrainment total-condition inlet (300 K, ambient total pressure, +x)",
-      "farfield_top": "ambient entrainment total-condition inlet (300 K, ambient total pressure, -y)",
-      "outlet": "static pressure p_back at s = 1700 mm",
-      "symmetry": "axis r = 0 (nozzle block and plume block)",
-      "note": "The farfield markers use total-condition inlets with the ambient total pressure matching M = 0.04 rather than MARKER_FAR: with the warm plume crossing the r = 500 mm boundary the characteristic farfield condition produced spurious supersonic inflow and blew up."
-    }
-  },
-  "gas_model": {
-    "gamma": 1.22,
-    "R_J_kgK": 356.0,
-    "P0_pa": 3000000.0,
-    "T0_k": 3550.0,
-    "ambient_M": 0.04,
-    "ambient_T_k": 300.0,
-    "note": "Single-species exhaust gas gamma = 1.22 and R = 356 J/kgK everywhere, including the ambient co-flow; no ambient gamma = 1.4 species mixing, no afterburning. Nozzle wall isothermal 800 K; lip wall adiabatic."
+      "wall_nozzle": "slip Euler wall, locked Rev A.1 contour s = 0 to 488.106 mm, r_exit = 71.939 mm",
+      "wall_lip": "slip Euler wall, lip outer surface r = r_inner(s) + 5.0 mm, s = 445 to 488.106 mm",
+      "lip_base": "vented base: ambient total-condition inlet (300 K, p_back, +x) on the 5.0 mm blunt base face r = 71.939 to 76.939 mm at s = 488.106 mm (an inviscid slip-wall base cannot separate and collapses to vacuum)",
+      "farfield": "MARKER_FAR, ambient co-flow M = 0.08, T = 300 K, p = p_back on s = 445 mm outer face, r = 800 mm top boundary",
+      "outlet": "static pressure p_back at s = 2600 mm",
+      "symmetry": "axis r = 0 (nozzle and plume blocks)"
+    },
+    "initialization": "quasi-1D isentropic nozzle solution on the locked contour (gamma = 1.14) with ambient co-flow external blocks"
   },
   "mesh": {
-    "path": "cfd/meshes/tca_plume.su2",
-    "nodes": 55284,
-    "elements": 54574,
+    "path": "cfd/phase2b_plume/tca_plume2.su2",
+    "nodes": 85372,
+    "elements": 84411,
     "blocks": {
       "A_internal": {
-        "cells": 13440,
+        "cells": 6960,
         "nx": 240,
-        "nr": 56
+        "nr": 29
       },
       "B_external_upstream": {
-        "cells": 1240,
+        "cells": 2040,
         "nx": 20,
-        "nr": 62
+        "nr": 102
       },
       "C_plume": {
-        "cells": 39894,
-        "nx": 327,
-        "nr": 122
+        "cells": 75411,
+        "nx": 567,
+        "nr": 133
       }
     },
     "markers": {
-      "inlet": 56,
+      "inlet": 29,
       "wall_nozzle": 240,
-      "symmetry": 567,
-      "wall_lip": 24,
-      "farfield_left": 62,
-      "farfield_top": 347,
-      "outlet": 122
+      "symmetry": 807,
+      "wall_lip": 20,
+      "lip_base": 2,
+      "farfield": 689,
+      "outlet": 133
     },
-    "min_quad_area_m2": 4.325062192070406e-10,
-    "max_quad_area_m2": 0.0011297124683963267,
+    "min_quad_area_m2": 6.791987590681892e-07,
+    "max_quad_area_m2": 0.003911341243904909,
+    "s_exit_mm": 488.1064108587443,
     "r_exit_mm": 71.93910249213091,
     "r_lip_exit_mm": 76.93910249213091,
     "s_lip_start_mm": 445.0,
-    "s_end_mm": 1700.0,
-    "r_end_mm": 500.0,
-    "first_cell_wall_exit_mm": 0.0015796558915184278,
-    "first_cell_wall_throat_mm": 0.000687401561226153,
-    "exit_core_radial_spacing_max_mm": 1.5732066546333723,
-    "plume_axial_spacing_488_to_1500_mm": [
-      2.8098521544256982,
-      3.608247422680506
+    "lip_thickness_mm": 5.0,
+    "s_end_mm": 2600.0,
+    "r_end_mm": 800.0,
+    "s_stretch_start_mm": 1800.0,
+    "r_stretch_start_mm": 250.0,
+    "plume_core_axial_spacing_mm": [
+      2.479950073990949,
+      2.4799500739911764
     ],
     "plume_core_radial_spacing_mm": [
-      0.02776136286864528,
-      2.002174910995336
+      2.4722985358266953,
+      2.5
     ],
-    "axial_block_c": {
-      "n_cells_seg1_488_to_800": 111,
-      "spacing_seg1_mm": 2.809852154425727,
-      "n_cells_seg2_800_to_1500": 194,
-      "spacing_seg2_mm": 3.6082474226804124,
-      "n_cells_seg3_1500_to_1700": 22,
-      "growth_seg3": 1.0801428197906695
+    "plume_core_max_aspect_ratio": 1.0080848103432998,
+    "radial": {
+      "h_exit_mm": 2.4806587066252037,
+      "n_cells_0_to_exit": 29,
+      "n_cells_lip_base": 2,
+      "spacing_exit_to_250_mm": 2.472298535826701,
+      "n_cells_exit_to_250": 70,
+      "n_cells_250_to_800": 32,
+      "growth_250_to_800": 1.1048912227811098,
+      "last_cell_mm": 54.45103538271792
     },
-    "outer_radial_growth": [
-      1.3880681434321371,
-      1.2010090042430877
+    "axial_block_c": {
+      "n_cells_exit_to_1800": 529,
+      "spacing_exit_to_1800_mm": 2.4799500739910316,
+      "n_cells_1800_to_2600": 38,
+      "growth_1800_to_2600": 1.0952422256749217,
+      "last_cell_mm": 71.83226574873606
+    },
+    "internal_axial_spacing_mm": [
+      0.6291530363006359,
+      2.5163026547779737
+    ]
+  },
+  "reference": {
+    "phase2_euler_design_massflow_kg_s": 5.2006,
+    "phase2_rans_marker_massflow_kg_s": 5.3195,
+    "choked_1d_gamma114_kg_s": 5.2304
+  },
+  "gates": {
+    "mass_parity_pct": 0.5,
+    "mass_imbalance_pct": 0.25,
+    "min_centerline_mach": 0.25,
+    "window_rel_rms_pct": 0.5
+  },
+  "failed_gates": {
+    "overexpanded": [
+      "mass_parity_within_0p5pct",
+      "mass_imbalance_below_0p25pct",
+      "centerline_mach_min_ge_0p25",
+      "rankine_hugoniot_m2_ge_0p30",
+      "centerline_stabilized",
+      "final_rms_rho_lt_minus5",
+      "ambient_clean_p_dev_lt_2pct",
+      "ambient_clean_M_dev_lt_0p05",
+      "ambient_clean_T_within_20K"
     ],
-    "outer_radial_cells": 62,
-    "n_cells_lip_base": 4
+    "sealevel": [
+      "mass_parity_within_0p5pct",
+      "mass_imbalance_below_0p25pct",
+      "centerline_mach_min_ge_0p25",
+      "rankine_hugoniot_m2_ge_0p30",
+      "centerline_stabilized",
+      "final_rms_rho_lt_minus5",
+      "ambient_clean_p_dev_lt_2pct",
+      "ambient_clean_M_dev_lt_0p05",
+      "ambient_clean_T_within_20K"
+    ],
+    "highaltitude": [
+      "mass_parity_within_0p5pct",
+      "mass_imbalance_below_0p25pct",
+      "centerline_mach_min_ge_0p25",
+      "rankine_hugoniot_m2_ge_0p30",
+      "centerline_stabilized",
+      "final_rms_rho_lt_minus5",
+      "ambient_clean_p_dev_lt_2pct",
+      "ambient_clean_M_dev_lt_0p05",
+      "ambient_clean_T_within_20K"
+    ]
   },
-  "nozzle_massflow_reference": {
-    "phase2_euler_kg_s": 5.2006,
-    "phase2_rans_marker_kg_s": 5.3195,
-    "choked_1d_gamma122_kg_s": 5.36,
-    "note": "Phase 2B uses gamma = 1.22 throughout; the 1D choked mass flow for gamma = 1.22 is 5.360 kg/s against 5.230 kg/s for the Phase 2 gamma = 1.14."
-  },
+  "findings": [
+    "Stage 1 (first-order Roe, CFL ramp 0.5 -> 1.0 -> 2.0 -> 5.0, 2400 iterations) and Stage 2 (second-order MUSCL Venkatakrishnan 0.05, CFL 1.5, 2500 iterations) both settle into a sustained pseudo-time oscillation instead of a steady state: rms[Rho] oscillates between about -1.2 and -2.0 (first order) and -0.9 and -1.9 (second order) with a period of about 150 to 250 iterations.",
+    "The centerline Mach at s = 600 mm is steady, while the shock-cell pattern downstream of s ~ 900 mm keeps moving (centerline RMS drift 43 to 71 percent for M and 61 to 124 percent for p/p_back over the final 1000 iterations); this is a global acoustic/plume oscillation, not a decaying transient.",
+    "The sharp inviscid blunt-base corner of the 5.0 mm lip cannot separate; a slip-wall base collapses to near-vacuum (measured M > 700, T -> 0 within 400 iterations at CFL 0.5). The lip base is therefore modelled as a vented base (ambient total-condition inlet, 300 K, p_back). This is an explicit modelling approximation, not a resolved base flow.",
+    "Ambient region r > 180 mm is not clean: the large-scale oscillation and the entrainment circulation leave pressure deviations up to 73 to 388 percent of p_back and Mach numbers up to 5.5 at r > 180 mm; the farfield characteristic boundary (MARKER_FAR) is not absorbing when the interior state departs from the freestream.",
+    "Rankine-Hugoniot check is not meaningful while the centerline shows unphysical M < 0.25 pockets (centerline minimum Mach 0.001 to 0.021 in the second-order state).",
+    "Nozzle inlet mass flow 5.165 kg/s is 0.68 percent below the locked Phase 2 Euler 5.2006 kg/s (outside the 0.5 percent parity gate) and the inlet-to-exit-plane imbalance is 0.47 to 1.48 percent because the nozzle exit flux is still redistributing in the unsteady state."
+  ],
   "cases": {
     "overexpanded": {
       "p_back_pa": 150000.0,
       "NPR": 20.0,
-      "final_vtu": "cfd/plume_runs/overexpanded/flow_rans.vtu",
-      "rans_history": "cfd/plume_runs/overexpanded/history_rans_s2.csv",
-      "rans_total_iterations": 3500,
-      "rans_iterations_in_last_stage": 2000,
-      "rans_final_rms_rho": -1.267616725,
-      "rans_final_rms_rhoe": 4.863118925,
-      "inlet_marker_massflow_kg_s": 5.3513317,
-      "downstream_outlet_marker_massflow_kg_s": 92.30721502,
-      "nozzle_massflows": {
-        "inlet_plane_kg_s": 5.350054159247672,
-        "exit_plane_kg_s": 5.430219743117175,
-        "exit_plane_abs_kg_s": 5.430219743117175
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ],
+      "total_iterations": 4900,
+      "final_stage": "b1",
+      "final_vtu": "cfd/phase2b_plume/runs/overexpanded/flow_final.vtu",
+      "final_history": "cfd/phase2b_plume/runs/overexpanded/b1/history.csv",
+      "final_rms_rho": -1.154000983,
+      "final_rms_rhoe": 5.40941448,
+      "inlet_marker_massflow_kg_s": 5.165016876,
+      "outlet_marker_massflow_kg_s": -294.4849458,
+      "mass_flows": {
+        "inlet_plane_kg_s": 5.161948155250643,
+        "exit_plane_kg_s": 5.137694580788886,
+        "outlet_plane_kg_s": 294.4823201685774,
+        "farfield_left_inflow_kg_s": -374.06964254164683,
+        "farfield_top_outflow_kg_s": -404.992390950771,
+        "imbalance_pct": 0.4698531200296311
       },
-      "nozzle_massflow_vs_phase2_euler_pct": 4.415254838233577,
-      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5983964658332658,
+      "mass_parity_vs_phase2_pct": -0.6842118986270723,
+      "mass_parity_vs_phase2_rans_pct": -2.904091061189953,
       "centerline": {
-        "mach_max_plume": 4.087695598602295,
-        "mach_min_plume": 0.019080346450209618,
-        "p_back_ratio_at_1500": 0.8476730729166667,
-        "s_range_mm": [
-          350.0,
-          1550.0
-        ]
-      },
-      "stability": {
-        "monitor_file": "cfd/plume_runs/overexpanded/monitor_rans_s2.csv",
-        "n_samples_total": 10,
-        "n_samples_last_1000": 6,
-        "last_iteration": 1999,
-        "last_max_abs_dM": 2.0877175111859416,
-        "last_max_rel_dp": 9.53711199235381,
-        "last_rms_dM": 0.7016964735083646,
-        "last_rms_rel_dp": 1.934592606848142,
-        "window_max_abs_dM": 3.204123026094573,
-        "window_max_rel_dp": 9.53711199235381,
-        "window_mean_abs_dM": 2.736929444012605,
-        "window_mean_rel_dp": 4.8249981376284135,
-        "peak1_drift_mm": 33.71820068359375,
-        "first_spacing_drift_mm": 28.0985107421875,
-        "exit_mdot_last_kg_s": 5.430219743117175,
-        "exit_mdot_drift_kg_s": 0.015537742198384663,
-        "stabilized": false
+        "mach_min_plume": 0.0013382616452872753,
+        "mach_max_plume": 3.662248373031616,
+        "p_back_ratio_at_1550": 0.8907162780529575
       },
       "shock_features": {
+        "s_range_mm": [
+          488.6064108587443,
+          1550.0
+        ],
         "pressure_peaks": [
           {
-            "s_mm": 620.16943359375,
-            "p_pa": 1314493.625,
-            "p_over_pback": 8.763290833333333
+            "s_mm": 537.7054443359375,
+            "p_pa": 205987.75,
+            "p_over_pback": 1.3732516666666668
           },
           {
-            "s_mm": 676.3665161132812,
-            "p_pa": 1881445.75,
-            "p_over_pback": 12.542971666666666
+            "s_mm": 599.7041625976562,
+            "p_pa": 264112.21875,
+            "p_over_pback": 1.760748125
           },
           {
-            "s_mm": 846.9072265625,
-            "p_pa": 857717.0625,
-            "p_over_pback": 5.71811375
+            "s_mm": 763.380859375,
+            "p_pa": 182313.28125,
+            "p_over_pback": 1.215421875
           },
           {
-            "s_mm": 969.587646484375,
-            "p_pa": 992807.0625,
-            "p_over_pback": 6.61871375
+            "s_mm": 817.9397583007812,
+            "p_pa": 189957.71875,
+            "p_over_pback": 1.2663847916666666
           },
           {
-            "s_mm": 1110.3092041015625,
-            "p_pa": 261389.59375,
-            "p_over_pback": 1.7425972916666668
+            "s_mm": 1051.0550537109375,
+            "p_pa": 1055912.625,
+            "p_over_pback": 7.0394175
           },
           {
-            "s_mm": 1182.4742431640625,
-            "p_pa": 228759.25,
-            "p_over_pback": 1.5250616666666668
+            "s_mm": 1137.8533935546875,
+            "p_pa": 434284.65625,
+            "p_over_pback": 2.8952310416666664
           },
           {
-            "s_mm": 1272.680419921875,
-            "p_pa": 217838.875,
-            "p_over_pback": 1.4522591666666667
+            "s_mm": 1363.5286865234375,
+            "p_pa": 157899.0625,
+            "p_over_pback": 1.0526604166666667
           },
           {
-            "s_mm": 1485.5670166015625,
-            "p_pa": 140726.375,
-            "p_over_pback": 0.9381758333333333
+            "s_mm": 1539.605224609375,
+            "p_pa": 152533.40625,
+            "p_over_pback": 1.016889375
           }
         ],
         "mach_peaks": [
           {
-            "s_mm": 566.7822875976562,
-            "mach": 4.087695598602295
+            "s_mm": 532.7455444335938,
+            "mach": 3.662248373031616
           },
           {
-            "s_mm": 606.1202392578125,
-            "mach": 3.1250202655792236
+            "s_mm": 607.1439819335938,
+            "mach": 0.7427354454994202
           },
           {
-            "s_mm": 832.4742431640625,
-            "mach": 2.6950042247772217
+            "s_mm": 741.0613403320312,
+            "mach": 1.1172744035720825
           },
           {
-            "s_mm": 1070.6185302734375,
-            "mach": 1.5462768077850342
+            "s_mm": 1013.8558349609375,
+            "mach": 1.5200697183609009
           },
           {
-            "s_mm": 1247.4227294921875,
-            "mach": 1.4753016233444214
+            "s_mm": 1115.5338134765625,
+            "mach": 1.0388365983963013
           },
           {
-            "s_mm": 1362.8865966796875,
-            "mach": 0.5040130615234375
+            "s_mm": 1281.6904296875,
+            "mach": 0.9236536026000977
           },
           {
-            "s_mm": 1453.0927734375,
-            "mach": 0.8137291669845581
+            "s_mm": 1358.56884765625,
+            "mach": 1.2406245470046997
           },
           {
-            "s_mm": 1609.298828125,
-            "mach": 1.7451140880584717
+            "s_mm": 1532.1654052734375,
+            "mach": 2.789630889892578
           }
         ],
         "cell_spacings_mm": [
-          56.19708251953125,
-          170.54071044921875,
-          122.680419921875,
-          140.7215576171875,
-          72.1650390625,
-          90.2061767578125,
-          212.8865966796875
+          61.99871826171875,
+          163.67669677734375,
+          54.55889892578125,
+          233.11529541015625,
+          86.79833984375,
+          225.67529296875,
+          176.0765380859375
         ],
+        "L_cell_mean_mm": 120.02958984375,
+        "L_cell_over_De": 0.8342444212233499,
         "subsonic_pockets": [
           {
-            "s_start_mm": 836.0824584960938,
-            "s_end_mm": 868.5567016601562,
-            "mach_min": 0.024789633229374886,
-            "s_mach_min_mm": 843.2989501953125
+            "s_start_mm": 535.2254638671875,
+            "s_end_mm": 733.6214599609375,
+            "s_mach_min_mm": 681.5425415039062,
+            "mach_min": 0.0013382616452872753,
+            "mach_upstream_max": 3.662248373031616,
+            "mach_min_rankine_hugoniot": 0.3569173771416162
           },
           {
-            "s_start_mm": 933.5051879882812,
-            "s_end_mm": 1020.1030883789062,
-            "mach_min": 0.019080346450209618,
-            "s_mach_min_mm": 973.1958618164062
+            "s_start_mm": 790.6603393554688,
+            "s_end_mm": 929.5375366210938,
+            "s_mach_min_mm": 865.058837890625,
+            "mach_min": 0.7383069396018982,
+            "mach_upstream_max": 1.1172744035720825,
+            "mach_min_rankine_hugoniot": 0.8964615516238152
           },
           {
-            "s_start_mm": 1106.7010498046875,
-            "s_end_mm": 1204.123779296875,
-            "mach_min": 0.323435515165329,
-            "s_mach_min_mm": 1146.3917236328125
+            "s_start_mm": 1041.13525390625,
+            "s_end_mm": 1110.5738525390625,
+            "s_mach_min_mm": 1070.894775390625,
+            "mach_min": 0.01173265092074871,
+            "mach_upstream_max": 1.5200697183609009,
+            "mach_min_rankine_hugoniot": 0.6731126054124367
           },
           {
-            "s_start_mm": 1269.0721435546875,
-            "s_end_mm": 1532.1361083984375,
-            "mach_min": 0.4190264046192169,
-            "s_mach_min_mm": 1323.1959228515625
+            "s_start_mm": 1125.45361328125,
+            "s_end_mm": 1336.2493896484375,
+            "s_mach_min_mm": 1202.33203125,
+            "mach_min": 0.39455804228782654,
+            "mach_upstream_max": 1.5200697183609009,
+            "mach_min_rankine_hugoniot": 0.6731126054124367
+          },
+          {
+            "s_start_mm": 1361.048828125,
+            "s_end_mm": 1368.4886474609375,
+            "s_mach_min_mm": 1363.5286865234375,
+            "mach_min": 0.8126067519187927,
+            "mach_upstream_max": 1.2406245470046997,
+            "mach_min_rankine_hugoniot": 0.8108989176074024
+          },
+          {
+            "s_start_mm": 1539.605224609375,
+            "s_end_mm": 1549.5250244140625,
+            "s_mach_min_mm": 1544.565185546875,
+            "mach_min": 0.8282099366188049,
+            "mach_upstream_max": 2.789630889892578,
+            "mach_min_rankine_hugoniot": 0.41893737041713464
           }
         ],
-        "L_cell_mean_mm": 112.4609619140625,
-        "L_cell_over_De": 0.7816400123032121,
         "mach_disk_s_mm": [
-          836.0824584960938,
-          933.5051879882812,
-          1106.7010498046875,
-          1269.0721435546875
+          535.2254638671875,
+          790.6603393554688,
+          1041.13525390625,
+          1125.45361328125,
+          1361.048828125,
+          1539.605224609375
         ],
-        "window_snapshots": [
+        "centerline_mach_min": 0.0013382616452872753,
+        "centerline_mach_below_0p25_count": 31,
+        "centerline_pressure_peak_ratio": 7.0394175
+      },
+      "rankine_hugoniot_rows": [
+        {
+          "m1": 3.662248373031616,
+          "m2_cfd": 0.0013382616452872753,
+          "m2_rh": 0.3569173771416162,
+          "ok": false
+        },
+        {
+          "m1": 1.1172744035720825,
+          "m2_cfd": 0.7383069396018982,
+          "m2_rh": 0.8964615516238152,
+          "ok": true
+        },
+        {
+          "m1": 1.5200697183609009,
+          "m2_cfd": 0.01173265092074871,
+          "m2_rh": 0.6731126054124367,
+          "ok": false
+        },
+        {
+          "m1": 1.5200697183609009,
+          "m2_cfd": 0.39455804228782654,
+          "m2_rh": 0.6731126054124367,
+          "ok": true
+        },
+        {
+          "m1": 1.2406245470046997,
+          "m2_cfd": 0.8126067519187927,
+          "m2_rh": 0.8108989176074024,
+          "ok": true
+        },
+        {
+          "m1": 2.789630889892578,
+          "m2_cfd": 0.8282099366188049,
+          "m2_rh": 0.41893737041713464,
+          "ok": true
+        }
+      ],
+      "ambient": {
+        "n_nodes_r_gt_180": 34648,
+        "M_min": 0.004209538456052542,
+        "M_max": 5.546571254730225,
+        "M_abs_dev_from_0p08_max": 5.4665712547302245,
+        "p_over_pback_min": 0.214108203125,
+        "p_over_pback_max": 2.0098316666666665,
+        "p_dev_max_pct": 100.98316666666665,
+        "T_min_k": 284.28936767578125,
+        "T_max_k": 6471.36279296875,
+        "rho_min": 0.060796160250902176
+      },
+      "window_stability": {
+        "n_snapshots_window": 11,
+        "window_iterations": [
+          1500,
+          2499
+        ],
+        "rows": [
           {
-            "snapshot": "flow_001000.vtu",
-            "n_pressure_peaks": 10,
-            "L_cell_mean_mm": 94.9878662109375,
-            "L_cell_over_De": 0.6601963530287842,
-            "mach_disk_s_mm": [
-              589.2611083984375,
-              631.4088745117188,
-              919.0721435546875
-            ]
+            "from": 1500,
+            "to": 1600,
+            "rel_rms_M_pct": 32.57377591110821,
+            "rel_rms_p_pct": 56.371011316894254,
+            "max_abs_dM": 2.421546435889461,
+            "max_rel_dp": 12.25381105744941
           },
           {
-            "snapshot": "flow_001200.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 156.00252685546874,
-            "L_cell_over_De": 1.084267953388306,
-            "mach_disk_s_mm": [
-              608.9300537109375,
-              628.5990600585938,
-              1023.7113037109375
-            ]
+            "from": 1600,
+            "to": 1700,
+            "rel_rms_M_pct": 50.86220958385262,
+            "rel_rms_p_pct": 69.98419981898408,
+            "max_abs_dM": 2.7237993352956273,
+            "max_rel_dp": 12.807176853198413
           },
           {
-            "snapshot": "flow_001400.vtu",
-            "n_pressure_peaks": 9,
-            "L_cell_mean_mm": 137.24583740234374,
-            "L_cell_over_De": 0.9539029029265164,
-            "mach_disk_s_mm": [
-              637.028564453125,
-              987.62890625,
-              1059.7938232421875
-            ]
+            "from": 1700,
+            "to": 1800,
+            "rel_rms_M_pct": 54.55676502421516,
+            "rel_rms_p_pct": 75.48803945715709,
+            "max_abs_dM": 2.9521029501174474,
+            "max_rel_dp": 18.575951083598476
           },
           {
-            "snapshot": "flow_001600.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 135.80255126953125,
-            "L_cell_over_De": 0.9438715980949725,
-            "mach_disk_s_mm": [
-              681.9862060546875,
-              904.63916015625,
-              1005.6700439453125,
-              1449.484619140625
-            ]
+            "from": 1800,
+            "to": 1900,
+            "rel_rms_M_pct": 49.137225502056786,
+            "rel_rms_p_pct": 123.74528101490733,
+            "max_abs_dM": 3.2408290864306992,
+            "max_rel_dp": 16.15868230020431
           },
           {
-            "snapshot": "flow_001800.vtu",
-            "n_pressure_peaks": 9,
-            "L_cell_mean_mm": 96.11180419921875,
-            "L_cell_over_De": 0.6680080851003943,
-            "mach_disk_s_mm": [
-              875.773193359375,
-              962.37109375,
-              1196.9071044921875
-            ]
+            "from": 1900,
+            "to": 2000,
+            "rel_rms_M_pct": 53.57873132249808,
+            "rel_rms_p_pct": 76.768761657955,
+            "max_abs_dM": 2.9883075928474856,
+            "max_rel_dp": 13.53012365926571
           },
           {
-            "snapshot": "flow_001999.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 112.4609619140625,
-            "L_cell_over_De": 0.7816400123032121,
-            "mach_disk_s_mm": [
-              836.0824584960938,
-              933.5051879882812,
-              1106.7010498046875,
-              1269.0721435546875
-            ]
+            "from": 2000,
+            "to": 2100,
+            "rel_rms_M_pct": 71.40136890035741,
+            "rel_rms_p_pct": 82.78104350700774,
+            "max_abs_dM": 3.184950214619872,
+            "max_rel_dp": 12.39782032796671
+          },
+          {
+            "from": 2100,
+            "to": 2200,
+            "rel_rms_M_pct": 62.28339930231421,
+            "rel_rms_p_pct": 92.3696745490014,
+            "max_abs_dM": 2.8104615697167175,
+            "max_rel_dp": 10.36378038182876
+          },
+          {
+            "from": 2200,
+            "to": 2300,
+            "rel_rms_M_pct": 68.06355691373852,
+            "rel_rms_p_pct": 87.53644439307801,
+            "max_abs_dM": 2.3556600820114832,
+            "max_rel_dp": 6.098386646492534
+          },
+          {
+            "from": 2300,
+            "to": 2400,
+            "rel_rms_M_pct": 62.80000255487536,
+            "rel_rms_p_pct": 59.15429900312368,
+            "max_abs_dM": 3.206724579137402,
+            "max_rel_dp": 7.81398859306827
+          },
+          {
+            "from": 2400,
+            "to": 2499,
+            "rel_rms_M_pct": 52.751480710231455,
+            "rel_rms_p_pct": 117.08720596192795,
+            "max_abs_dM": 3.3030305927679566,
+            "max_rel_dp": 6.303333537370886
           }
-        ]
-      }
+        ],
+        "max_rel_rms_M_pct": 71.40136890035741,
+        "max_rel_rms_p_pct": 123.74528101490733,
+        "max_abs_dM": 3.3030305927679566,
+        "max_rel_dp": 18.575951083598476,
+        "ok": false
+      },
+      "gates": {
+        "mass_parity_within_0p5pct": false,
+        "mass_imbalance_below_0p25pct": false,
+        "centerline_mach_min_ge_0p25": false,
+        "rankine_hugoniot_m2_ge_0p30": false,
+        "centerline_stabilized": false,
+        "final_rms_rho_lt_minus5": false,
+        "ambient_clean_p_dev_lt_2pct": false,
+        "ambient_clean_M_dev_lt_0p05": false,
+        "ambient_clean_T_within_20K": false
+      },
+      "all_gates_pass": false
     },
     "sealevel": {
       "p_back_pa": 101325.0,
       "NPR": 29.607698001480387,
-      "final_vtu": "cfd/plume_runs/sealevel/flow_rans.vtu",
-      "rans_history": "cfd/plume_runs/sealevel/history_rans_s2.csv",
-      "rans_total_iterations": 3500,
-      "rans_iterations_in_last_stage": 2000,
-      "rans_final_rms_rho": -1.540028218,
-      "rans_final_rms_rhoe": 4.747081793,
-      "inlet_marker_massflow_kg_s": 5.351268648,
-      "downstream_outlet_marker_massflow_kg_s": 89.31225434,
-      "nozzle_massflows": {
-        "inlet_plane_kg_s": 5.3499910763333505,
-        "exit_plane_kg_s": 5.4195119909801015,
-        "exit_plane_abs_kg_s": 5.4195119909801015
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ],
+      "total_iterations": 4900,
+      "final_stage": "b1",
+      "final_vtu": "cfd/phase2b_plume/runs/sealevel/flow_final.vtu",
+      "final_history": "cfd/phase2b_plume/runs/sealevel/b1/history.csv",
+      "final_rms_rho": -1.561661372,
+      "final_rms_rhoe": 4.908028742,
+      "inlet_marker_massflow_kg_s": 5.16502798,
+      "outlet_marker_massflow_kg_s": -129.2094214,
+      "mass_flows": {
+        "inlet_plane_kg_s": 5.1619592719841885,
+        "exit_plane_kg_s": 5.085701030367739,
+        "outlet_plane_kg_s": 129.20847515606488,
+        "farfield_left_inflow_kg_s": 15.205155365918833,
+        "farfield_top_outflow_kg_s": -106.38485104822573,
+        "imbalance_pct": 1.4773119584714782
       },
-      "nozzle_massflow_vs_phase2_euler_pct": 4.209360284969078,
-      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5972111664630115,
+      "mass_parity_vs_phase2_pct": -0.6839983848017545,
+      "mass_parity_vs_phase2_rans_pct": -2.9038823197668964,
       "centerline": {
-        "mach_max_plume": 4.087035179138184,
-        "mach_min_plume": 0.00924159586429596,
-        "p_back_ratio_at_1500": 1.3306869911176906,
-        "s_range_mm": [
-          350.0,
-          1550.0
-        ]
-      },
-      "stability": {
-        "monitor_file": "cfd/plume_runs/sealevel/monitor_rans_s2.csv",
-        "n_samples_total": 10,
-        "n_samples_last_1000": 6,
-        "last_iteration": 1999,
-        "last_max_abs_dM": 1.6950479301146484,
-        "last_max_rel_dp": 9.587468984932505,
-        "last_rms_dM": 0.6966744470988153,
-        "last_rms_rel_dp": 1.4699819087364272,
-        "window_max_abs_dM": 4.016101975002137,
-        "window_max_rel_dp": 9.587468984932505,
-        "window_mean_abs_dM": 2.9214530538957173,
-        "window_mean_rel_dp": 6.498758989032453,
-        "peak1_drift_mm": 0.0,
-        "first_spacing_drift_mm": 36.528076171875,
-        "exit_mdot_last_kg_s": 5.4195119909801015,
-        "exit_mdot_drift_kg_s": 0.016940633667767102,
-        "stabilized": false
+        "mach_min_plume": 0.01982566900551319,
+        "mach_max_plume": 3.6224727630615234,
+        "p_back_ratio_at_1550": 0.7663216943702926
       },
       "shock_features": {
+        "s_range_mm": [
+          488.6064108587443,
+          1550.0
+        ],
         "pressure_peaks": [
           {
-            "s_mm": 586.4512329101562,
-            "p_pa": 78833.3515625,
-            "p_over_pback": 0.778024688502344
+            "s_mm": 567.46484375,
+            "p_pa": 77743.6640625,
+            "p_over_pback": 0.7672703090303479
           },
           {
-            "s_mm": 696.0354614257812,
-            "p_pa": 626898.4375,
-            "p_over_pback": 6.187006538366642
+            "s_mm": 671.6226806640625,
+            "p_pa": 80741.5859375,
+            "p_over_pback": 0.7968574975326919
           },
           {
-            "s_mm": 738.1832885742188,
-            "p_pa": 876779.25,
-            "p_over_pback": 8.653138415988156
+            "s_mm": 746.021240234375,
+            "p_pa": 480796.0625,
+            "p_over_pback": 4.745088206266963
           },
           {
-            "s_mm": 1023.7113037109375,
-            "p_pa": 295698.0625,
-            "p_over_pback": 2.9183129780409574
+            "s_mm": 837.7793579101562,
+            "p_pa": 174140.578125,
+            "p_over_pback": 1.7186338823094005
           },
           {
-            "s_mm": 1142.7835693359375,
-            "p_pa": 555448.0,
-            "p_over_pback": 5.481845546508759
+            "s_mm": 1150.2530517578125,
+            "p_pa": 75575.4609375,
+            "p_over_pback": 0.7458718079200592
           },
           {
-            "s_mm": 1366.494873046875,
-            "p_pa": 133187.8125,
-            "p_over_pback": 1.314461509992598
+            "s_mm": 1224.651611328125,
+            "p_pa": 131627.53125,
+            "p_over_pback": 1.2990627313101406
           },
           {
-            "s_mm": 1463.91748046875,
-            "p_pa": 154117.0625,
-            "p_over_pback": 1.5210171477917591
-          },
-          {
-            "s_mm": 1516.2254638671875,
-            "p_pa": 182608.296875,
-            "p_over_pback": 1.8022037688132249
-          },
-          {
-            "s_mm": 1649.4283447265625,
-            "p_pa": 159949.640625,
-            "p_over_pback": 1.5785802183567728
+            "s_mm": 1306.489990234375,
+            "p_pa": 268677.875,
+            "p_over_pback": 2.6516444608931655
           }
         ],
         "mach_peaks": [
           {
-            "s_mm": 566.7822875976562,
-            "mach": 4.087035179138184
+            "s_mm": 535.2254638671875,
+            "mach": 3.4460792541503906
           },
           {
-            "s_mm": 642.6482543945312,
-            "mach": 3.172844409942627
+            "s_mm": 636.9033813476562,
+            "mach": 3.0216729640960693
           },
           {
-            "s_mm": 732.5635375976562,
-            "mach": 2.287827968597412
+            "s_mm": 718.7417602539062,
+            "mach": 3.1956984996795654
           },
           {
-            "s_mm": 1009.2783203125,
-            "mach": 3.199004650115967
+            "s_mm": 775.7806396484375,
+            "mach": 1.5342223644256592
           },
           {
-            "s_mm": 1319.587646484375,
-            "mach": 1.6496357917785645
+            "s_mm": 986.5763549804688,
+            "mach": 3.231531858444214
           },
           {
-            "s_mm": 1492.7835693359375,
-            "mach": 0.7274892926216125
+            "s_mm": 1103.134033203125,
+            "mach": 1.4521749019622803
+          },
+          {
+            "s_mm": 1172.5726318359375,
+            "mach": 0.16198207437992096
+          },
+          {
+            "s_mm": 1279.21044921875,
+            "mach": 2.059208393096924
+          },
+          {
+            "s_mm": 1356.0889892578125,
+            "mach": 1.2647593021392822
           }
         ],
         "cell_spacings_mm": [
-          109.584228515625,
-          42.1478271484375,
-          285.52801513671875,
-          119.072265625,
-          223.7113037109375,
-          97.422607421875,
-          52.3079833984375,
-          133.202880859375
+          104.1578369140625,
+          74.3985595703125,
+          91.75811767578125,
+          312.47369384765625,
+          74.3985595703125,
+          81.83837890625
         ],
+        "L_cell_mean_mm": 131.437353515625,
+        "L_cell_over_De": 0.913532063664558,
         "subsonic_pockets": [
           {
-            "s_start_mm": 732.5635375976562,
-            "s_end_mm": 769.0916137695312,
-            "mach_min": 0.00924159586429596,
-            "s_mach_min_mm": 743.802978515625
+            "s_start_mm": 718.7417602539062,
+            "s_end_mm": 753.4610595703125,
+            "s_mach_min_mm": 733.6214599609375,
+            "mach_min": 0.08579883724451065,
+            "mach_upstream_max": 3.1956984996795654,
+            "mach_min_rankine_hugoniot": 0.3849527885423416
           },
           {
-            "s_start_mm": 1012.8866577148438,
-            "s_end_mm": 1045.36083984375,
-            "mach_min": 0.10178591310977936,
-            "s_mach_min_mm": 1027.319580078125
+            "s_start_mm": 790.6603393554688,
+            "s_end_mm": 837.7793579101562,
+            "s_mach_min_mm": 815.4598388671875,
+            "mach_min": 0.32451361417770386,
+            "mach_upstream_max": 3.1956984996795654,
+            "mach_min_rankine_hugoniot": 0.3849527885423416
           },
           {
-            "s_start_mm": 1106.7010498046875,
-            "s_end_mm": 1200.5155029296875,
-            "mach_min": 0.010777031071484089,
-            "s_mach_min_mm": 1146.3917236328125
+            "s_start_mm": 1115.5338134765625,
+            "s_end_mm": 1219.691650390625,
+            "s_mach_min_mm": 1184.972412109375,
+            "mach_min": 0.01982566900551319,
+            "mach_upstream_max": 2.9682767391204834,
+            "mach_min_rankine_hugoniot": 0.4026083888573646
           },
           {
-            "s_start_mm": 1348.45361328125,
-            "s_end_mm": 1587.2628173828125,
-            "mach_min": 0.07137101888656616,
-            "s_mach_min_mm": 1398.968994140625
+            "s_start_mm": 1301.530029296875,
+            "s_end_mm": 1336.2493896484375,
+            "s_mach_min_mm": 1323.849609375,
+            "mach_min": 0.9482961297035217,
+            "mach_upstream_max": 2.059208393096924,
+            "mach_min_rankine_hugoniot": 0.5217412891066303
+          },
+          {
+            "s_start_mm": 1370.9686279296875,
+            "s_end_mm": 1549.5250244140625,
+            "s_mach_min_mm": 1423.0474853515625,
+            "mach_min": 0.18607845902442932,
+            "mach_upstream_max": 2.059208393096924,
+            "mach_min_rankine_hugoniot": 0.5217412891066303
           }
         ],
-        "L_cell_mean_mm": 156.00872802734375,
-        "L_cell_over_De": 1.0843110535359322,
         "mach_disk_s_mm": [
-          732.5635375976562,
-          1012.8866577148438,
-          1106.7010498046875,
-          1348.45361328125
+          718.7417602539062,
+          790.6603393554688,
+          1115.5338134765625,
+          1301.530029296875,
+          1370.9686279296875
         ],
-        "window_snapshots": [
+        "centerline_mach_min": 0.01982566900551319,
+        "centerline_mach_below_0p25_count": 29,
+        "centerline_pressure_peak_ratio": 4.745088206266963
+      },
+      "rankine_hugoniot_rows": [
+        {
+          "m1": 3.1956984996795654,
+          "m2_cfd": 0.08579883724451065,
+          "m2_rh": 0.3849527885423416,
+          "ok": false
+        },
+        {
+          "m1": 3.1956984996795654,
+          "m2_cfd": 0.32451361417770386,
+          "m2_rh": 0.3849527885423416,
+          "ok": true
+        },
+        {
+          "m1": 2.9682767391204834,
+          "m2_cfd": 0.01982566900551319,
+          "m2_rh": 0.4026083888573646,
+          "ok": false
+        },
+        {
+          "m1": 2.059208393096924,
+          "m2_cfd": 0.9482961297035217,
+          "m2_rh": 0.5217412891066303,
+          "ok": true
+        },
+        {
+          "m1": 2.059208393096924,
+          "m2_cfd": 0.18607845902442932,
+          "m2_rh": 0.5217412891066303,
+          "ok": false
+        }
+      ],
+      "ambient": {
+        "n_nodes_r_gt_180": 34648,
+        "M_min": 0.0022702296264469624,
+        "M_max": 1.528608798980713,
+        "M_abs_dev_from_0p08_max": 1.4486087989807128,
+        "p_over_pback_min": 0.26707770478657783,
+        "p_over_pback_max": 1.623356772760918,
+        "p_dev_max_pct": 73.29222952134222,
+        "T_min_k": 286.8842468261719,
+        "T_max_k": 2624.370361328125,
+        "rho_min": 0.034901879727840424
+      },
+      "window_stability": {
+        "n_snapshots_window": 11,
+        "window_iterations": [
+          1500,
+          2499
+        ],
+        "rows": [
           {
-            "snapshot": "flow_001000.vtu",
-            "n_pressure_peaks": 7,
-            "L_cell_mean_mm": 135.80255126953125,
-            "L_cell_over_De": 0.9438715980949725,
-            "mach_disk_s_mm": [
-              693.2256469726562
-            ]
+            "from": 1500,
+            "to": 1600,
+            "rel_rms_M_pct": 39.818709619115666,
+            "rel_rms_p_pct": 60.871421262336405,
+            "max_abs_dM": 2.048511061505354,
+            "max_rel_dp": 6.882305281318393
           },
           {
-            "snapshot": "flow_001200.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 145.90562744140624,
-            "L_cell_over_De": 1.014091240972642,
-            "mach_disk_s_mm": [
-              814.4329833984375,
-              1186.08251953125
-            ]
+            "from": 1600,
+            "to": 1700,
+            "rel_rms_M_pct": 46.65781149771712,
+            "rel_rms_p_pct": 46.74823058077331,
+            "max_abs_dM": 3.173573348407611,
+            "max_rel_dp": 2.9913415326558344
           },
           {
-            "snapshot": "flow_001400.vtu",
-            "n_pressure_peaks": 10,
-            "L_cell_mean_mm": 111.26646728515625,
-            "L_cell_over_De": 0.7733378887881398,
-            "mach_disk_s_mm": [
-              1038.1444091796875,
-              1139.17529296875,
-              1153.608154296875,
-              1272.680419921875
-            ]
+            "from": 1700,
+            "to": 1800,
+            "rel_rms_M_pct": 54.32613047203229,
+            "rel_rms_p_pct": 50.184421581734874,
+            "max_abs_dM": 3.3981719703188435,
+            "max_rel_dp": 3.853701119743464
           },
           {
-            "snapshot": "flow_001600.vtu",
-            "n_pressure_peaks": 9,
-            "L_cell_mean_mm": 123.53450927734374,
-            "L_cell_over_De": 0.8586047434415561,
-            "mach_disk_s_mm": [
-              777.5211791992188,
-              1175.2576904296875,
-              1481.958740234375
-            ]
+            "from": 1800,
+            "to": 1900,
+            "rel_rms_M_pct": 48.259808117661734,
+            "rel_rms_p_pct": 54.69646762742946,
+            "max_abs_dM": 2.820183497080113,
+            "max_rel_dp": 3.942102962311441
           },
           {
-            "snapshot": "flow_001800.vtu",
-            "n_pressure_peaks": 10,
-            "L_cell_mean_mm": 104.77159423828125,
-            "L_cell_over_De": 0.7281964231465199,
-            "mach_disk_s_mm": [
-              1016.494873046875,
-              1121.134033203125
-            ]
+            "from": 1900,
+            "to": 2000,
+            "rel_rms_M_pct": 43.36341547762346,
+            "rel_rms_p_pct": 47.708973615498095,
+            "max_abs_dM": 2.284351591105236,
+            "max_rel_dp": 1.9836741235683892
           },
           {
-            "snapshot": "flow_001999.vtu",
-            "n_pressure_peaks": 9,
-            "L_cell_mean_mm": 156.00872802734375,
-            "L_cell_over_De": 1.0843110535359322,
-            "mach_disk_s_mm": [
-              732.5635375976562,
-              1012.8866577148438,
-              1106.7010498046875,
-              1348.45361328125
-            ]
+            "from": 2000,
+            "to": 2100,
+            "rel_rms_M_pct": 42.16078008917662,
+            "rel_rms_p_pct": 46.61699525924003,
+            "max_abs_dM": 3.09983907190603,
+            "max_rel_dp": 3.018244570663397
+          },
+          {
+            "from": 2100,
+            "to": 2200,
+            "rel_rms_M_pct": 43.386466328209075,
+            "rel_rms_p_pct": 37.397438030374,
+            "max_abs_dM": 3.3088269186040913,
+            "max_rel_dp": 2.7725703658303704
+          },
+          {
+            "from": 2200,
+            "to": 2300,
+            "rel_rms_M_pct": 43.053861349920936,
+            "rel_rms_p_pct": 43.974249795500256,
+            "max_abs_dM": 3.1418009388054364,
+            "max_rel_dp": 2.686137480049527
+          },
+          {
+            "from": 2300,
+            "to": 2400,
+            "rel_rms_M_pct": 38.96445837078466,
+            "rel_rms_p_pct": 49.21608859988858,
+            "max_abs_dM": 2.101047906387537,
+            "max_rel_dp": 2.9091259554034647
+          },
+          {
+            "from": 2400,
+            "to": 2499,
+            "rel_rms_M_pct": 43.01417842773116,
+            "rel_rms_p_pct": 47.20881934692726,
+            "max_abs_dM": 2.851039427684548,
+            "max_rel_dp": 2.9669127456809776
           }
-        ]
-      }
+        ],
+        "max_rel_rms_M_pct": 54.32613047203229,
+        "max_rel_rms_p_pct": 60.871421262336405,
+        "max_abs_dM": 3.3981719703188435,
+        "max_rel_dp": 6.882305281318393,
+        "ok": false
+      },
+      "gates": {
+        "mass_parity_within_0p5pct": false,
+        "mass_imbalance_below_0p25pct": false,
+        "centerline_mach_min_ge_0p25": false,
+        "rankine_hugoniot_m2_ge_0p30": false,
+        "centerline_stabilized": false,
+        "final_rms_rho_lt_minus5": false,
+        "ambient_clean_p_dev_lt_2pct": false,
+        "ambient_clean_M_dev_lt_0p05": false,
+        "ambient_clean_T_within_20K": false
+      },
+      "all_gates_pass": false
     },
     "highaltitude": {
       "p_back_pa": 30000.0,
       "NPR": 100.0,
-      "final_vtu": "cfd/plume_runs/highaltitude/flow_rans.vtu",
-      "rans_history": "cfd/plume_runs/highaltitude/history_rans_s2.csv",
-      "rans_total_iterations": 3500,
-      "rans_iterations_in_last_stage": 2000,
-      "rans_final_rms_rho": -1.753420579,
-      "rans_final_rms_rhoe": 4.882296904,
-      "inlet_marker_massflow_kg_s": 5.351213713,
-      "downstream_outlet_marker_massflow_kg_s": -11.49184602,
-      "nozzle_massflows": {
-        "inlet_plane_kg_s": 5.349936245609501,
-        "exit_plane_kg_s": 5.409321850927963,
-        "exit_plane_abs_kg_s": 5.409321850927963
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ],
+      "total_iterations": 4900,
+      "final_stage": "b1",
+      "final_vtu": "cfd/phase2b_plume/runs/highaltitude/flow_final.vtu",
+      "final_history": "cfd/phase2b_plume/runs/highaltitude/b1/history.csv",
+      "final_rms_rho": -1.873465984,
+      "final_rms_rhoe": 4.97270415,
+      "inlet_marker_massflow_kg_s": 5.16502499,
+      "outlet_marker_massflow_kg_s": -219.9083538,
+      "mass_flows": {
+        "inlet_plane_kg_s": 5.161956345470291,
+        "exit_plane_kg_s": 5.119544241705102,
+        "outlet_plane_kg_s": 219.90768438640885,
+        "farfield_left_inflow_kg_s": 69.18245212601028,
+        "farfield_top_outflow_kg_s": -185.92922169476674,
+        "imbalance_pct": 0.8216284859209704
       },
-      "nozzle_massflow_vs_phase2_euler_pct": 4.013418661846005,
-      "nozzle_massflow_vs_phase2_rans_marker_pct": 0.5961784566218677,
+      "mass_parity_vs_phase2_pct": -0.6840558781678966,
+      "mass_parity_vs_phase2_rans_pct": -2.9039385280571417,
       "centerline": {
-        "mach_max_plume": 4.750240802764893,
-        "mach_min_plume": 0.010294230654835701,
-        "p_back_ratio_at_1500": 1.5032614583333332,
-        "s_range_mm": [
-          350.0,
-          1550.0
-        ]
-      },
-      "stability": {
-        "monitor_file": "cfd/plume_runs/highaltitude/monitor_rans_s2.csv",
-        "n_samples_total": 10,
-        "n_samples_last_1000": 6,
-        "last_iteration": 1999,
-        "last_max_abs_dM": 4.579520628824913,
-        "last_max_rel_dp": 19.87611454664823,
-        "last_rms_dM": 1.0619272326062303,
-        "last_rms_rel_dp": 4.701591165420187,
-        "window_max_abs_dM": 5.38154995431909,
-        "window_max_rel_dp": 21.072448385309183,
-        "window_mean_abs_dM": 4.529733414204891,
-        "window_mean_rel_dp": 12.880921701420467,
-        "peak1_drift_mm": 0.0,
-        "first_spacing_drift_mm": 0.0,
-        "exit_mdot_last_kg_s": 5.409321850927963,
-        "exit_mdot_drift_kg_s": 0.007654671399225599,
-        "stabilized": false
+        "mach_min_plume": 0.0011184865143150091,
+        "mach_max_plume": 3.971609592437744,
+        "p_back_ratio_at_1550": 6.827033850449175
       },
       "shock_features": {
+        "s_range_mm": [
+          488.6064108587443,
+          1550.0
+        ],
         "pressure_peaks": [
           {
-            "s_mm": 586.4512329101562,
-            "p_pa": 78726.3125,
-            "p_over_pback": 2.6242104166666667
+            "s_mm": 567.46484375,
+            "p_pa": 77743.6875,
+            "p_over_pback": 2.59145625
           },
           {
-            "s_mm": 681.9862060546875,
-            "p_pa": 129365.1640625,
-            "p_over_pback": 4.312172135416667
+            "s_mm": 671.6226806640625,
+            "p_pa": 84958.703125,
+            "p_over_pback": 2.8319567708333335
           },
           {
-            "s_mm": 940.7216186523438,
-            "p_pa": 47418.765625,
-            "p_over_pback": 1.5806255208333333
+            "s_mm": 810.4998779296875,
+            "p_pa": 156905.8125,
+            "p_over_pback": 5.23019375
           },
           {
-            "s_mm": 1002.0618286132812,
-            "p_pa": 60842.12109375,
-            "p_over_pback": 2.028070703125
+            "s_mm": 862.578857421875,
+            "p_pa": 231712.9375,
+            "p_over_pback": 7.723764583333334
           },
           {
-            "s_mm": 1081.443359375,
-            "p_pa": 364118.6875,
-            "p_over_pback": 12.137289583333333
+            "s_mm": 1001.4559936523438,
+            "p_pa": 105085.59375,
+            "p_over_pback": 3.502853125
           },
           {
-            "s_mm": 1308.762939453125,
-            "p_pa": 154818.921875,
-            "p_over_pback": 5.160630729166667
+            "s_mm": 1145.293212890625,
+            "p_pa": 293980.3125,
+            "p_over_pback": 9.79934375
           },
           {
-            "s_mm": 1409.7938232421875,
-            "p_pa": 105548.5,
-            "p_over_pback": 3.518283333333333
+            "s_mm": 1269.2906494140625,
+            "p_pa": 338422.0625,
+            "p_over_pback": 11.280735416666667
           },
           {
-            "s_mm": 1635.00830078125,
-            "p_pa": 148062.1875,
-            "p_over_pback": 4.93540625
+            "s_mm": 1356.0889892578125,
+            "p_pa": 236274.921875,
+            "p_over_pback": 7.875830729166666
+          },
+          {
+            "s_mm": 1534.645263671875,
+            "p_pa": 225759.28125,
+            "p_over_pback": 7.525309375
           }
         ],
         "mach_peaks": [
           {
-            "s_mm": 566.7822875976562,
-            "mach": 4.087024211883545
+            "s_mm": 535.2254638671875,
+            "mach": 3.4460794925689697
           },
           {
-            "s_mm": 645.4581298828125,
-            "mach": 3.171628713607788
+            "s_mm": 636.9033813476562,
+            "mach": 3.022671937942505
           },
           {
-            "s_mm": 929.8969116210938,
-            "mach": 4.750240802764893
+            "s_mm": 805.5400390625,
+            "mach": 3.703322172164917
           },
           {
-            "s_mm": 1048.968994140625,
-            "mach": 1.5979808568954468
+            "s_mm": 917.1378173828125,
+            "mach": 1.1385282278060913
           },
           {
-            "s_mm": 1178.8660888671875,
-            "mach": 1.9232714176177979
+            "s_mm": 1229.611572265625,
+            "mach": 3.971609592437744
           },
           {
-            "s_mm": 1330.412353515625,
-            "mach": 0.36274784803390503
+            "s_mm": 1351.1290283203125,
+            "mach": 3.6679792404174805
           },
           {
-            "s_mm": 1442.26806640625,
-            "mach": 2.400986433029175
-          },
-          {
-            "s_mm": 1587.2628173828125,
-            "mach": 0.8297925591468811
+            "s_mm": 1522.24560546875,
+            "mach": 2.935767412185669
           }
         ],
         "cell_spacings_mm": [
-          95.53497314453125,
-          258.73541259765625,
-          61.3402099609375,
-          79.38153076171875,
-          227.319580078125,
-          101.0308837890625,
-          225.2144775390625
+          104.1578369140625,
+          138.877197265625,
+          52.0789794921875,
+          138.87713623046875,
+          143.83721923828125,
+          123.9974365234375,
+          86.79833984375,
+          178.5562744140625
         ],
+        "L_cell_mean_mm": 115.565673828125,
+        "L_cell_over_De": 0.8032187629861395,
         "subsonic_pockets": [
           {
-            "s_start_mm": 937.1134033203125,
-            "s_end_mm": 955.1546630859375,
-            "mach_min": 0.010294230654835701,
-            "s_mach_min_mm": 947.9381713867188
+            "s_start_mm": 805.5400390625,
+            "s_end_mm": 817.9397583007812,
+            "s_mach_min_mm": 810.4998779296875,
+            "mach_min": 0.14526434242725372,
+            "mach_upstream_max": 3.703322172164917,
+            "mach_min_rankine_hugoniot": 0.35486316116438527
           },
           {
-            "s_start_mm": 955.1546630859375,
-            "s_end_mm": 1009.2783203125,
-            "mach_min": 0.06561718881130219,
-            "s_mach_min_mm": 980.412353515625
+            "s_start_mm": 827.8595581054688,
+            "s_end_mm": 904.738037109375,
+            "s_mach_min_mm": 852.6590576171875,
+            "mach_min": 0.02138558402657509,
+            "mach_upstream_max": 3.703322172164917,
+            "mach_min_rankine_hugoniot": 0.35486316116438527
           },
           {
-            "s_start_mm": 1269.0721435546875,
-            "s_end_mm": 1406.185546875,
-            "mach_min": 0.016387222334742546,
-            "s_mach_min_mm": 1362.8865966796875
+            "s_start_mm": 939.457275390625,
+            "s_end_mm": 944.417236328125,
+            "s_mach_min_mm": 941.937255859375,
+            "mach_min": 0.9997867941856384,
+            "mach_upstream_max": 1.1753008365631104,
+            "mach_min_rankine_hugoniot": 0.853719000746646
           },
           {
-            "s_start_mm": 1532.1361083984375,
-            "s_end_mm": 1700.0,
-            "mach_min": 0.05294319614768028,
-            "s_mach_min_mm": 1665.00390625
+            "s_start_mm": 979.1365356445312,
+            "s_end_mm": 1110.5738525390625,
+            "s_mach_min_mm": 1036.1754150390625,
+            "mach_min": 0.30378666520118713,
+            "mach_upstream_max": 1.1385282278060913,
+            "mach_min_rankine_hugoniot": 0.8802413645296707
+          },
+          {
+            "s_start_mm": 1356.0889892578125,
+            "s_end_mm": 1373.4486083984375,
+            "s_mach_min_mm": 1361.048828125,
+            "mach_min": 0.7499958872795105,
+            "mach_upstream_max": 3.7308127880096436,
+            "mach_min_rankine_hugoniot": 0.3535198282093007
           }
         ],
-        "L_cell_mean_mm": 144.46234130859375,
-        "L_cell_over_De": 1.004059936141098,
         "mach_disk_s_mm": [
-          937.1134033203125,
-          955.1546630859375,
-          1269.0721435546875,
-          1532.1361083984375
+          805.5400390625,
+          827.8595581054688,
+          939.457275390625,
+          979.1365356445312,
+          1356.0889892578125
         ],
-        "window_snapshots": [
+        "centerline_mach_min": 0.02138558402657509,
+        "centerline_mach_below_0p25_count": 7,
+        "centerline_pressure_peak_ratio": 11.280735416666667
+      },
+      "rankine_hugoniot_rows": [
+        {
+          "m1": 3.703322172164917,
+          "m2_cfd": 0.14526434242725372,
+          "m2_rh": 0.35486316116438527,
+          "ok": false
+        },
+        {
+          "m1": 3.703322172164917,
+          "m2_cfd": 0.02138558402657509,
+          "m2_rh": 0.35486316116438527,
+          "ok": false
+        },
+        {
+          "m1": 1.1753008365631104,
+          "m2_cfd": 0.9997867941856384,
+          "m2_rh": 0.853719000746646,
+          "ok": true
+        },
+        {
+          "m1": 1.1385282278060913,
+          "m2_cfd": 0.30378666520118713,
+          "m2_rh": 0.8802413645296707,
+          "ok": true
+        },
+        {
+          "m1": 3.7308127880096436,
+          "m2_cfd": 0.7499958872795105,
+          "m2_rh": 0.3535198282093007,
+          "ok": true
+        }
+      ],
+      "ambient": {
+        "n_nodes_r_gt_180": 34648,
+        "M_min": 0.0007634477224200964,
+        "M_max": 1.9158376455307007,
+        "M_abs_dev_from_0p08_max": 1.8358376455307006,
+        "p_over_pback_min": 0.7182841796875,
+        "p_over_pback_max": 4.883871354166667,
+        "p_dev_max_pct": 388.3871354166667,
+        "T_min_k": 1030.2747802734375,
+        "T_max_k": 2593.028564453125,
+        "rho_min": 0.028833677992224693
+      },
+      "window_stability": {
+        "n_snapshots_window": 11,
+        "window_iterations": [
+          1500,
+          2499
+        ],
+        "rows": [
           {
-            "snapshot": "flow_001000.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 156.73038330078126,
-            "L_cell_over_De": 1.0893267907945146,
-            "mach_disk_s_mm": [
-              1085.051513671875,
-              1110.3092041015625,
-              1258.247314453125,
-              1326.80419921875
-            ]
+            "from": 1500,
+            "to": 1600,
+            "rel_rms_M_pct": 42.586055176694124,
+            "rel_rms_p_pct": 67.14247201311517,
+            "max_abs_dM": 2.6162889771401865,
+            "max_rel_dp": 13.208898609988331
           },
           {
-            "snapshot": "flow_001200.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 148.07059326171876,
-            "L_cell_over_De": 1.0291384527483889,
-            "mach_disk_s_mm": [
-              1074.226806640625,
-              1207.73193359375,
-              1269.0721435546875,
-              1587.2628173828125
-            ]
+            "from": 1600,
+            "to": 1700,
+            "rel_rms_M_pct": 38.26098256754932,
+            "rel_rms_p_pct": 67.48567038782801,
+            "max_abs_dM": 2.157866149876758,
+            "max_rel_dp": 13.144384563692112
           },
           {
-            "snapshot": "flow_001400.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 153.84376220703126,
-            "L_cell_over_De": 1.0692638417601854,
-            "mach_disk_s_mm": [
-              951.54638671875,
-              1153.608154296875,
-              1373.7113037109375
-            ]
+            "from": 1700,
+            "to": 1800,
+            "rel_rms_M_pct": 37.05763623803011,
+            "rel_rms_p_pct": 53.597544788478764,
+            "max_abs_dM": 3.4244239101552396,
+            "max_rel_dp": 5.532804915797543
           },
           {
-            "snapshot": "flow_001600.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 143.74068603515624,
-            "L_cell_over_De": 0.9990441988825157,
-            "mach_disk_s_mm": [
-              962.37109375,
-              1532.1361083984375
-            ]
+            "from": 1800,
+            "to": 1900,
+            "rel_rms_M_pct": 35.02287016369935,
+            "rel_rms_p_pct": 37.32029549558668,
+            "max_abs_dM": 3.1430437713061865,
+            "max_rel_dp": 4.385723769191842
           },
           {
-            "snapshot": "flow_001800.vtu",
-            "n_pressure_peaks": 7,
-            "L_cell_mean_mm": 162.50355224609376,
-            "L_cell_over_De": 1.129452179806311,
-            "mach_disk_s_mm": [
-              919.0721435546875,
-              1106.7010498046875,
-              1146.3917236328125
-            ]
+            "from": 1900,
+            "to": 2000,
+            "rel_rms_M_pct": 38.423864918481875,
+            "rel_rms_p_pct": 50.45300967475122,
+            "max_abs_dM": 3.0354420401230096,
+            "max_rel_dp": 9.286817346513821
           },
           {
-            "snapshot": "flow_001999.vtu",
-            "n_pressure_peaks": 8,
-            "L_cell_mean_mm": 144.46234130859375,
-            "L_cell_over_De": 1.004059936141098,
-            "mach_disk_s_mm": [
-              937.1134033203125,
-              955.1546630859375,
-              1269.0721435546875,
-              1532.1361083984375
-            ]
+            "from": 2000,
+            "to": 2100,
+            "rel_rms_M_pct": 32.98017647934875,
+            "rel_rms_p_pct": 36.252221933584,
+            "max_abs_dM": 2.7162848701437667,
+            "max_rel_dp": 4.420515315821074
+          },
+          {
+            "from": 2100,
+            "to": 2200,
+            "rel_rms_M_pct": 37.39999387338455,
+            "rel_rms_p_pct": 57.972035627034245,
+            "max_abs_dM": 3.456762058884976,
+            "max_rel_dp": 6.727521028896193
+          },
+          {
+            "from": 2200,
+            "to": 2300,
+            "rel_rms_M_pct": 37.248222839597304,
+            "rel_rms_p_pct": 55.64151430978309,
+            "max_abs_dM": 2.8069440054431007,
+            "max_rel_dp": 11.082916476438122
+          },
+          {
+            "from": 2300,
+            "to": 2400,
+            "rel_rms_M_pct": 35.959305862594846,
+            "rel_rms_p_pct": 61.32477653815003,
+            "max_abs_dM": 3.2315682306772477,
+            "max_rel_dp": 9.846960481478565
+          },
+          {
+            "from": 2400,
+            "to": 2499,
+            "rel_rms_M_pct": 35.257401672757176,
+            "rel_rms_p_pct": 62.52895861016377,
+            "max_abs_dM": 2.184885849842576,
+            "max_rel_dp": 10.37835677209853
           }
-        ]
-      }
+        ],
+        "max_rel_rms_M_pct": 42.586055176694124,
+        "max_rel_rms_p_pct": 67.48567038782801,
+        "max_abs_dM": 3.456762058884976,
+        "max_rel_dp": 13.208898609988331,
+        "ok": false
+      },
+      "gates": {
+        "mass_parity_within_0p5pct": false,
+        "mass_imbalance_below_0p25pct": false,
+        "centerline_mach_min_ge_0p25": false,
+        "rankine_hugoniot_m2_ge_0p30": false,
+        "centerline_stabilized": false,
+        "final_rms_rho_lt_minus5": false,
+        "ambient_clean_p_dev_lt_2pct": false,
+        "ambient_clean_M_dev_lt_0p05": false,
+        "ambient_clean_T_within_20K": false
+      },
+      "all_gates_pass": false
     }
   },
   "figures": [

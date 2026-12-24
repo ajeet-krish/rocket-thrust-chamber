@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "overexpanded": {
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ]
+    },
+    "sealevel": {
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ]
+    },
+    "highaltitude": {
+      "stages": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "b1"
+      ]
+    }
+  }
+}

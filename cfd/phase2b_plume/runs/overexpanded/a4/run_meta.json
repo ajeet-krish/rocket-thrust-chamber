@@ -1,0 +1,18 @@
+{
+  "case": "overexpanded",
+  "name": "a4",
+  "order": 1,
+  "cfl": 5.0,
+  "iters": 1500,
+  "restart_from": "a3",
+  "returncode": 0,
+  "elapsed_s": 243.9,
+  "last": {
+    "Inner_Iter": "1499",
+    "rms[Rho]": "-1.616376985",
+    "rms[RhoE]": "4.831175035",
+    "Linear_Solver_Iterations": "7",
+    "Avg_Massflow(inlet)": "5.152576058",
+    "Avg_Massflow(outlet)": "-226.3373912"
+  }
+}

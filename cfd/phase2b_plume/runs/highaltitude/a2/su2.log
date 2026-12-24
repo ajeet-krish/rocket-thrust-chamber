@@ -1,0 +1,557 @@
+
+-------------------------------------------------------------------------
+|    ___ _   _ ___                                                      |
+|   / __| | | |_  )   Release 8.4.0 "Harrier"                           |
+|   \__ \ |_| |/ /                                                      |
+|   |___/\___//___|   Suite (Computational Fluid Dynamics Code)         |
+|                                                                       |
+-------------------------------------------------------------------------
+| SU2 Project Website: https://su2code.github.io                        |
+|                                                                       |
+| The SU2 Project is maintained by the SU2 Foundation                   |
+| (http://su2foundation.org)                                            |
+-------------------------------------------------------------------------
+| Copyright 2012-2026, SU2 Contributors                                 |
+|                                                                       |
+| SU2 is free software; you can redistribute it and/or                  |
+| modify it under the terms of the GNU Lesser General Public            |
+| License as published by the Free Software Foundation; either          |
+| version 2.1 of the License, or (at your option) any later version.    |
+|                                                                       |
+| SU2 is distributed in the hope that it will be useful,                |
+| but WITHOUT ANY WARRANTY; without even the implied warranty of        |
+| MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU      |
+| Lesser General Public License for more details.                       |
+|                                                                       |
+| You should have received a copy of the GNU Lesser General Public      |
+| License along with SU2. If not, see <http://www.gnu.org/licenses/>.   |
+-------------------------------------------------------------------------
+
+Parsing config file for zone 0
+
+----------------- Physical Case Definition ( Zone 0 ) -------------------
+Compressible Euler equations.
+Mach number: 0.08.
+Angle of attack (AoA): 0 deg, and angle of sideslip (AoS): 0 deg.
+Reading and writing binary SU2 native restart files.
+Read flow solution from: restart.dat.
+Dimensional simulation.
+The reference area is 1 m^2.
+The semi-span will be computed using the max y(3D) value.
+The reference length is 1 m.
+Surface(s) to be analyzed in detail: inlet, outlet.
+Input mesh file name: /Users/ajeet/Projects/CAD/rocket-thrust-chamber/cfd/phase2b_plume/tca_plume2.su2
+
+--------------- Space Numerical Integration ( Zone 0 ) ------------------
+Roe (with entropy fix = 0.001) solver for the flow inviscid terms.
+Standard Roe without low-dissipation function.
+First order integration in space.
+Gradient for upwind reconstruction: inverse-distance weighted Least-Squares.
+Gradient for viscous and source terms: inverse-distance weighted Least-Squares.
+
+--------------- Time Numerical Integration  ( Zone 0 ) ------------------
+Local time stepping (steady state simulation).
+Euler implicit method for the flow equations.
+FGMRES is used for solving the linear system.
+Using a ILU(0) preconditioning.
+Convergence criteria of the linear solver: 1e-06.
+Max number of linear iterations: 30.
+No CFL adaptation.
+Courant-Friedrichs-Lewy number:        1
+
+------------------ Convergence Criteria  ( Zone 0 ) ---------------------
+Maximum number of solver subiterations: 300.
+Begin convergence monitoring at iteration 100.
+Residual minimum value: 1e-10.
+Cauchy series min. value: 1e-10.
+Number of Cauchy elements: 100.
+Begin windowed time average at iteration 0.
+
+-------------------- Output Information ( Zone 0 ) ----------------------
+File writing frequency: 
++------------------------------------+
+|                     File| Frequency|
++------------------------------------+
+|                  RESTART|    100000|
+|            RESTART_ASCII|    100000|
+|                 PARAVIEW|       100|
++------------------------------------+
+Writing the convergence history file every 1 inner iterations.
+Writing the screen convergence history every 1 inner iterations.
+The tabular file format is CSV (.csv).
+Convergence history file name: history.
+Forces breakdown file name: forces_breakdown.dat.
+Surface file name: surface.
+Volume file name: flow.
+Restart file name: restart.
+
+------------- Config File Boundary Information ( Zone 0 ) ---------------
++-----------------------------------------------------------------------+
+|                        Marker Type|                        Marker Name|
++-----------------------------------------------------------------------+
+|                         Euler wall|                        wall_nozzle|
+|                                   |                           wall_lip|
++-----------------------------------------------------------------------+
+|                          Far-field|                           farfield|
++-----------------------------------------------------------------------+
+|                     Symmetry plane|                           symmetry|
++-----------------------------------------------------------------------+
+|                     Inlet boundary|                              inlet|
+|                                   |                           lip_base|
++-----------------------------------------------------------------------+
+|                    Outlet boundary|                             outlet|
++-----------------------------------------------------------------------+
+
+-------------------- Output Preprocessing ( Zone 0 ) --------------------
+Screen output fields: INNER_ITER, RMS_DENSITY, AVG_CFL
+History output group(s): ITER, RMS_RES, LINSOL, CFL_NUMBER, FLOW_COEFF_SURF
+Convergence field(s): RMS_DENSITY
+Warning: No (valid) fields chosen for time convergence monitoring. Time convergence monitoring inactive.
+Volume output fields: COORDINATES, SOLUTION, PRIMITIVE
+
+------------------- Geometry Preprocessing ( Zone 0 ) -------------------
+Two dimensional problem.
+85372 grid points.
+84411 volume elements.
+7 surface markers.
+29 boundary elements in index 0 (Marker = inlet).
+240 boundary elements in index 1 (Marker = wall_nozzle).
+807 boundary elements in index 2 (Marker = symmetry).
+20 boundary elements in index 3 (Marker = wall_lip).
+2 boundary elements in index 4 (Marker = lip_base).
+689 boundary elements in index 5 (Marker = farfield).
+133 boundary elements in index 6 (Marker = outlet).
+84411 quadrilaterals.
+Setting point connectivity.
+Renumbering points (Reverse Cuthill McKee Ordering).
+Recomputing point connectivity.
+Setting element connectivity.
+Checking the numerical grid orientation.
+All volume elements are correctly oriented.
+There has been a re-orientation of 960 LINE surface elements.
+Identifying edges and vertices.
+Setting the control volume structure.
+Area of the computational grid: 1.74717.
+Searching for the closest normal neighbors to the surfaces.
+Storing a mapping from global to local point index.
+Compute the surface curvature.
+Max K: 867.537. Mean K: 4.73526. Standard deviation K: 53.7662.
+Checking for periodicity.
+Computing mesh quality statistics for the dual control volumes.
++--------------------------------------------------------------+
+|           Mesh Quality Metric|        Minimum|        Maximum|
++--------------------------------------------------------------+
+|    Orthogonality Angle (deg.)|        55.2967|             90|
+|     CV Face Area Aspect Ratio|        1.00029|        55.3958|
+|           CV Sub-Volume Ratio|              1|        1.59105|
++--------------------------------------------------------------+
+Finding max control volume width.
+Wetted area = 0 m^2.
+Area projection in the x-plane = 0 m, y-plane = 0 m.
+Max. coordinate in the x-direction = -1e+10 m, y-direction = -1e+10 m.
+Min. coordinate in the x-direction = 1e+10 m, y-direction = 1e+10 m.
+Computing wall distances.
+
+-------------------- Solver Preprocessing ( Zone 0 ) --------------------
+Inviscid flow: Computing density based on free-stream
+temperature and pressure using the ideal gas law.
+Force coefficients computed using free-stream values.
+
+-- Models:
++------------------------------------------------------------------------------+
+|          Viscosity Model|        Conductivity Model|              Fluid Model|
++------------------------------------------------------------------------------+
+|                        -|                         -|                IDEAL_GAS|
++------------------------------------------------------------------------------+
+-- Fluid properties:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|          Gas Constant|           356|             1|  N.m/kg.K|           356|
+|      Spec. Heat Ratio|             -|             -|         -|          1.14|
++------------------------------------------------------------------------------+
+-- Initial and free-stream conditions:
++------------------------------------------------------------------------------+
+|                  Name|    Dim. value|    Ref. value|      Unit|Non-dim. value|
++------------------------------------------------------------------------------+
+|       Static Pressure|         30000|             1|        Pa|         30000|
+|               Density|      0.280899|             1|    kg/m^3|      0.280899|
+|           Temperature|           300|             1|         K|           300|
+|          Total Energy|        763247|             1|   m^2/s^2|        763247|
+|            Velocity-X|       27.9144|             1|       m/s|       27.9144|
+|            Velocity-Y|             0|             1|       m/s|             0|
+|    Velocity Magnitude|       27.9144|             1|       m/s|       27.9144|
++------------------------------------------------------------------------------+
+|           Mach Number|             -|             -|         -|          0.08|
++------------------------------------------------------------------------------+
+Initialize Jacobian structure (Euler). MG level: 0.
+
+------------------- Numerics Preprocessing ( Zone 0 ) -------------------
+
+----------------- Integration Preprocessing ( Zone 0 ) ------------------
+
+------------------- Iteration Preprocessing ( Zone 0 ) ------------------
+Euler/Navier-Stokes/RANS fluid iteration.
+
+------------------------------ Begin Solver -----------------------------
+
+Simulation Run using the Single-zone Driver
+WARNING: SU2 was not compiled for an AVX-capable architecture. Performance could be better,
+         see https://su2code.github.io/docs_v7/Build-SU2-Linux-MacOS/#compiler-optimizations
++--------------------------------------+
+|  Inner_Iter|    rms[Rho]|     Avg CFL|
++--------------------------------------+
+|           0|   -1.614305|  1.0000e+00|
+|           1|   -1.614524|  1.0000e+00|
+|           2|   -1.614745|  1.0000e+00|
+|           3|   -1.614971|  1.0000e+00|
+|           4|   -1.615201|  1.0000e+00|
+|           5|   -1.615436|  1.0000e+00|
+|           6|   -1.615675|  1.0000e+00|
+|           7|   -1.615920|  1.0000e+00|
+|           8|   -1.616170|  1.0000e+00|
+|           9|   -1.616426|  1.0000e+00|
+|          10|   -1.616687|  1.0000e+00|
+|          11|   -1.616954|  1.0000e+00|
+|          12|   -1.617227|  1.0000e+00|
+|          13|   -1.617506|  1.0000e+00|
+|          14|   -1.617790|  1.0000e+00|
+|          15|   -1.618079|  1.0000e+00|
+|          16|   -1.618374|  1.0000e+00|
+|          17|   -1.618675|  1.0000e+00|
+|          18|   -1.618981|  1.0000e+00|
+|          19|   -1.619292|  1.0000e+00|
+|          20|   -1.619610|  1.0000e+00|
+|          21|   -1.619933|  1.0000e+00|
+|          22|   -1.620261|  1.0000e+00|
+|          23|   -1.620595|  1.0000e+00|
+|          24|   -1.620935|  1.0000e+00|
+|          25|   -1.621280|  1.0000e+00|
+|          26|   -1.621630|  1.0000e+00|
+|          27|   -1.621985|  1.0000e+00|
+|          28|   -1.622346|  1.0000e+00|
+|          29|   -1.622712|  1.0000e+00|
+|          30|   -1.623084|  1.0000e+00|
+|          31|   -1.623461|  1.0000e+00|
+|          32|   -1.623843|  1.0000e+00|
+|          33|   -1.624230|  1.0000e+00|
+|          34|   -1.624624|  1.0000e+00|
+|          35|   -1.625022|  1.0000e+00|
+|          36|   -1.625425|  1.0000e+00|
+|          37|   -1.625834|  1.0000e+00|
+|          38|   -1.626248|  1.0000e+00|
+|          39|   -1.626667|  1.0000e+00|
+|          40|   -1.627091|  1.0000e+00|
+|          41|   -1.627521|  1.0000e+00|
+|          42|   -1.627956|  1.0000e+00|
+|          43|   -1.628396|  1.0000e+00|
+|          44|   -1.628841|  1.0000e+00|
+|          45|   -1.629292|  1.0000e+00|
+|          46|   -1.629748|  1.0000e+00|
+|          47|   -1.630209|  1.0000e+00|
+|          48|   -1.630675|  1.0000e+00|
+|          49|   -1.631146|  1.0000e+00|
+|          50|   -1.631622|  1.0000e+00|
+|          51|   -1.632104|  1.0000e+00|
+|          52|   -1.632590|  1.0000e+00|
+|          53|   -1.633082|  1.0000e+00|
+|          54|   -1.633578|  1.0000e+00|
+|          55|   -1.634080|  1.0000e+00|
+|          56|   -1.634586|  1.0000e+00|
+|          57|   -1.635098|  1.0000e+00|
+|          58|   -1.635614|  1.0000e+00|
+|          59|   -1.636135|  1.0000e+00|
+|          60|   -1.636660|  1.0000e+00|
+|          61|   -1.637191|  1.0000e+00|
+|          62|   -1.637726|  1.0000e+00|
+|          63|   -1.638265|  1.0000e+00|
+|          64|   -1.638809|  1.0000e+00|
+|          65|   -1.639358|  1.0000e+00|
+|          66|   -1.639911|  1.0000e+00|
+|          67|   -1.640468|  1.0000e+00|
+|          68|   -1.641030|  1.0000e+00|
+|          69|   -1.641595|  1.0000e+00|
+|          70|   -1.642165|  1.0000e+00|
+|          71|   -1.642739|  1.0000e+00|
+|          72|   -1.643317|  1.0000e+00|
+|          73|   -1.643898|  1.0000e+00|
+|          74|   -1.644484|  1.0000e+00|
+|          75|   -1.645073|  1.0000e+00|
+|          76|   -1.645666|  1.0000e+00|
+|          77|   -1.646262|  1.0000e+00|
+|          78|   -1.646862|  1.0000e+00|
+|          79|   -1.647465|  1.0000e+00|
+|          80|   -1.648071|  1.0000e+00|
+|          81|   -1.648681|  1.0000e+00|
+|          82|   -1.649293|  1.0000e+00|
+|          83|   -1.649909|  1.0000e+00|
+|          84|   -1.650527|  1.0000e+00|
+|          85|   -1.651149|  1.0000e+00|
+|          86|   -1.651773|  1.0000e+00|
+|          87|   -1.652399|  1.0000e+00|
+|          88|   -1.653029|  1.0000e+00|
+|          89|   -1.653660|  1.0000e+00|
+|          90|   -1.654295|  1.0000e+00|
+|          91|   -1.654931|  1.0000e+00|
+|          92|   -1.655570|  1.0000e+00|
+|          93|   -1.656210|  1.0000e+00|
+|          94|   -1.656853|  1.0000e+00|
+|          95|   -1.657498|  1.0000e+00|
+|          96|   -1.658144|  1.0000e+00|
+|          97|   -1.658792|  1.0000e+00|
+|          98|   -1.659442|  1.0000e+00|
+|          99|   -1.660094|  1.0000e+00|
+|         100|   -1.660747|  1.0000e+00|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|Paraview                           |flow.vtu                           |
+|Paraview + iter                    |flow_000100.vtu                    |
++-----------------------------------------------------------------------+
++--------------------------------------+
+|  Inner_Iter|    rms[Rho]|     Avg CFL|
++--------------------------------------+
+|         101|   -1.661401|  1.0000e+00|
+|         102|   -1.662057|  1.0000e+00|
+|         103|   -1.662714|  1.0000e+00|
+|         104|   -1.663373|  1.0000e+00|
+|         105|   -1.664032|  1.0000e+00|
+|         106|   -1.664693|  1.0000e+00|
+|         107|   -1.665355|  1.0000e+00|
+|         108|   -1.666017|  1.0000e+00|
+|         109|   -1.666681|  1.0000e+00|
+|         110|   -1.667345|  1.0000e+00|
+|         111|   -1.668010|  1.0000e+00|
+|         112|   -1.668676|  1.0000e+00|
+|         113|   -1.669342|  1.0000e+00|
+|         114|   -1.670009|  1.0000e+00|
+|         115|   -1.670677|  1.0000e+00|
+|         116|   -1.671345|  1.0000e+00|
+|         117|   -1.672013|  1.0000e+00|
+|         118|   -1.672682|  1.0000e+00|
+|         119|   -1.673351|  1.0000e+00|
+|         120|   -1.674021|  1.0000e+00|
+|         121|   -1.674691|  1.0000e+00|
+|         122|   -1.675361|  1.0000e+00|
+|         123|   -1.676031|  1.0000e+00|
+|         124|   -1.676701|  1.0000e+00|
+|         125|   -1.677371|  1.0000e+00|
+|         126|   -1.678042|  1.0000e+00|
+|         127|   -1.678712|  1.0000e+00|
+|         128|   -1.679383|  1.0000e+00|
+|         129|   -1.680053|  1.0000e+00|
+|         130|   -1.680723|  1.0000e+00|
+|         131|   -1.681393|  1.0000e+00|
+|         132|   -1.682063|  1.0000e+00|
+|         133|   -1.682733|  1.0000e+00|
+|         134|   -1.683402|  1.0000e+00|
+|         135|   -1.684071|  1.0000e+00|
+|         136|   -1.684740|  1.0000e+00|
+|         137|   -1.685409|  1.0000e+00|
+|         138|   -1.686077|  1.0000e+00|
+|         139|   -1.686745|  1.0000e+00|
+|         140|   -1.687413|  1.0000e+00|
+|         141|   -1.688080|  1.0000e+00|
+|         142|   -1.688747|  1.0000e+00|
+|         143|   -1.689413|  1.0000e+00|
+|         144|   -1.690079|  1.0000e+00|
+|         145|   -1.690744|  1.0000e+00|
+|         146|   -1.691409|  1.0000e+00|
+|         147|   -1.692073|  1.0000e+00|
+|         148|   -1.692737|  1.0000e+00|
+|         149|   -1.693400|  1.0000e+00|
+|         150|   -1.694062|  1.0000e+00|
+|         151|   -1.694724|  1.0000e+00|
+|         152|   -1.695385|  1.0000e+00|
+|         153|   -1.696045|  1.0000e+00|
+|         154|   -1.696705|  1.0000e+00|
+|         155|   -1.697364|  1.0000e+00|
+|         156|   -1.698022|  1.0000e+00|
+|         157|   -1.698680|  1.0000e+00|
+|         158|   -1.699336|  1.0000e+00|
+|         159|   -1.699992|  1.0000e+00|
+|         160|   -1.700647|  1.0000e+00|
+|         161|   -1.701302|  1.0000e+00|
+|         162|   -1.701955|  1.0000e+00|
+|         163|   -1.702607|  1.0000e+00|
+|         164|   -1.703259|  1.0000e+00|
+|         165|   -1.703909|  1.0000e+00|
+|         166|   -1.704559|  1.0000e+00|
+|         167|   -1.705207|  1.0000e+00|
+|         168|   -1.705855|  1.0000e+00|
+|         169|   -1.706501|  1.0000e+00|
+|         170|   -1.707147|  1.0000e+00|
+|         171|   -1.707791|  1.0000e+00|
+|         172|   -1.708435|  1.0000e+00|
+|         173|   -1.709077|  1.0000e+00|
+|         174|   -1.709718|  1.0000e+00|
+|         175|   -1.710357|  1.0000e+00|
+|         176|   -1.710996|  1.0000e+00|
+|         177|   -1.711633|  1.0000e+00|
+|         178|   -1.712269|  1.0000e+00|
+|         179|   -1.712904|  1.0000e+00|
+|         180|   -1.713537|  1.0000e+00|
+|         181|   -1.714169|  1.0000e+00|
+|         182|   -1.714800|  1.0000e+00|
+|         183|   -1.715430|  1.0000e+00|
+|         184|   -1.716057|  1.0000e+00|
+|         185|   -1.716684|  1.0000e+00|
+|         186|   -1.717309|  1.0000e+00|
+|         187|   -1.717932|  1.0000e+00|
+|         188|   -1.718555|  1.0000e+00|
+|         189|   -1.719175|  1.0000e+00|
+|         190|   -1.719794|  1.0000e+00|
+|         191|   -1.720411|  1.0000e+00|
+|         192|   -1.721027|  1.0000e+00|
+|         193|   -1.721641|  1.0000e+00|
+|         194|   -1.722254|  1.0000e+00|
+|         195|   -1.722865|  1.0000e+00|
+|         196|   -1.723474|  1.0000e+00|
+|         197|   -1.724081|  1.0000e+00|
+|         198|   -1.724687|  1.0000e+00|
+|         199|   -1.725291|  1.0000e+00|
+|         200|   -1.725893|  1.0000e+00|
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|Paraview                           |flow.vtu                           |
+|Paraview + iter                    |flow_000200.vtu                    |
++-----------------------------------------------------------------------+
++--------------------------------------+
+|  Inner_Iter|    rms[Rho]|     Avg CFL|
++--------------------------------------+
+|         201|   -1.726494|  1.0000e+00|
+|         202|   -1.727092|  1.0000e+00|
+|         203|   -1.727689|  1.0000e+00|
+|         204|   -1.728284|  1.0000e+00|
+|         205|   -1.728877|  1.0000e+00|
+|         206|   -1.729469|  1.0000e+00|
+|         207|   -1.730058|  1.0000e+00|
+|         208|   -1.730646|  1.0000e+00|
+|         209|   -1.731231|  1.0000e+00|
+|         210|   -1.731815|  1.0000e+00|
+|         211|   -1.732397|  1.0000e+00|
+|         212|   -1.732977|  1.0000e+00|
+|         213|   -1.733555|  1.0000e+00|
+|         214|   -1.734131|  1.0000e+00|
+|         215|   -1.734705|  1.0000e+00|
+|         216|   -1.735277|  1.0000e+00|
+|         217|   -1.735847|  1.0000e+00|
+|         218|   -1.736415|  1.0000e+00|
+|         219|   -1.736982|  1.0000e+00|
+|         220|   -1.737546|  1.0000e+00|
+|         221|   -1.738108|  1.0000e+00|
+|         222|   -1.738668|  1.0000e+00|
+|         223|   -1.739226|  1.0000e+00|
+|         224|   -1.739782|  1.0000e+00|
+|         225|   -1.740336|  1.0000e+00|
+|         226|   -1.740888|  1.0000e+00|
+|         227|   -1.741438|  1.0000e+00|
+|         228|   -1.741985|  1.0000e+00|
+|         229|   -1.742531|  1.0000e+00|
+|         230|   -1.743075|  1.0000e+00|
+|         231|   -1.743617|  1.0000e+00|
+|         232|   -1.744156|  1.0000e+00|
+|         233|   -1.744694|  1.0000e+00|
+|         234|   -1.745229|  1.0000e+00|
+|         235|   -1.745762|  1.0000e+00|
+|         236|   -1.746294|  1.0000e+00|
+|         237|   -1.746823|  1.0000e+00|
+|         238|   -1.747350|  1.0000e+00|
+|         239|   -1.747875|  1.0000e+00|
+|         240|   -1.748397|  1.0000e+00|
+|         241|   -1.748918|  1.0000e+00|
+|         242|   -1.749437|  1.0000e+00|
+|         243|   -1.749953|  1.0000e+00|
+|         244|   -1.750468|  1.0000e+00|
+|         245|   -1.750980|  1.0000e+00|
+|         246|   -1.751490|  1.0000e+00|
+|         247|   -1.751998|  1.0000e+00|
+|         248|   -1.752504|  1.0000e+00|
+|         249|   -1.753008|  1.0000e+00|
+|         250|   -1.753510|  1.0000e+00|
+|         251|   -1.754009|  1.0000e+00|
+|         252|   -1.754507|  1.0000e+00|
+|         253|   -1.755002|  1.0000e+00|
+|         254|   -1.755495|  1.0000e+00|
+|         255|   -1.755987|  1.0000e+00|
+|         256|   -1.756475|  1.0000e+00|
+|         257|   -1.756962|  1.0000e+00|
+|         258|   -1.757447|  1.0000e+00|
+|         259|   -1.757929|  1.0000e+00|
+|         260|   -1.758410|  1.0000e+00|
+|         261|   -1.758888|  1.0000e+00|
+|         262|   -1.759364|  1.0000e+00|
+|         263|   -1.759838|  1.0000e+00|
+|         264|   -1.760310|  1.0000e+00|
+|         265|   -1.760780|  1.0000e+00|
+|         266|   -1.761247|  1.0000e+00|
+|         267|   -1.761713|  1.0000e+00|
+|         268|   -1.762176|  1.0000e+00|
+|         269|   -1.762637|  1.0000e+00|
+|         270|   -1.763096|  1.0000e+00|
+|         271|   -1.763553|  1.0000e+00|
+|         272|   -1.764008|  1.0000e+00|
+|         273|   -1.764460|  1.0000e+00|
+|         274|   -1.764911|  1.0000e+00|
+|         275|   -1.765359|  1.0000e+00|
+|         276|   -1.765805|  1.0000e+00|
+|         277|   -1.766249|  1.0000e+00|
+|         278|   -1.766691|  1.0000e+00|
+|         279|   -1.767130|  1.0000e+00|
+|         280|   -1.767568|  1.0000e+00|
+|         281|   -1.768004|  1.0000e+00|
+|         282|   -1.768437|  1.0000e+00|
+|         283|   -1.768868|  1.0000e+00|
+|         284|   -1.769297|  1.0000e+00|
+|         285|   -1.769724|  1.0000e+00|
+|         286|   -1.770149|  1.0000e+00|
+|         287|   -1.770572|  1.0000e+00|
+|         288|   -1.770992|  1.0000e+00|
+|         289|   -1.771410|  1.0000e+00|
+|         290|   -1.771827|  1.0000e+00|
+|         291|   -1.772241|  1.0000e+00|
+|         292|   -1.772653|  1.0000e+00|
+|         293|   -1.773063|  1.0000e+00|
+|         294|   -1.773471|  1.0000e+00|
+|         295|   -1.773877|  1.0000e+00|
+|         296|   -1.774281|  1.0000e+00|
+|         297|   -1.774683|  1.0000e+00|
+|         298|   -1.775083|  1.0000e+00|
+|         299|   -1.775480|  1.0000e+00|
+
+----------------------------- Solver Exit -------------------------------
+
+Maximum number of iterations reached (ITER = 300) before convergence.
++-----------------------------------------------------------------------+
+|      Convergence Field     |     Value    |   Criterion  |  Converged |
++-----------------------------------------------------------------------+
+|                    rms[Rho]|      -1.77548|         < -10|          No|
++-----------------------------------------------------------------------+
+-------------------------------------------------------------------------
++-----------------------------------------------------------------------+
+|        File Writing Summary       |              Filename             |
++-----------------------------------------------------------------------+
+|SU2 binary restart                 |restart.dat                        |
+|SU2 ASCII restart                  |restart.csv                        |
+|Paraview                           |flow.vtu                           |
+|Paraview + iter                    |flow_000299.vtu                    |
++-----------------------------------------------------------------------+
+
+--------------------------- Finalizing Solver ---------------------------
+Deleted CNumerics container.
+Deleted CIntegration container.
+Deleted CSolver container.
+Deleted CIteration container.
+Deleted CInterface container.
+Deleted CGeometry container.
+Deleted CFreeFormDefBox class.
+Deleted CSurfaceMovement class.
+Deleted CVolumetricMovement class.
+Deleted CConfig container.
+Deleted nInst container.
+Deleted COutput class.
+-------------------------------------------------------------------------
+
+------------------------- Exit Success (SU2_CFD) ------------------------
+

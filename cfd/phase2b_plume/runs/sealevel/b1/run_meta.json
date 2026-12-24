@@ -1,0 +1,19 @@
+{
+  "case": "sealevel",
+  "name": "b1",
+  "order": 2,
+  "cfl": 1.5,
+  "iters": 2500,
+  "restart_from": "a4",
+  "outlet_far": false,
+  "returncode": 0,
+  "elapsed_s": 307.7,
+  "last": {
+    "Inner_Iter": "2499",
+    "rms[Rho]": "-1.561661372",
+    "rms[RhoE]": "4.908028742",
+    "Linear_Solver_Iterations": "4",
+    "Avg_Massflow(inlet)": "5.16502798",
+    "Avg_Massflow(outlet)": "-129.2094214"
+  }
+}

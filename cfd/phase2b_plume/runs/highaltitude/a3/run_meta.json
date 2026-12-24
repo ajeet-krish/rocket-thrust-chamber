@@ -1,0 +1,18 @@
+{
+  "case": "highaltitude",
+  "name": "a3",
+  "order": 1,
+  "cfl": 2.0,
+  "iters": 300,
+  "restart_from": "a2",
+  "returncode": 0,
+  "elapsed_s": 35.4,
+  "last": {
+    "Inner_Iter": "299",
+    "rms[Rho]": "-1.937215782",
+    "rms[RhoE]": "4.15552024",
+    "Linear_Solver_Iterations": "4",
+    "Avg_Massflow(inlet)": "5.062699449",
+    "Avg_Massflow(outlet)": "-15.76558083"
+  }
+}
