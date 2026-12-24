@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Phase 2B rev 3 axisymmetric RANS annular-plume mesh: locked nozzle + long ambient domain.
+"""Phase 2B Tuning Test 1 mesh: compact axisymmetric plume mesh (sea-level case).
 
 Three conformal structured quad blocks in one SU2 mesh:
-  A  internal Rev A.1 nozzle, s = 0 to 488.106 mm, r = 0 to r_inner(s), 240 x 56
-     with uniform radial eta (no wall clustering)
-  B  external upstream, s = 445 to 488.106 mm, r = r_lip(s) to 1000 mm
-  C  plume and ambient buffer, s = 488.106 to 3600 mm, r = 0 to 1000 mm
+  A  nozzle stub, s = 280.0 to 488.106 mm, r = 0 to r_inner(s): 80 x 56 uniform eta
+     (33 mm straight barrel approach + locked Rev A.1 convergent, throat and bell)
+  B  external upstream, s = 445.0 to 488.106 mm, r = r_lip(s) to 1500 mm: 20 x 98
+  C  plume and sponge buffer, s = 488.106 to 3600 mm, r = 0 to 1500 mm: 468 x 154
 
-Lip: the outer exterior tapers smoothly from 5.0 mm at s = 445 mm to a 1.0 mm
-trailing-edge lip at s = 488.106 mm; the exterior wall and the 1.0 mm tip are
-no-slip adiabatic walls, the internal nozzle wall is a slip wall.
-
-Radial spacing inside the exit radius is the 56-cell uniform value (1.285 mm),
-continues with a single 1.0 mm lip-tip cell and then ~1.99 mm to r = 240 mm
-before the buffer stretch to r = 1000 mm.  Axial spacing is 1.50 mm from the
-exit to s = 1750 mm and then stretched to s = 3600 mm.  Core axial/radial
-aspect ratio stays at or below ~1.17.
+Boat-tail lip: the outer nozzle exterior tapers smoothly from 5.0 mm at s = 445 mm
+to a 0.0 mm knife-edge trailing edge at s = 488.106 mm (no flat base).
+Plume core spacing: axial 3.0 mm (s = 488.11 to 1750 mm), radial 1.285 mm inside
+r_exit (conformal 56-cell nozzle exit distribution) and 3.0 mm from r_exit to
+240 mm.  Buffer stretching (growth 1.09) from s = 1750 to 3600 mm and r = 240 to
+1500 mm.
 """
 
 from __future__ import annotations
@@ -31,7 +28,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "cfd"))
 from tca import design as D  # noqa: E402
-import axisym_mesh as A  # noqa: E402
 
 OUT_DIR = ROOT / "cfd" / "phase2b_plume"
 MESH_PATH = OUT_DIR / "tca_plume2.su2"
@@ -42,21 +38,22 @@ GEOM = D.build_geometry(D.solve_sea_level_expansion()["epsilon"])
 X0 = GEOM.x_start
 L_EXIT = GEOM.l_total_gas_m * 1e3
 R_EXIT = GEOM.r_inner(GEOM.l_div - 1e-12) * 1e3
+S_THROAT = (0.0 - X0) * 1e3
+S_INLET = 280.0
 S_LIP = 445.0
 LIP_T0 = 5.0
-LIP_T1 = 1.0
+LIP_T1 = 0.0
 S_END = 3600.0
-R_END = 1000.0
+R_END = 1500.0
 S_STRETCH = 1750.0
 R_STRETCH = 240.0
-H_AX = 1.50
+H_AX = 3.0
+H_RAD_CORE = 3.0
 N_A = 56
-N_LIP = 1
-NX_A = 240
+NX_A = 80
 NX_B = 20
 N_RAD_BUF = 42
-N_AXI_BUF = 52
-H_RAD_CORE = 2.0
+N_AXI_BUF = 47
 
 
 def r_inner_mm(s_mm: float) -> float:
@@ -73,6 +70,23 @@ def lip_thickness_mm(s_mm: float) -> float:
 
 def r_lip_mm(s_mm: float) -> float:
     return r_inner_mm(s_mm) + lip_thickness_mm(s_mm)
+
+
+def axial_nodes_a(nx: int) -> np.ndarray:
+    """Axial nodes of the nozzle stub, clustered at the throat and the exit."""
+    s = np.linspace(S_INLET, L_EXIT, 4000)
+    dens = (
+        1.0
+        + 3.0 * np.exp(-0.5 * ((s - S_THROAT) / 10.0) ** 2)
+        + 0.8 * np.exp(-0.5 * ((s - L_EXIT) / 10.0) ** 2)
+    )
+    cdf = np.concatenate([[0.0], np.cumsum(0.5 * (dens[1:] + dens[:-1]) * np.diff(s))])
+    cdf /= cdf[-1]
+    targets = np.linspace(0.0, 1.0, nx + 1)
+    xs = np.interp(targets, cdf, s)
+    xs[0] = S_INLET
+    xs[-1] = L_EXIT
+    return xs
 
 
 def geom_segment(x0: float, x1: float, h0: float, n: int) -> tuple[np.ndarray, float]:
@@ -103,26 +117,22 @@ def axial_block_c() -> tuple[np.ndarray, dict]:
 def radial_nodes() -> tuple[np.ndarray, dict]:
     h_exit = R_EXIT / N_A
     r_a = np.linspace(0.0, R_EXIT, N_A + 1)
-    r_tip = R_EXIT + LIP_T1
-    r_over = R_EXIT + LIP_T0
-    n_mid = int(round((R_STRETCH - r_tip) / H_RAD_CORE))
-    h_mid = (R_STRETCH - r_tip) / n_mid
-    mid = r_tip + h_mid * np.arange(n_mid + 1)
+    n_mid = int(round((R_STRETCH - R_EXIT) / H_RAD_CORE))
+    h_mid = (R_STRETCH - R_EXIT) / n_mid
+    mid = R_EXIT + h_mid * np.arange(n_mid + 1)
     seg, ratio = geom_segment(R_STRETCH, R_END, h_mid, N_RAD_BUF)
     outer = np.concatenate([mid, seg[1:]])
-    r_c = np.concatenate([r_a, outer])
+    r_c = np.concatenate([r_a, outer[1:]])
     info = {
         "h_exit_mm": float(h_exit),
         "n_cells_0_to_exit": N_A,
-        "n_cells_lip_tip": N_LIP,
-        "lip_tip_mm": LIP_T1,
-        "spacing_tip_to_240_mm": float(h_mid),
-        "n_cells_tip_to_240": n_mid,
-        "n_cells_240_to_1000": N_RAD_BUF,
-        "growth_240_to_1000": ratio,
+        "spacing_exit_to_240_mm": float(h_mid),
+        "n_cells_exit_to_240": n_mid,
+        "n_cells_240_to_1500": N_RAD_BUF,
+        "growth_240_to_1500": ratio,
         "last_cell_mm": float(r_c[-1] - r_c[-2]),
         "r_lip_at_445_mm": float(r_lip_mm(S_LIP)),
-        "r_lip_at_exit_mm": float(r_tip),
+        "r_lip_at_exit_mm": float(r_lip_mm(L_EXIT)),
         "lip_taper_start_mm": S_LIP,
         "lip_taper_thickness_start_mm": LIP_T0,
         "lip_tip_thickness_mm": LIP_T1,
@@ -131,15 +141,15 @@ def radial_nodes() -> tuple[np.ndarray, dict]:
 
 
 def build() -> dict:
-    ax_a = A.axial_nodes(NX_A)
+    ax_a = axial_nodes_a(NX_A)
     ax_b = np.linspace(S_LIP, L_EXIT, NX_B + 1)
     ax_c, ax_c_info = axial_block_c()
     r_c, r_info = radial_nodes()
-    outer_nodes = r_c[N_A + N_LIP :]
+    outer_nodes = r_c[N_A:]
     n_out = len(outer_nodes) - 1
     n_c = len(r_c) - 1
     nx_c = len(ax_c) - 1
-    assert abs(ax_a[-1] - L_EXIT) < 1e-9
+    assert abs(ax_a[-1] - L_EXIT) < 1e-9 and abs(ax_a[0] - S_INLET) < 1e-9
 
     coords: list[tuple[float, float]] = []
 
@@ -158,14 +168,20 @@ def build() -> dict:
     for i, s in enumerate(ax_b):
         rlip = r_lip_mm(s)
         for k in range(n_out + 1):
-            r = outer_nodes[k] if i == NX_B else rlip + (R_END - rlip) * eta_out[k]
-            id_b[i, k] = add_node(s, r)
+            if i == NX_B:
+                if k == 0:
+                    # knife-edge trailing edge: share the nozzle exit corner node
+                    id_b[i, k] = id_a[NX_A, N_A]
+                else:
+                    id_b[i, k] = add_node(s, outer_nodes[k])
+            else:
+                id_b[i, k] = add_node(s, rlip + (R_END - rlip) * eta_out[k])
 
     id_c = np.zeros((nx_c + 1, n_c + 1), dtype=int)
     for j in range(N_A + 1):
         id_c[0, j] = id_a[NX_A, j]
     for k in range(n_out + 1):
-        id_c[0, N_A + N_LIP + k] = id_b[NX_B, k]
+        id_c[0, N_A + k] = id_b[NX_B, k]
     for i in range(1, nx_c + 1):
         for j in range(n_c + 1):
             id_c[i, j] = add_node(ax_c[i], r_c[j])
@@ -195,9 +211,7 @@ def build() -> dict:
     markers["symmetry"] = [
         (int(id_a[i, 0]), int(id_a[i + 1, 0])) for i in range(NX_A)
     ] + [(int(id_c[i, 0]), int(id_c[i + 1, 0])) for i in range(nx_c)]
-    markers["wall_lip"] = [
-        (int(id_b[i, 0]), int(id_b[i + 1, 0])) for i in range(NX_B)
-    ] + [(int(id_c[0, j]), int(id_c[0, j + 1])) for j in range(N_A, N_A + N_LIP)]
+    markers["wall_lip"] = [(int(id_b[i, 0]), int(id_b[i + 1, 0])) for i in range(NX_B)]
     markers["inlet_ambient"] = [
         (int(id_b[0, k]), int(id_b[0, k + 1])) for k in range(n_out)
     ]
@@ -258,6 +272,7 @@ def build() -> dict:
     area = np.array(areas)
     aspect_max = 0.0
     aspect_inner = 0.0
+    aspect_outer = 0.0
     for i in range(nx_c):
         if not (L_EXIT <= ax_c[i] and ax_c[i + 1] <= 1650.0):
             continue
@@ -270,22 +285,24 @@ def build() -> dict:
             aspect_max = max(aspect_max, asp)
             if r_c[j + 1] <= R_EXIT + 1e-9:
                 aspect_inner = max(aspect_inner, asp)
+            else:
+                aspect_outer = max(aspect_outer, asp)
     info = {
-        "revision": "rev3 RANS SA",
+        "revision": "tuning test 1 (compact SST mesh)",
         "path": str(MESH_PATH.relative_to(ROOT)),
         "nodes": len(coords),
         "elements": len(elems),
         "blocks": {
-            "A_internal": {"cells": NX_A * N_A, "nx": NX_A, "nr": N_A},
+            "A_nozzle_stub": {"cells": NX_A * N_A, "nx": NX_A, "nr": N_A},
             "B_external_upstream": {"cells": NX_B * n_out, "nx": NX_B, "nr": n_out},
             "C_plume": {"cells": nx_c * n_c, "nx": nx_c, "nr": n_c},
         },
         "markers": {k: len(v) for k, v in markers.items()},
         "min_quad_area_m2": float(area.min()),
         "max_quad_area_m2": float(area.max()),
+        "s_inlet_mm": S_INLET,
         "s_exit_mm": float(L_EXIT),
         "r_exit_mm": float(R_EXIT),
-        "r_lip_exit_mm": float(R_EXIT + LIP_T1),
         "s_lip_start_mm": S_LIP,
         "lip_thickness_start_mm": LIP_T0,
         "lip_thickness_exit_mm": LIP_T1,
@@ -297,12 +314,13 @@ def build() -> dict:
         "plume_core_radial_spacing_mm": [float(dr_core.min()), float(dr_core.max())],
         "plume_core_max_aspect_ratio": float(aspect_max),
         "inner_core_max_aspect_ratio": float(aspect_inner),
-        "radial": r_info,
-        "axial_block_c": ax_c_info,
-        "internal_axial_spacing_mm": [
+        "outer_core_max_aspect_ratio": float(aspect_outer),
+        "stub_axial_spacing_mm": [
             float(np.diff(ax_a).min()),
             float(np.diff(ax_a).max()),
         ],
+        "radial": r_info,
+        "axial_block_c": ax_c_info,
     }
     np.savez(
         BLOCKS_PATH,

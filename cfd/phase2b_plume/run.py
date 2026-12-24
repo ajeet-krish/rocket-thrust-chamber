@@ -34,9 +34,12 @@ def main() -> int:
     ap.add_argument("--outfreq", type=int, default=100)
     ap.add_argument("--restart-from", default="")
     ap.add_argument("--restart-ascii", default="")
-    ap.add_argument("--limiter", type=float, default=0.10)
+    ap.add_argument("--limiter", default="VAN_ALBADA_EDGE")
+    ap.add_argument("--conv-method", default="SLAU2")
+    ap.add_argument("--entropy-fix", type=float, default=None)
     ap.add_argument("--lin-iters", type=int, default=30)
-    ap.add_argument("--cfl-adapt", action="store_true")
+    ap.add_argument("--lin-error", default="1E-4")
+    ap.add_argument("--cfl-red-turb", type=float, default=None)
     args = ap.parse_args()
 
     p_back = C.CASES[args.case]
@@ -61,7 +64,7 @@ def main() -> int:
         shutil.copy2(src, work / "init.csv")
         restart_mode = "ascii"
         solution_filename = "init.csv"
-    cfg = C.rans_cfg(
+    cfg = C.sst_cfg(
         p_back,
         args.iters,
         order=args.order,
@@ -69,9 +72,12 @@ def main() -> int:
         output_freq=args.outfreq,
         restart_mode=restart_mode,
         solution_filename=solution_filename,
-        limiter_coeff=args.limiter,
+        conv_method=args.conv_method,
+        limiter=args.limiter,
+        entropy_fix=args.entropy_fix,
         lin_iters=args.lin_iters,
-        cfl_adapt=args.cfl_adapt,
+        lin_error=args.lin_error,
+        cfl_red_turb=args.cfl_red_turb,
     )
     (work / "config.cfg").write_text(cfg)
     t0 = time.time()
@@ -89,7 +95,10 @@ def main() -> int:
         "name": args.name,
         "order": args.order,
         "cfl": args.cfl,
-        "cfl_adapt": args.cfl_adapt,
+        "conv_method": args.conv_method,
+        "entropy_fix": args.entropy_fix,
+        "cfl_red_turb": args.cfl_red_turb,
+        "limiter": args.limiter,
         "iters": args.iters,
         "restart_from": args.restart_from or args.restart_ascii,
         "returncode": proc.returncode,
@@ -104,7 +113,8 @@ def main() -> int:
                 "Inner_Iter",
                 "rms[Rho]",
                 "rms[RhoE]",
-                "rms[nu]",
+                "rms[k]",
+                "rms[w]",
                 "Linear_Solver_Iterations",
                 "Avg_Massflow(inlet)",
                 "Avg_Massflow(outlet)",

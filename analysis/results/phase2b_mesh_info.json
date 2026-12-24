@@ -1,81 +1,80 @@
 {
-  "revision": "rev3 RANS SA",
+  "revision": "tuning test 1 (compact SST mesh)",
   "path": "cfd/phase2b_plume/tca_plume2.su2",
-  "nodes": 180716,
-  "elements": 179379,
+  "nodes": 79235,
+  "elements": 78512,
   "blocks": {
-    "A_internal": {
-      "cells": 13440,
-      "nx": 240,
+    "A_nozzle_stub": {
+      "cells": 4480,
+      "nx": 80,
       "nr": 56
     },
     "B_external_upstream": {
-      "cells": 2520,
+      "cells": 1960,
       "nx": 20,
-      "nr": 126
+      "nr": 98
     },
     "C_plume": {
-      "cells": 163419,
-      "nx": 893,
-      "nr": 183
+      "cells": 72072,
+      "nx": 468,
+      "nr": 154
     }
   },
   "markers": {
     "inlet": 56,
-    "wall_nozzle": 240,
-    "symmetry": 1133,
-    "wall_lip": 21,
-    "inlet_ambient": 126,
-    "top": 913,
-    "outlet": 183
+    "wall_nozzle": 80,
+    "symmetry": 548,
+    "wall_lip": 20,
+    "inlet_ambient": 98,
+    "top": 488,
+    "outlet": 154
   },
-  "min_quad_area_m2": 3.51727928802302e-07,
-  "max_quad_area_m2": 0.010393272230313055,
+  "min_quad_area_m2": 5.129212712713313e-07,
+  "max_quad_area_m2": 0.01675476376621532,
+  "s_inlet_mm": 280.0,
   "s_exit_mm": 488.1064108587443,
   "r_exit_mm": 71.93910249213091,
-  "r_lip_exit_mm": 72.93910249213091,
   "s_lip_start_mm": 445.0,
   "lip_thickness_start_mm": 5.0,
-  "lip_thickness_exit_mm": 1.0,
+  "lip_thickness_exit_mm": 0.0,
   "s_end_mm": 3600.0,
-  "r_end_mm": 1000.0,
+  "r_end_mm": 1500.0,
   "s_stretch_start_mm": 1750.0,
   "r_stretch_start_mm": 240.0,
   "plume_core_axial_spacing_mm": [
-    1.500468001356694,
-    1.5004680013571488
+    2.997371945703435,
+    2.9973719457038897
   ],
   "plume_core_radial_spacing_mm": [
-    1.0,
-    1.988820208427029
+    1.2846268302166166,
+    3.001087455497668
   ],
-  "plume_core_max_aspect_ratio": 1.5004680013572789,
-  "inner_core_max_aspect_ratio": 1.1680185763396131,
+  "plume_core_max_aspect_ratio": 2.333262761761337,
+  "inner_core_max_aspect_ratio": 2.333262761761337,
+  "outer_core_max_aspect_ratio": 1.0012395891673513,
+  "stub_axial_spacing_mm": [
+    0.9174263678244756,
+    3.6666471524524695
+  ],
   "radial": {
     "h_exit_mm": 1.2846268302166235,
     "n_cells_0_to_exit": 56,
-    "n_cells_lip_tip": 1,
-    "lip_tip_mm": 1.0,
-    "spacing_tip_to_240_mm": 1.9888202084270128,
-    "n_cells_tip_to_240": 84,
-    "n_cells_240_to_1000": 42,
-    "growth_240_to_1000": 1.0880846429832323,
-    "last_cell_mm": 63.35274496300747,
+    "spacing_exit_to_240_mm": 3.001087455497662,
+    "n_cells_exit_to_240": 56,
+    "n_cells_240_to_1500": 42,
+    "growth_240_to_1500": 1.0913904527458682,
+    "last_cell_mm": 108.25920056363793,
     "r_lip_at_445_mm": 65.92196330913848,
-    "r_lip_at_exit_mm": 72.93910249213091,
+    "r_lip_at_exit_mm": 71.93910249213091,
     "lip_taper_start_mm": 445.0,
     "lip_taper_thickness_start_mm": 5.0,
-    "lip_tip_thickness_mm": 1.0
+    "lip_tip_thickness_mm": 0.0
   },
   "axial_block_c": {
-    "n_cells_exit_to_1750": 841,
-    "spacing_exit_to_1750_mm": 1.5004680013570222,
-    "n_cells_1750_to_3600": 52,
-    "growth_1750_to_3600": 1.0964168184961347,
-    "last_cell_mm": 164.05401591331383
-  },
-  "internal_axial_spacing_mm": [
-    0.6291530363006359,
-    2.5163026547779737
-  ]
+    "n_cells_exit_to_1750": 421,
+    "spacing_exit_to_1750_mm": 2.997371945703695,
+    "n_cells_1750_to_3600": 47,
+    "growth_1750_to_3600": 1.089526181205222,
+    "last_cell_mm": 154.76526409749658
+  }
 }

@@ -1,0 +1,23 @@
+{
+  "case": "sealevel",
+  "name": "v1",
+  "order": 2,
+  "cfl": 0.5,
+  "conv_method": "ROE",
+  "entropy_fix": 0.08,
+  "limiter": "VAN_ALBADA_EDGE",
+  "iters": 800,
+  "restart_from": "s1c",
+  "returncode": 1,
+  "elapsed_s": 62.5,
+  "last": {
+    "Inner_Iter": "538",
+    "rms[Rho]": "-1.453200663",
+    "rms[RhoE]": "4.836141879",
+    "rms[k]": "2.856322701",
+    "rms[w]": "5.552623984",
+    "Linear_Solver_Iterations": "2",
+    "Avg_Massflow(inlet)": "4.893994578",
+    "Avg_Massflow(outlet)": "-527.2042039"
+  }
+}

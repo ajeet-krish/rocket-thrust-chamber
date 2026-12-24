@@ -1,0 +1,641 @@
+{
+  "generated_utc": "2026-12-24T21:23:36.861454+00:00",
+  "phase": "2B tuning test 1",
+  "revision": "tuning test 1 (sea level, compact SST-2003m mesh)",
+  "verdict": "FAIL",
+  "case": "sealevel",
+  "p_back_pa": 101325.0,
+  "caveat": "Axisymmetric RANS (SST-2003m), single-species gamma = 1.14, R = 356 J/(kg*K); slip internal nozzle wall; neglects ambient gamma = 1.4 species mixing and afterburning.",
+  "final_valid_stage": "s1c",
+  "final_state_note": "gates evaluated at end of Stage 1 (s1c, iteration 5000 of the staged schedule); all Stage 2 second-order attempts diverged or drifted and none is a valid steady state",
+  "mesh": {
+    "revision": "tuning test 1 (compact SST mesh)",
+    "path": "cfd/phase2b_plume/tca_plume2.su2",
+    "nodes": 79235,
+    "elements": 78512,
+    "blocks": {
+      "A_nozzle_stub": {
+        "cells": 4480,
+        "nx": 80,
+        "nr": 56
+      },
+      "B_external_upstream": {
+        "cells": 1960,
+        "nx": 20,
+        "nr": 98
+      },
+      "C_plume": {
+        "cells": 72072,
+        "nx": 468,
+        "nr": 154
+      }
+    },
+    "markers": {
+      "inlet": 56,
+      "wall_nozzle": 80,
+      "symmetry": 548,
+      "wall_lip": 20,
+      "inlet_ambient": 98,
+      "top": 488,
+      "outlet": 154
+    },
+    "min_quad_area_m2": 5.129212712713313e-07,
+    "max_quad_area_m2": 0.01675476376621532,
+    "s_inlet_mm": 280.0,
+    "s_exit_mm": 488.1064108587443,
+    "r_exit_mm": 71.93910249213091,
+    "s_lip_start_mm": 445.0,
+    "lip_thickness_start_mm": 5.0,
+    "lip_thickness_exit_mm": 0.0,
+    "s_end_mm": 3600.0,
+    "r_end_mm": 1500.0,
+    "s_stretch_start_mm": 1750.0,
+    "r_stretch_start_mm": 240.0,
+    "plume_core_axial_spacing_mm": [
+      2.997371945703435,
+      2.9973719457038897
+    ],
+    "plume_core_radial_spacing_mm": [
+      1.2846268302166166,
+      3.001087455497668
+    ],
+    "plume_core_max_aspect_ratio": 2.333262761761337,
+    "inner_core_max_aspect_ratio": 2.333262761761337,
+    "outer_core_max_aspect_ratio": 1.0012395891673513,
+    "stub_axial_spacing_mm": [
+      0.9174263678244756,
+      3.6666471524524695
+    ],
+    "radial": {
+      "h_exit_mm": 1.2846268302166235,
+      "n_cells_0_to_exit": 56,
+      "spacing_exit_to_240_mm": 3.001087455497662,
+      "n_cells_exit_to_240": 56,
+      "n_cells_240_to_1500": 42,
+      "growth_240_to_1500": 1.0913904527458682,
+      "last_cell_mm": 108.25920056363793,
+      "r_lip_at_445_mm": 65.92196330913848,
+      "r_lip_at_exit_mm": 71.93910249213091,
+      "lip_taper_start_mm": 445.0,
+      "lip_taper_thickness_start_mm": 5.0,
+      "lip_tip_thickness_mm": 0.0
+    },
+    "axial_block_c": {
+      "n_cells_exit_to_1750": 421,
+      "spacing_exit_to_1750_mm": 2.997371945703695,
+      "n_cells_1750_to_3600": 47,
+      "growth_1750_to_3600": 1.089526181205222,
+      "last_cell_mm": 154.76526409749658
+    }
+  },
+  "solver": {
+    "code": "SU2 8.4.0",
+    "model": "axisymmetric RANS SST-2003m, gamma 1.14, R 356 J/(kg K)",
+    "stage1_conv": "ROE with ENTROPY_FIX_COEFF 0.08 (fallback after SLAU2 and AUSMPLUSUP2 first-order startup diverged at CFL 3)",
+    "limiter": "VAN_ALBADA_EDGE (second order only)",
+    "turbulence": "SST-2003m, Tu 0.05, mu_t/mu 50, MUSCL_TURB NO, CFL_REDUCTION_TURB 0.2",
+    "linear_solver": "FGMRES ILU, error 1E-4, 30 iterations",
+    "boundaries": "nozzle inlet 30 bar / 3550 K at s = 280 mm; wall_nozzle and boat-tail wall_lip slip Euler; top r = 1500 mm slip Euler; inlet_ambient (s = 445 mm) Riemann TOTAL_CONDITIONS_PT M = 0.15; outlet (s = 3600 mm) Riemann STATIC_PRESSURE 101325 Pa; symmetry axis; no MARKER_FAR, no vented base",
+    "deviations_from_plan": [
+      "Stage 1 convection: ROE with ENTROPY_FIX_COEFF 0.08 instead of SLAU2 (first-order SLAU2 at CFL 3 with the planned turbulence CFL reduction 0.5 diverged at iteration 52 and AUSMPLUSUP2 at CFL 3 at iteration 623; ROE 0.08 with CFL_REDUCTION_TURB 0.2 was the stable fallback)",
+      "Stage 1 third CFL step capped at 5.0 instead of 10.0; CFL 10 diverged early (iter 16 and 76 trials)",
+      "Stage 2 second order (MUSCL_FLOW YES, VAN_ALBADA_EDGE) never held a steady state (see stage2_attempts)",
+      "Mesh inner-core aspect ratio is 2.33 (dr = 1.285 mm from the conformal 56-cell nozzle exit distribution, ds = 3.0 mm) against the aspect <= 1.25 target; outer core aspect 1.00"
+    ]
+  },
+  "stages_stage1": [
+    {
+      "stage": "s1a",
+      "order": 1,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 1.0,
+      "cfl_red_turb": 0.2,
+      "iters_planned": 500,
+      "iters_done": 500,
+      "returncode": 0,
+      "rms_rho_min": -2.25753223,
+      "rms_rho_max": -1.579087883,
+      "rms_rho_end": -1.700829816,
+      "rms_k_end": 2.001601265,
+      "rms_k_max": 2.349961432,
+      "rms_w_end": 4.073361379,
+      "inlet_mean": 5.042424525794,
+      "inlet_min": 4.774309942,
+      "inlet_max": 5.230938068,
+      "inlet_last": 5.219137794,
+      "outlet_last": -350.9491045,
+      "status": "completed"
+    },
+    {
+      "stage": "s1b",
+      "order": 1,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 3.0,
+      "cfl_red_turb": 0.2,
+      "iters_planned": 1000,
+      "iters_done": 1000,
+      "returncode": 0,
+      "rms_rho_min": -2.007957802,
+      "rms_rho_max": -1.70114736,
+      "rms_rho_end": -1.775801148,
+      "rms_k_end": 1.955749841,
+      "rms_k_max": 2.001332255,
+      "rms_w_end": 4.027126673,
+      "inlet_mean": 5.134301244255001,
+      "inlet_min": 5.109831498,
+      "inlet_max": 5.221226013,
+      "inlet_last": 5.128939844,
+      "outlet_last": -369.7247401,
+      "status": "completed"
+    },
+    {
+      "stage": "s1c",
+      "order": 1,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 5.0,
+      "cfl_red_turb": 0.2,
+      "iters_planned": 3500,
+      "iters_done": 3500,
+      "returncode": 0,
+      "rms_rho_min": -1.853768514,
+      "rms_rho_max": -1.315243342,
+      "rms_rho_end": -1.820845966,
+      "rms_k_end": 2.04874579,
+      "rms_k_max": 2.989143202,
+      "rms_w_end": 4.26751723,
+      "inlet_mean": 5.128943992454286,
+      "inlet_min": 5.128937731,
+      "inlet_max": 5.128944846,
+      "inlet_last": 5.128944845,
+      "outlet_last": -688.6161712,
+      "status": "completed"
+    }
+  ],
+  "stages_stage2_attempts": [
+    {
+      "stage": "s2a",
+      "order": 2,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 2.0,
+      "cfl_red_turb": 0.2,
+      "iters_planned": 2000,
+      "iters_done": 155,
+      "returncode": 1,
+      "rms_rho_min": -1.816179304,
+      "rms_rho_max": -1.522794547,
+      "rms_rho_end": -1.522794547,
+      "rms_k_end": 3.213000767,
+      "rms_k_max": 3.213000767,
+      "rms_w_end": 5.95009972,
+      "inlet_mean": 4.972112736941935,
+      "inlet_min": 4.800614212,
+      "inlet_max": 5.129018216,
+      "inlet_last": 5.03480528,
+      "outlet_last": -530.8479095,
+      "status": "diverged (NaN)"
+    },
+    {
+      "stage": "t2a",
+      "order": 2,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 1.0,
+      "cfl_red_turb": 0.2,
+      "iters_planned": 300,
+      "iters_done": 256,
+      "returncode": 1,
+      "rms_rho_min": -1.816179304,
+      "rms_rho_max": -1.490171062,
+      "rms_rho_end": -1.490171062,
+      "rms_k_end": 2.969821349,
+      "rms_k_max": 2.969821349,
+      "rms_w_end": 5.679559366,
+      "inlet_mean": 4.975429968820312,
+      "inlet_min": 4.798316649,
+      "inlet_max": 5.129024807,
+      "inlet_last": 4.857452493,
+      "outlet_last": -530.5751418,
+      "status": "diverged (NaN)"
+    },
+    {
+      "stage": "t2b",
+      "order": 2,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 1.0,
+      "cfl_red_turb": 0.1,
+      "iters_planned": 300,
+      "iters_done": 300,
+      "returncode": 0,
+      "rms_rho_min": -1.816179304,
+      "rms_rho_max": -1.466183058,
+      "rms_rho_end": -1.466183058,
+      "rms_k_end": 3.248369599,
+      "rms_k_max": 3.501880328,
+      "rms_w_end": 5.986071545,
+      "inlet_mean": 4.9684565667,
+      "inlet_min": 4.798289648,
+      "inlet_max": 5.129024806,
+      "inlet_last": 5.005664578,
+      "outlet_last": -528.5399894,
+      "status": "completed"
+    },
+    {
+      "stage": "u1",
+      "order": 2,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 2.0,
+      "cfl_red_turb": 0.05,
+      "iters_planned": 400,
+      "iters_done": 257,
+      "returncode": 1,
+      "rms_rho_min": -1.816179304,
+      "rms_rho_max": -1.263971584,
+      "rms_rho_end": -1.263971584,
+      "rms_k_end": 2.991748985,
+      "rms_k_max": 2.991748985,
+      "rms_w_end": 5.728765255,
+      "inlet_mean": 5.086074643381322,
+      "inlet_min": 4.800570914,
+      "inlet_max": 5.378215245,
+      "inlet_last": 5.378215245,
+      "outlet_last": -655.2218476,
+      "status": "diverged (NaN)"
+    },
+    {
+      "stage": "u2",
+      "order": 2,
+      "conv_method": "SLAU2",
+      "entropy_fix": null,
+      "cfl": 2.0,
+      "cfl_red_turb": 0.05,
+      "iters_planned": 400,
+      "iters_done": 400,
+      "returncode": 0,
+      "rms_rho_min": -1.813206443,
+      "rms_rho_max": -0.8864357897,
+      "rms_rho_end": -1.103121661,
+      "rms_k_end": 2.367677027,
+      "rms_k_max": 3.092850847,
+      "rms_w_end": 4.673218708,
+      "inlet_mean": 5.1620163778,
+      "inlet_min": 4.802561308,
+      "inlet_max": 5.38016169,
+      "inlet_last": 5.203526412,
+      "outlet_last": -56.91729695,
+      "status": "completed"
+    },
+    {
+      "stage": "v1",
+      "order": 2,
+      "conv_method": "ROE",
+      "entropy_fix": 0.08,
+      "cfl": 0.5,
+      "cfl_red_turb": 0.05,
+      "iters_planned": 800,
+      "iters_done": 539,
+      "returncode": 1,
+      "rms_rho_min": -1.816179304,
+      "rms_rho_max": -1.452100835,
+      "rms_rho_end": -1.453200663,
+      "rms_k_end": 2.856322701,
+      "rms_k_max": 2.856322701,
+      "rms_w_end": 5.552623984,
+      "inlet_mean": 4.9692194947551025,
+      "inlet_min": 4.797872149,
+      "inlet_max": 5.129028914,
+      "inlet_last": 4.893994578,
+      "outlet_last": -527.2042039,
+      "status": "diverged (NaN)"
+    },
+    {
+      "stage": "v2",
+      "order": 2,
+      "conv_method": "SLAU2",
+      "entropy_fix": null,
+      "cfl": 0.5,
+      "cfl_red_turb": 0.05,
+      "iters_planned": 800,
+      "iters_done": 800,
+      "returncode": 0,
+      "rms_rho_min": -1.813624721,
+      "rms_rho_max": -1.243804801,
+      "rms_rho_end": -1.243804801,
+      "rms_k_end": 2.372962115,
+      "rms_k_max": 2.560673701,
+      "rms_w_end": 4.740326109,
+      "inlet_mean": 5.01546053842375,
+      "inlet_min": 4.802925625,
+      "inlet_max": 5.265075523,
+      "inlet_last": 5.265075523,
+      "outlet_last": -558.641166,
+      "status": "completed"
+    }
+  ],
+  "stage2_fields": {
+    "t2b": {
+      "k_max_m2_s2": 1920051.375,
+      "k_max_s_mm": 2002.1026611328125,
+      "k_max_r_mm": 21.838655471801758,
+      "ambient_p_dev_max_pct": 62.30701794966691,
+      "ambient_M_max": 1.366456389427185,
+      "imbalance_pct": 3.5128980844933775,
+      "inlet_plane_kg_s": 5.004780921842074,
+      "exit_plane_kg_s": 5.180593774978554,
+      "centerline_min_M": 1.2257436513900757,
+      "pressure_peaks_mm": [
+        581,
+        659,
+        746,
+        1001,
+        1079,
+        1243,
+        1423
+      ],
+      "L_cell_over_De": 0.9208053832620829
+    },
+    "v2": {
+      "k_max_m2_s2": 86631.8203125,
+      "k_max_s_mm": 2002.1026611328125,
+      "k_max_r_mm": 1.2846267223358154,
+      "ambient_p_dev_max_pct": 64.03380212188503,
+      "ambient_M_max": 1.1259828805923462,
+      "imbalance_pct": 2.1372055034554913,
+      "inlet_plane_kg_s": 5.264166561208101,
+      "exit_plane_kg_s": 5.151660503750898,
+      "centerline_min_M": 0.9543578624725342,
+      "pressure_peaks_mm": [
+        560,
+        656,
+        746,
+        1064,
+        1204,
+        1285
+      ],
+      "L_cell_over_De": 1.0083028402407705
+    }
+  },
+  "iterations": {
+    "stage1_total": 5000,
+    "stage2_attempts_total": 2707
+  },
+  "gates": {
+    "mass_parity_within_0p5pct": false,
+    "mass_imbalance_below_0p25pct": false,
+    "rms_rho_below_minus4p5": false,
+    "rms_rho_below_minus5": false,
+    "centerline_drift_below_0p5pct": false,
+    "centerline_min_mach_ge_0p30": true,
+    "ambient_p_dev_lt_5pct": false,
+    "ambient_max_mach_lt_0p25": false,
+    "ambient_mass_balance_within_5pct": false
+  },
+  "failed_gates": [
+    "mass_parity_within_0p5pct",
+    "mass_imbalance_below_0p25pct",
+    "rms_rho_below_minus4p5",
+    "rms_rho_below_minus5",
+    "centerline_drift_below_0p5pct",
+    "ambient_p_dev_lt_5pct",
+    "ambient_max_mach_lt_0p25",
+    "ambient_mass_balance_within_5pct"
+  ],
+  "urans_fallback_triggered": false,
+  "convergence": {
+    "final_rms_rho": -1.820845966,
+    "final_rms_rhoe": 4.303362996,
+    "final_rms_k": 2.04874579,
+    "final_rms_w": 4.26751723,
+    "final_lin_iters": 5.0,
+    "final_iter": 3499.0,
+    "stage1_end_last1000": {
+      "rms_rho_min": -1.846589609,
+      "rms_rho_max": -1.353811569,
+      "rms_rho_end": -1.820845966,
+      "inlet_mean": 5.128944845000002,
+      "inlet_std": 1.7763568394002505e-15,
+      "outlet_min": -830.0495134,
+      "outlet_max": 153.4178491,
+      "outlet_mean": -419.03501223812856
+    }
+  },
+  "mass": {
+    "inlet_marker_kg_s": 5.128944845,
+    "parity_vs_phase2_euler_pct": -1.3778247702188076,
+    "phase2_euler_reference_kg_s": 5.2006,
+    "plane_inlet_kg_s": 5.128025926068259,
+    "plane_exit_kg_s": 5.213031365988998,
+    "plane_imbalance_pct": 1.657664004556129,
+    "boundary_net_flux_kg_s": -516.4955496176248
+  },
+  "ambient_mass_balance": {
+    "ambient_face_s445_net_inflow_kg_s": 166.9921985991954,
+    "outlet_face_s3600_net_outflow_kg_s": 688.6157741428884,
+    "top_slip_wall_flux_kg_s": 0.0,
+    "nozzle_inlet_plane_kg_s": 5.128025926068259,
+    "nozzle_exit_plane_kg_s": 5.213031365988998,
+    "boundary_net_kg_s": -516.4955496176248,
+    "outflow_over_inflow_ambient_ratio": 4.12364038511561,
+    "inlet_face_M_range": [
+      0.05982808768749237,
+      0.2184564173221588
+    ],
+    "inlet_face_ux_range_m_s": [
+      20.892108917236328,
+      73.0385971069336
+    ],
+    "inlet_face_p_over_pback_range": [
+      0.9910651060942511,
+      1.0127494294349864
+    ],
+    "top_wall_p_over_pback_range": [
+      0.9668926566740685,
+      1.1775998488773747
+    ],
+    "outlet_face_p_over_pback_range": [
+      0.9918111584011843,
+      1.0483943992104614
+    ],
+    "outlet_face_M_range": [
+      0.2300722301006317,
+      1.6316792964935303
+    ]
+  },
+  "ambient_extra": {
+    "p_dev_gt_5pct_node_fraction": 0.6737359122753579,
+    "M_lt_0p25_node_fraction": 0.5461848918671947,
+    "p_dev_max_at_s_mm": 1827.7230224609375,
+    "p_dev_max_at_r_mm": 200.98587036132812,
+    "M_max_at_s_mm": 1681.0604248046875,
+    "M_max_at_r_mm": 200.98587036132812
+  },
+  "window_stability": {
+    "n_snapshots_window": 5,
+    "window_iterations": [
+      2500,
+      3499
+    ],
+    "rows": [
+      {
+        "from": 2500,
+        "to": 2750,
+        "rel_rms_M": 0.1679190137923187,
+        "rel_rms_p": 0.6309387287805346,
+        "max_abs_dM": 1.4444117546081543,
+        "max_rel_dp": 3.413244044693305
+      },
+      {
+        "from": 2750,
+        "to": 3000,
+        "rel_rms_M": 0.12467362037156283,
+        "rel_rms_p": 1.7854335232420697,
+        "max_abs_dM": 1.2716599114033629,
+        "max_rel_dp": 3.413536418929067
+      },
+      {
+        "from": 3000,
+        "to": 3250,
+        "rel_rms_M": 0.1891549980903602,
+        "rel_rms_p": 0.6558899695593512,
+        "max_abs_dM": 1.691424574102652,
+        "max_rel_dp": 2.935070680178469
+      },
+      {
+        "from": 3250,
+        "to": 3499,
+        "rel_rms_M": 0.22131064201342943,
+        "rel_rms_p": 0.8459352010172524,
+        "max_abs_dM": 1.3618884086608887,
+        "max_rel_dp": 2.768067100097638
+      }
+    ],
+    "max_rel_rms_M_pct": 22.131064201342944,
+    "max_rel_rms_p_pct": 178.54335232420698,
+    "max_abs_dM": 1.691424574102652,
+    "max_rel_dp": 3.413536418929067
+  },
+  "centerline": {
+    "window_mm": [
+      488.6064108587443,
+      1550.0
+    ],
+    "mach_min_plume": 2.047518253326416,
+    "mach_max_plume": 3.2685039043426514,
+    "mach_below_0p25_count": 0,
+    "min_mach_s_mm": 1549.1761474609375,
+    "pressure_ratio_range": [
+      0.35367829385640265,
+      2.974387799161115
+    ]
+  },
+  "shock_features": {
+    "s_range_mm": [
+      488.6064108587443,
+      1550.0
+    ],
+    "pressure_peaks": [
+      {
+        "s_mm": 670.9461059570312,
+        "p_pa": 70103.3671875,
+        "p_over_pback": 0.6918664415247965
+      },
+      {
+        "s_mm": 799.8331298828125,
+        "p_pa": 301379.84375,
+        "p_over_pback": 2.974387799161115
+      },
+      {
+        "s_mm": 1198.483642578125,
+        "p_pa": 161899.875,
+        "p_over_pback": 1.5978275351591413
+      },
+      {
+        "s_mm": 1423.286376953125,
+        "p_pa": 87796.734375,
+        "p_over_pback": 0.8664863989637306
+      }
+    ],
+    "mach_peaks": [
+      {
+        "s_mm": 560.0433349609375,
+        "mach": 3.1550421714782715
+      },
+      {
+        "s_mm": 733.890869140625,
+        "mach": 3.038369655609131
+      },
+      {
+        "s_mm": 1117.5545654296875,
+        "mach": 3.0019078254699707
+      },
+      {
+        "s_mm": 1366.3363037109375,
+        "mach": 3.2685039043426514
+      }
+    ],
+    "cell_spacings_mm": [
+      128.88702392578125,
+      398.6505126953125,
+      224.802734375
+    ],
+    "L_cell_mean_mm": 250.78009033203125,
+    "L_cell_over_De": 1.7430026344814555,
+    "subsonic_pockets": [],
+    "mach_disk_s_mm": [],
+    "centerline_mach_min": 2.047518253326416,
+    "centerline_mach_below_0p25_count": 0,
+    "centerline_pressure_peak_ratio": 2.974387799161115
+  },
+  "ambient": {
+    "n_nodes_r_gt_200": 26264,
+    "M_min": 0.0120359156280756,
+    "M_max": 1.3612719774246216,
+    "M_abs_dev_from_0p05_max": 1.3112719774246215,
+    "p_over_pback_min": 0.39926759499136444,
+    "p_over_pback_max": 1.1775998488773747,
+    "p_dev_max_pct": 60.073240500863555,
+    "T_min_k": 297.8226318359375,
+    "T_max_k": 1586.2276611328125,
+    "rho_min": 0.08417154848575592
+  },
+  "shear_layer": [
+    {
+      "s_mm": 599.0091552734375,
+      "peak_mu_t_over_mu": 53.13465825691578,
+      "at_r_mm": 119.95649719238281,
+      "median_mu_t_over_mu_r_le_200": 1.9716075320063775,
+      "ambient_mu_t_over_mu_r_gt_250": 52.48598839457351
+    },
+    {
+      "s_mm": 898.7463989257812,
+      "peak_mu_t_over_mu": 72.50323823057997,
+      "at_r_mm": 77.94127655029297,
+      "median_mu_t_over_mu_r_le_200": 23.637065234492894,
+      "ambient_mu_t_over_mu_r_gt_250": 53.21006931525241
+    },
+    {
+      "s_mm": 1201.48095703125,
+      "peak_mu_t_over_mu": 34.162725478379656,
+      "at_r_mm": 197.98477172851562,
+      "median_mu_t_over_mu_r_le_200": 4.420284316075696,
+      "ambient_mu_t_over_mu_r_gt_250": 50.698931526918486
+    }
+  ],
+  "shear_layer_peaks": {
+    "k_max_m2_s2": 24842.77734375,
+    "k_max_s_mm": 2943.316650390625,
+    "k_max_r_mm": 57.80820846557617,
+    "mu_t_over_mu_max_r_gt_200": 214.44725023631486,
+    "mu_t_over_mu_max_r_gt_200_s_mm": 3172.810302734375,
+    "mu_t_over_mu_max_r_gt_200_r_mm": 215.99130249023438
+  },
+  "figure": "analysis/figures/phase2b_test1_sealevel.png",
+  "figure_vtu": "cfd/phase2b_plume/runs/sealevel/s1c/flow.vtu",
+  "figure_title": "Phase 2B Tuning Test 1: sea-level exhaust plume, p_back = 101.325 kPa, mirrored about r = 0",
+  "figure_subtitle": "Axisymmetric RANS (SST-2003m), single-species gamma = 1.14, R = 356 J/(kg*K)\nslip internal nozzle wall; neglects ambient gamma = 1.4 species mixing and afterburning."
+}

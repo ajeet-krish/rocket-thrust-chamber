@@ -1,0 +1,23 @@
+{
+  "case": "sealevel",
+  "name": "tc3",
+  "order": 1,
+  "cfl": 10.0,
+  "conv_method": "ROE",
+  "entropy_fix": 0.08,
+  "limiter": "VAN_ALBADA_EDGE",
+  "iters": 300,
+  "restart_from": "tc2",
+  "returncode": 1,
+  "elapsed_s": 3.8,
+  "last": {
+    "Inner_Iter": "15",
+    "rms[Rho]": "-1.942048921",
+    "rms[RhoE]": "3.978042126",
+    "rms[k]": "3.625239387",
+    "rms[w]": "5.916917521",
+    "Linear_Solver_Iterations": "8",
+    "Avg_Massflow(inlet)": "5.12851655",
+    "Avg_Massflow(outlet)": "-316.7659687"
+  }
+}
