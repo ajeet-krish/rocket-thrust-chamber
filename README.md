@@ -1,10 +1,10 @@
 # Regeneratively Cooled LOX/Methane Thrust Chamber Assembly
 
-*A 13.8 kN sea-level rocket chamber with a 60-channel GRCop-42 liner, LPBF Inconel 625 jacket, Rao bell nozzle, and supported 316L coolant transfer line: design basis, drawing package, and hot-gas CFD*
+*A 13.8 kN sea-level rocket chamber with a 60-channel GRCop-42 liner, LPBF Inconel 625 jacket, Rao bell nozzle, and supported 316L coolant transfer line: design basis, drawing package, hot-gas CFD and Phase 3 regenerative cooling verification*
 
 ## Abstract
 
-This report documents a regeneratively cooled thrust chamber assembly for a pump-fed or pressure-fed liquid oxygen / liquid methane engine sized for 30 bar chamber pressure and 13.84 kN sea-level thrust. The hot-gas wall is a laser powder-bed fused GRCop-42 copper-alloy liner built from 60 longitudinal, self-supporting teardrop cooling channels; a 4 mm Inconel 625 structural jacket carries the pressure loads, manifolds, thrust-vector-control ring, sensor bosses, and port interfaces. An external 316L coolant transfer line with a five-convolution bellows and a P-clamp support routes methane from the forward outlet port to the injector. The mated assembly is 652 mm long and has a calculated mass of 22.39 kg. The geometry is locked, checked for watertightness, interference, and mass consistency, and released as a five-sheet engineering drawing package. Axisymmetric hot-gas CFD has been run for the design point and two off-design back pressures; the thermal and structural analyses are defined but deferred. The project is solution-verified and not yet test-validated.
+This report documents a regeneratively cooled thrust chamber assembly for a pump-fed or pressure-fed liquid oxygen / liquid methane engine sized for 30 bar chamber pressure and 13.84 kN sea-level thrust. The hot-gas wall is a laser powder-bed fused GRCop-42 copper-alloy liner built from 60 longitudinal, self-supporting teardrop cooling channels; a 4 mm Inconel 625 structural jacket carries the pressure loads, manifolds, thrust-vector-control ring, sensor bosses, and port interfaces. An external 316L coolant transfer line with a five-convolution bellows and a P-clamp support routes methane from the forward outlet port to the injector. The mated assembly is 652 mm long and has a calculated mass of 22.39 kg. The geometry is locked, checked for watertightness, interference, and mass consistency, and released as a five-sheet engineering drawing package. Locked hot-gas CFD is complete for the design point and two off-design back pressures, and Phase 3 regenerative cooling verification is complete with 1D supercritical LCH4 marches and fine-mesh 30 deg sector conjugate heat transfer. Phase 3 shows that the Rev A.1 thermal and pressure-drop targets and coking screening limits are not met, so a Rev A.2 cooling and transfer-line redesign is required; the structural Phase 4 analyses remain deferred. The project is solution-verified and not yet test-validated.
 
 ## Visual Summary
 
@@ -53,7 +53,7 @@ This report documents a regeneratively cooled thrust chamber assembly for a pump
 3. [Locked Configuration and Verification](#3-locked-configuration-and-verification)
 4. [Engineering Drawings](#4-engineering-drawings)
 5. [Hot-Gas CFD (Working Results)](#5-hot-gas-cfd-working-results)
-6. [Thermal and Structural Analyses (Basis and Status)](#6-thermal-and-structural-analyses-basis-and-status)
+6. [Phase 3 Regenerative Cooling Results and Phase 4 Structural Status](#6-phase-3-regenerative-cooling-results-and-phase-4-structural-status)
 7. [Limitations, Risks and Next Steps](#7-limitations-risks-and-next-steps)
 8. [References](#8-references)
 9. [Appendix A: Project Data and Deliverables](#appendix-a-project-data-and-deliverables)
@@ -244,21 +244,94 @@ The inlet marker mass flow is 5.351 kg/s in all three cases: +2.9 percent on the
   </tr>
 </table>
 
-## 6. Thermal and Structural Analyses (Basis and Status)
+## 6. Phase 3 Regenerative Cooling Results and Phase 4 Structural Status
 
-**Status: deferred.** The thermal and structural cases below are defined from the locked design basis; no solution has been executed, and no wall temperature, pressure drop, stress, fatigue life, or modal frequency is claimed.
+**Status: Phase 3 complete; Phase 4 structural deferred.** Phase 3 has been executed for the locked Rev A.1 geometry using the Phase 2 wall boundary conditions. All reported thermal results are computational and solution-verified only; no thermal test data exist. The Phase 4 structural, proof-pressure, joint/lug and modal cases are still deferred.
 
-### 6.1 Regenerative cooling basis
+### 6.1 Phase 3 method and locked inputs
 
-| Quantity | Value | Note |
+| Item | Delivered basis |
+|---|---|
+| 1D coolant march | Counter-flow from aft inlet s = 470 mm to forward outlet s = 10 mm; 60 channels; CoolProp HEOS::Methane at every station; 120 K, 80 bar, 0.019812 kg/s per channel |
+| Channel geometry | Extracted directly from `exports/revA1/coolant_channel_fluid.step` at 45 exact CAD sections; single-channel volume 2,486.554 mm3 vs 2,486.55 mm3 reference, error 0.0002 percent |
+| Coolant correlation | Jackson supercritical Nusselt with wall-to-bulk density and cp_bar corrections and signed Schmidt longitudinal curvature factor; Gnielinski sensitivity; Jackson is enhanced with Schmidt only where d2r/ds2 > 0; F_curv = 1.0 on the convex R12 corner at s = 313 to 320 mm |
+| Friction and pressure drop | Darcy-Weisbach Colebrook-White with LPBF ks = 4 Ra = 60 um (Ra 15 um) and smooth-wall ks = 0; acceleration loss; manifold losses K_in = 0.5 and K_out = 1.0 on channel end velocity heads |
+| Rough-wall sensitivity | rough_norris: Nu_rough = Nu_smooth * min(f_r/f_s, 4.0)^n, n = 0.68 * Pr^0.215, total enhancement capped at 1.8x; uncapped diagnostic logged |
+| Wall conduction | GRCop-42 k(T) linear 320 to 285 W/mK over 300 to 900 K; Inconel 625 k(T) linear 9.8 to 17.5 W/mK over 300 to 800 K; 1D rib fin efficiency |
+| 3D CHT | Locked 30 deg periodic sector, five channels, quadratic Tet10; gas-side Robin BC from `phase2_cht_wall_bc.csv` over s = 0 to 488.11 mm including the 10 mm uncooled head wall; coolant Robin BC from the 1D march; adiabatic symmetry and jacket base case; ambient sensitivity h = 10 W/m2K, T_inf = 300 K |
+| 3D solver | CrucibleFEA thermal, fine mesh 692,704 nodes / 419,991 T10 elements, minimum detJ = 2.19e-13, aggregation AMG preconditioner; 3 coupled 1D/3D outer iterations per case |
+
+### 6.2 1D coolant march results
+
+| Case | T_out (K) | P_out manifold (bar) | dP_total (bar) | Q_gas (kW) | T_wg,max (K) | T_wc,max (K) | s_pc (mm) | h_c throat (W/m2K) | Energy error |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| RANS primary | 560.3 | 62.86 | 17.14 | 1,840.7 | 1,232.2 | 1,177.5 | 327.7 | 19,194 | 2.4e-16 |
+| Bartz primary | 632.1 | 57.56 | 22.44 | 2,125.2 | 1,394.3 | 1,327.9 | 360.8 | 21,806 | 0.0 |
+| RANS smooth_wall | 561.0 | 71.04 | 8.96 | 1,841.0 | 1,232.6 | 1,177.9 | 328.4 | 19,224 | 9.5e-16 |
+| Bartz smooth_wall | 632.7 | 69.15 | 10.85 | 2,125.5 | 1,393.6 | 1,327.2 | 361.2 | 21,790 | 2.9e-15 |
+| RANS gnielinski | 587.8 | 61.12 | 18.88 | 1,947.1 | 1,198.5 | 1,141.4 | 340.2 | 39,969 | 1.2e-15 |
+| Bartz gnielinski | 667.5 | 54.54 | 25.46 | 2,273.1 | 1,099.4 | 1,049.4 | 375.8 | 47,757 | 1.2e-15 |
+| RANS rough_norris | 604.1 | 60.75 | 19.25 | 2,011.6 | 995.9 | 935.1 | 338.4 | 39,608 | 2.2e-15 |
+| Bartz rough_norris | 684.8 | 54.07 | 25.93 | 2,346.9 | 1,033.9 | 959.0 | 371.8 | 44,698 | 0.0 |
+
+The signed curvature fix eliminates the artificial 513 K wall-temperature plunge at the convex R12 corner: minimum T_wg in s = 313 to 320 mm is 662.4 K RANS and 1,058.8 K Bartz with F_curv = 1.0. The Norris sensitivity lowers 1D peak T_wg to 996 to 1,034 K through enhanced rough-wall heat transfer, while increasing total pressure drop to 19.25 to 25.93 bar. The capped enhancement reaches 1.8x; uncapped maxima are 3.19 RANS and 3.22 Bartz.
+
+### 6.3 Transfer-line bore re-check
+
+| Case | ID (mm) | Velocity (m/s) | Mach | Straight dP (bar) | Bends dP (bar) | Bellows dP (bar) | Total dP (bar) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RANS | 18 | 209.1 | 0.347 | 0.68 | 3.04 | 3.66 | 7.39 |
+| RANS | 24 | 117.6 | 0.195 | 0.15 | 1.14 | 1.16 | 2.46 |
+| Bartz | 18 | 255.1 | 0.402 | 0.83 | 3.71 | 4.47 | 9.02 |
+| Bartz | 24 | 143.5 | 0.226 | 0.19 | 1.39 | 1.41 | 3.00 |
+
+The 18 mm bore does not meet the 5 bar line target and reaches Mach 0.35 to 0.40; the 24 mm bore reduces velocity to 118 to 144 m/s and pressure drop to 2.46 to 3.00 bar.
+
+### 6.4 30 deg sector 3D CHT results
+
+| Case | Q_gas (kW) | Energy imbalance | Channel-region max (K) | Throat-region max (K) | Throat station mean / max (K) | Uncooled head-end max (K) | T_wc,max (K) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RANS primary | 1,937.9 | 0.116% | 1,442.5 at s = 10 mm | 1,167.4 | 951.8 / 990.9 | 1,819.7 | 1,394.6 |
+| Bartz primary | 2,229.5 | 0.121% | 1,333.0 at s = 381 mm | 1,332.5 | 1,271.4 / 1,280.0 | 1,603.6 | 1,277.9 |
+| RANS rough_norris | 2,106.6 | 0.227% | 1,242.9 at s = 10 mm | 842.0 | 679.5 / 715.6 | 1,650.8 | 1,178.9 |
+
+- Mesh convergence, coarse 0.7 mm vs fine 0.5 mm throat size: Q_gas change 0.003 percent, throat-region peak change 0.029 percent, head-end peak change 0.0001 percent.
+- Outer coupling drift between iterations 2 and 3 is below 0.1 percent for all three cases.
+- Ambient jacket sensitivity at h = 10 W/m2K, T_inf = 300 K changes peak temperatures by about 1 K; RANS throat-region peak is 1,167.2 K and head-end peak 1,818.4 K, Bartz throat-region peak 1,332.3 K and head-end peak 1,602.5 K.
+- The liner and jacket are meshed separately from the clean locked STEP solids and merged at coincident interface nodes; fine-mesh interface node parity is 22,840 of 22,898 nodes (about 99.7 percent). The residual 0.3 percent is limited to thin locked-STEP boundary-curve segmentation; interface conduction is nodal through shared nodes.
+
+### 6.5 Phase 3 acceptance gate summary
+
+| Gate | Result | Evidence |
 |---|---|---|
-| Coolant supply | LCH4 at 120 K and 80 bar, 1.1887 kg/s | Entire fuel flow is coolant; supercritical at supply pressure |
-| Critical point / pseudo-critical | 190.56 K, 45.99 bar / 210.08 K at 80 bar | Property variation must be modelled across the pseudo-critical band |
-| Heat load to remove | 1.0 to 1.6 MW screening; 2,082 kW from hot-gas CFD | Coolant outlet estimate 317 to 496 K over the screening range |
-| Transfer-line bulk velocity | 87 to 151 m/s for 18 mm bore | High for 316L; 24 mm bore fallback is recorded in the design basis |
-| Acceptance gates | Wall temperature <= 800 K target (900 K hard); pressure drop <= 5 bar target (10 bar hard) | To be demonstrated |
+| 1D and 3D energy balance | PASS | 1D closure to machine precision; 3D integrated gas/coolant imbalance 0.116 to 0.227 percent, below 0.5 percent |
+| Outer coupling drift | PASS | Below 0.1 percent from iteration 2 to 3 |
+| Supercritical margin | PASS | Outlet manifold pressure 62.86 bar RANS and 57.56 bar Bartz, above 45.99 bar; s_pc 327.7 and 360.8 mm |
+| 1D vs 3D throat-region peak agreement | PASS | 0.048 percent RANS and 3.56 percent Bartz, within 10 percent |
+| Hot-wall temperature target 800 K and hard limit 900 K | FAIL | 1D channel max 1,232 K RANS and 1,394 K Bartz; 3D throat-region 1,167 K RANS and 1,333 K Bartz; uncooled head-end 1,820 K RANS and 1,604 K Bartz |
+| Coolant pressure drop target 5 bar and hard limit 10 bar | FAIL | 17.14 bar RANS and 22.44 bar Bartz primary; smooth-wall lower bound 8.96 and 10.85 bar |
+| Coking screening 700 K and 750 K | FAIL | T_wc,max 1,177 K RANS and 1,328 K Bartz |
+| Transfer-line 18 mm bore | FAIL | 7.39 to 9.02 bar and 209 to 255 m/s; upsize to 24 mm ID gives 2.46 to 3.00 bar |
+| Mesh and solver verification | PASS | Positive Tet10 Jacobians, throat mesh convergence 0.029 percent, CrucibleFEA ctest 2/2 and vv 12/12, Phase 3 pytest 13/13 |
 
-### 6.2 Structural basis
+### 6.6 Phase 3 figures
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="analysis/figures/phase3_1d_march_profiles.png" alt="1D LCH4 march axial profiles for RANS and Bartz with rough Norris sensitivity" width="100%"/><br/><em>Axial hot-wall temperature, coolant-side wall temperature, bulk temperature, pressure, velocity and coolant h_c with curvature-corrected primary and rough_norris sensitivity curves.</em></td>
+    <td width="50%" align="center"><img src="analysis/figures/phase3_3d_sector_contours.png" alt="30 deg sector Tet10 temperature contour with throat and head-end zooms" width="100%"/><br/><em>Fine-mesh 3D sector temperature field with throat hot-wall and 10 mm uncooled head-end flange zooms.</em></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="analysis/figures/phase3_throat_slice_comparison.png" alt="Transverse throat channel temperature map for RANS and Bartz" width="100%"/><br/><em>Throat transverse section comparing RANS nominal and Bartz conservative, showing rib-to-channel ripple and liner-to-jacket temperature drop.</em></td>
+    <td width="50%" align="center"><img src="analysis/figures/phase3_pressure_and_transfer_line.png" alt="Coolant pressure drop breakdown and transfer-line 18 mm versus 24 mm trade" width="100%"/><br/><em>Channel and manifold pressure-drop breakdown with roughness sensitivity and the 18 mm versus 24 mm transfer-line velocity and pressure-drop trade.</em></td>
+  </tr>
+</table>
+
+### 6.7 Phase 3 findings and Rev A.2 actions
+
+The full Phase 2 and Phase 3 hardware findings ledger is `analysis/results/revA2_design_findings.md`. The confirmed Phase 3 findings are: hot-wall temperatures above 800 K target and 900 K hard limit; uncooled 10 mm head-end wall peak near 1,820 K; coking screening failure; total pressure drop above 10 bar; and an undersized 18 mm transfer line and outlet port. The required Rev A.2 actions are increased coolant-side area and flow, head-end cooling, internal roughness control, channel and manifold redesign, and upsizing the transfer line and forward outlet port to 24 mm ID.
+
+### 6.8 Phase 4 structural basis and status
 
 | Quantity | Value | Note |
 |---|---|---|
@@ -268,22 +341,20 @@ The inlet marker mass flow is 5.351 kg/s in all three cases: +2.9 percent on the
 | Closed-form throat bending check | 11.12 MPa at operating differential; 34.56 MPa for 120 bar coolant-only worst channel | Against 270 MPa GRCop-42 yield: factor 7.81 on pressure bending only; excludes thermal gradient and stress concentration |
 | Modal target | First global bending above 200 Hz | Not yet computed |
 
-### 6.3 Planned analyses and status
-
 | Analysis | Scope | Primary outputs | Status |
 |---|---|---|---|
-| One-dimensional coolant march | Counter-flow supercritical methane with property correction through the pseudo-critical band | Outlet state, pressure drop, wall temperature | Deferred |
-| 30 deg sector conjugate heat transfer | Five channels with solid liner and jacket, gas-side heat load from CFD, marched coolant conditions | Wall temperature field, hot spot margin, coolant outlet state | Deferred |
-| 90 deg sector thermo-structural and low-cycle fatigue | Peak hot-fire thermal and pressure loading, plasticity at the throat | Throat stress and strain range, cyclic life target 100 cycles | Deferred |
+| Phase 4 90 deg sector thermo-structural and low-cycle fatigue | Peak hot-fire thermal and pressure loading, plasticity at the throat, imported Phase 3 nodal temperature fields | Throat stress and strain range, cyclic life target 100 cycles | Deferred |
 | Cold proof cases | 45 bar chamber and 120 bar coolant, plus coolant-only 120 bar | Yield margin >= 1.5 for liner and jacket | Deferred |
 | Full assembly joint and lug check | 360 deg model with bolted flange and clevis loads | Bolt load path, joint margins per NASA-STD-5020B, lug stress | Deferred |
 | Full assembly modal analysis | Smoothed full-360 model fixed at the injector flange | First bending mode above 200 Hz, bell ovalisation | Deferred |
+
+Phase 3 nodal temperature exports ready for Phase 4 are `analysis/results/phase3_3d_temp_rans.vtu`, `phase3_3d_temp_bartz.vtu` and `phase3_3d_temp_rans_norris.vtu`, each with mapped `.npz` and `.json` companions.
 
 ## 7. Limitations, Risks and Next Steps
 
 - **No test data.** Hot-fire, cold-flow, proof-pressure, vibration, and thermal tests have not been performed; all reported numbers are computed or closed-form estimates.
 - **Hot-gas CFD is working, not final.** The density residual floor needs review, the turbulent heat transfer coefficient is 36.8 percent below the modified Bartz estimate, and the integrated 2,082 kW heat load exceeds the screening range. The Phase 2B external plume study adds a flagged item: the nozzle mass flow is steady, but the steady RANS shock-cell pattern on the plume centerline has not settled (3.2 to 5.4 Mach change between snapshots), so the shock-cell spacing and Mach-disk locations are snapshot values. There is no experimental validation.
-- **Thermal analysis is deferred.** No wall temperature, coolant pressure drop, or coking margin exists yet; the 18 mm transfer-line bore implies 87 to 151 m/s bulk coolant velocity at hot density, so the 24 mm bore fallback should be evaluated if pressure drop or phase margin is short.
+- **Phase 3 thermal targets are not met.** The curvature-corrected 1D and fine-mesh 3D CHT results exceed the 800 K target and 900 K hard limit on the hot-gas wall, include a 1,820 K local peak in the uncooled 10 mm head-end wall, exceed the 10 bar coolant pressure-drop hard limit, exceed 700 K and 750 K coking screening limits, and require upsizing the 18 mm transfer line. These are Rev A.2 design findings, not closed acceptance items. The 3D liner-to-jacket interface has 99.7 percent node parity on the fine mesh with the remainder limited to thin STEP boundary-curve segmentation; no thermal test data exist.
 - **Structural analysis is deferred.** The closed-form throat bending check excludes thermal gradient, stress concentration, and biaxial constraint and is a sanity check only. Bolted-joint thermal preload and lug margins are pending.
 - **Multi-material printing.** The GRCop-42 to Inconel 625 interface is assumed perfectly bonded. Process qualification, residual stress, anisotropy, hot isostatic pressing distortion, and internal powder removal require qualification builds, CT inspection, and mechanical testing.
 - **Gas model.** The CFD uses a calorically perfect gas with fixed gamma and gas constant; real LOX/LCH4 combustion products have variable properties and finite-rate chemistry that are not modelled.
@@ -291,9 +362,9 @@ The inlet marker mass flow is 5.351 kg/s in all three cases: +2.9 percent on the
 
 **Recommended next steps, in priority order.**
 
-1. Review the flagged density residual floor; carry the delivered wall heat-load profile into the one-dimensional coolant march and the 30 deg sector conjugate heat-transfer model.
-2. Execute the coolant march and conjugate heat-transfer analysis to close wall temperature, pressure drop, and outlet state; re-check transfer-line bore choice against the velocity finding.
-3. Execute the quarter-sector thermo-structural and cold proof cases, the full assembly joint and lug check, and the modal analysis.
+1. Close the Rev A.2 design actions in `analysis/results/revA2_design_findings.md`: increase coolant-side wetted area and flow, add head-end cooling, reduce internal LPBF roughness or specify a verified finish, redesign the forward manifold, and upsize the transfer line and forward outlet port to 24 mm ID.
+2. Re-run the Phase 3 1D and fine-mesh 3D CHT cases on the Rev A.2 geometry and verify the hot-wall, coking, pressure-drop and transfer-line gates before locking the thermal basis.
+3. Execute the Phase 4 quarter-sector thermo-structural and cold proof cases, full assembly joint and lug check, and modal analysis using the exported Phase 3 nodal temperature fields.
 4. Resolve the flagged Phase 2B plume centerline unsteadiness before using the shock-cell spacing or Mach-disk locations for design: options are a longer external domain, a URANS plume run, or a dissipation-controlled startup with a settled steady state.
 5. Qualify the LPBF GRCop-42 and Inconel 625 processes, depowdering, and CT acceptance, then plan cold proof and hot-fire testing to move the design from solution verification to validation.
 
@@ -333,6 +404,11 @@ The inlet marker mass flow is 5.351 kg/s in all three cases: +2.9 percent on the
 | Hot-gas CFD figures | `analysis/figures/phase2_*.png` | Eight plots reproduced in Section 5 |
 | Plume study (Phase 2B) data | `analysis/results/phase2b_plume_validation.json`, `phase2b_plume_tables.md`, `plume_mesh_info.json`, `cfd/plume_runs/` | Partial, flagged: mass flow confirmed, centerline unsteady; mesh, cases, monitor and shock-feature data |
 | Plume study (Phase 2B) figures | `analysis/figures/phase2b_plume_sealevel_hero.png`, `phase2b_plume_altitude_sweep.png`, `phase2b_plume_centerline.png` | Three plots reproduced in Section 5.6 |
+| Phase 3 thermal summary | `analysis/results/phase3_cht_summary.md`, `phase3_cht_metrics.json`, `phase3_1d_march_rans.csv`, `phase3_1d_march_bartz.csv` | Curvature-corrected 1D march, sensitivities, 3D CHT iterations, gate table and Rev A.2 findings |
+| Phase 3 3D exports | `analysis/results/phase3_3d_temp_rans.vtu`, `phase3_3d_temp_bartz.vtu`, `phase3_3d_temp_rans_norris.vtu`, plus `.npz` and `.json` | Fine-mesh nodal temperature fields ready for Phase 4 thermo-structural mapping |
+| Phase 3 figures | `analysis/figures/phase3_1d_march_profiles.png`, `phase3_3d_sector_contours.png`, `phase3_throat_slice_comparison.png`, `phase3_pressure_and_transfer_line.png` | Four 300 DPI figures reproduced in Section 6 |
+| Phase 3 scripts and file index | `analysis/phase3_cht/README.md`, `analysis/phase3_cht/scripts/`, `analysis/phase3_cht/tests/` | Phase 3 reproduction commands, organized scripts and unit tests |
+| Rev A.2 findings ledger | `analysis/results/revA2_design_findings.md` | Phase 2 and Phase 3 hardware findings with proposed Rev A.2 fixes and Phase 4 reserved section |
 | Verification records | `analysis/results/cad_verification.json`, `phase1_lock.json`, `assembly_pairwise.json`, `channel_plot_crosscheck.json`, `build/drawings/qa_final.json` | CAD checks, configuration freeze, interference matrix, channel cross-check, drawing gate |
 | Analysis and build scripts | `src/`, `scripts/`, `cfd/` | Parametric design source, drawing and render builders, CFD cases and post-processing |
 
