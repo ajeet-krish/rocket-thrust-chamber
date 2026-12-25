@@ -1,0 +1,26 @@
+{
+  "part": "euler",
+  "name": "ba1a",
+  "order": 1,
+  "cfl": 1.0,
+  "iters": 500,
+  "cfl_red_turb": null,
+  "outfreq": 100,
+  "restart_from": "init/supersonic_euler_blunt.csv",
+  "returncode": 0,
+  "elapsed_s": 56.1,
+  "k_limit": null,
+  "k_failure": null,
+  "k_watch_last": null,
+  "outcome": "completed",
+  "last": {
+    "Inner_Iter": "499",
+    "rms[Rho]": "-1.838728569",
+    "rms[RhoE]": "4.306874227",
+    "Linear_Solver_Iterations": "2",
+    "Avg_Massflow(inlet_nozzle)": "5.231229203",
+    "Avg_Massflow(inlet_ambient)": "838.8791817",
+    "Avg_Massflow(farfield_top)": "-8.706877119e-08",
+    "Avg_Massflow(outlet)": "-843.274401"
+  }
+}

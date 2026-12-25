@@ -1,0 +1,41 @@
+{
+  "revision": "phase 2B supersonic-ascent test mesh, blunt lip tip 0.25 mm (diagnostic variant)",
+  "path": "cfd/phase2b_plume/tca_plume_supersonic_blunt.su2",
+  "tip_mm": 0.25,
+  "nodes": 128082,
+  "elements": 126992,
+  "blocks": {
+    "A_full_nozzle": {
+      "cells": 13440,
+      "nx": 240,
+      "nr": 56
+    },
+    "B_shroud": {
+      "cells": 2688,
+      "nx": 24,
+      "nr": 112
+    },
+    "C_plume": {
+      "cells": 110864,
+      "nx": 656,
+      "nr": 169
+    }
+  },
+  "markers": {
+    "inlet_nozzle": 56,
+    "wall_nozzle": 240,
+    "axis": 896,
+    "wall_shroud": 25,
+    "inlet_ambient": 112,
+    "farfield_top": 680,
+    "outlet": 169
+  },
+  "radial": {
+    "n_cells_0_to_exit": 56,
+    "tip_cell_mm": 0.25,
+    "n_cells_exit_to_200": 67,
+    "spacing_exit_after_tip_mm": 1.7999999999999972,
+    "n_cells_200_to_1000": 45,
+    "growth_200_to_1000": 1.0808078260200265
+  }
+}

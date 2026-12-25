@@ -1,0 +1,85 @@
+{
+  "revision": "phase 2B supersonic-ascent test mesh (M_inf 1.50, hyperbolic boundaries)",
+  "path": "cfd/phase2b_plume/tca_plume_supersonic.su2",
+  "blocks_path": "cfd/phase2b_plume/tca_plume_supersonic_blocks.npz",
+  "nodes": 127425,
+  "elements": 126336,
+  "blocks": {
+    "A_full_nozzle": {
+      "cells": 13440,
+      "nx": 240,
+      "nr": 56
+    },
+    "B_shroud": {
+      "cells": 2688,
+      "nx": 24,
+      "nr": 112
+    },
+    "C_plume": {
+      "cells": 110208,
+      "nx": 656,
+      "nr": 168
+    }
+  },
+  "markers": {
+    "inlet_nozzle": 56,
+    "wall_nozzle": 240,
+    "axis": 896,
+    "wall_shroud": 24,
+    "inlet_ambient": 112,
+    "farfield_top": 680,
+    "outlet": 168
+  },
+  "min_quad_area_m2": 3.51727928802302e-07,
+  "max_quad_area_m2": 0.0019356173427946821,
+  "s_inlet_mm": 0.0,
+  "s_exit_mm": 488.1064108587443,
+  "r_exit_mm": 71.93910249213091,
+  "s_shroud_start_mm": 445.0,
+  "s_core_end_mm": 1600.0,
+  "r_core_end_mm": 200.0,
+  "s_end_mm": 2000.0,
+  "r_end_mm": 1000.0,
+  "plume_core_axial_spacing_mm": [
+    1.7991805649533035,
+    1.7991805649535308
+  ],
+  "plume_core_radial_spacing_mm": [
+    1.2846268302166166,
+    2.027143128181706
+  ],
+  "inner_core_max_aspect_ratio": 1.4005472426962782,
+  "outer_core_max_aspect_ratio": 1.1267035491985606,
+  "shroud_max_abs_cos_angle": 0.0,
+  "nozzle_axial_spacing_mm": [
+    0.6291530363006359,
+    2.5163026547779737
+  ],
+  "radial": {
+    "h_exit_mm": 1.2846268302166235,
+    "n_cells_0_to_exit": 56,
+    "n_cells_exit_to_200": 67,
+    "spacing_exit_mm": 1.7999999999999972,
+    "spacing_at_200_mm": 2.027143128181706,
+    "growth_exit_to_200": 1.001802240433928,
+    "n_cells_200_to_1000": 45,
+    "growth_200_to_1000": 1.0806824458069302,
+    "last_cell_mm": 61.60283257312358,
+    "r_shroud_mm": 71.93910249213091,
+    "r_inner_at_445_mm": 60.92196330913847,
+    "shroud_step_at_445_mm": 11.017139182992445
+  },
+  "axial_block_c": {
+    "n_cells_exit_to_1600": 618,
+    "spacing_exit_to_1600_mm": 1.7991805649534882,
+    "n_cells_1600_to_2000": 38,
+    "growth_1600_to_2000": 1.0803673763187829,
+    "last_cell_mm": 31.420914622667397
+  },
+  "lip_node_mm": [
+    488.1064108587443,
+    71.93910249213091
+  ],
+  "lip_mach_angle_deg": 41.810314895778596,
+  "lip_mach_cone_at_r_1000_s_mm": 1525.7100379022745
+}

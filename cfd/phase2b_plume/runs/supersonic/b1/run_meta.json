@@ -1,0 +1,33 @@
+{
+  "part": "rans",
+  "name": "b1",
+  "order": 1,
+  "cfl": 2.0,
+  "iters": 2000,
+  "cfl_red_turb": 0.25,
+  "outfreq": 250,
+  "restart_from": "init/supersonic_rans.csv",
+  "returncode": 0,
+  "elapsed_s": 431.6,
+  "k_limit": 100000.0,
+  "k_failure": null,
+  "k_watch_last": {
+    "max_k_m2_s2": 867.630126953125,
+    "s_mm": 1912.575439453125,
+    "r_mm": 39.82343292236328,
+    "iter": 1750
+  },
+  "outcome": "completed",
+  "last": {
+    "Inner_Iter": "1999",
+    "rms[Rho]": "-2.208277546",
+    "rms[RhoE]": "3.833477838",
+    "rms[k]": "0.2849631097",
+    "rms[w]": "2.957033325",
+    "Linear_Solver_Iterations": "3",
+    "Avg_Massflow(inlet_nozzle)": "5.169769185",
+    "Avg_Massflow(inlet_ambient)": "838.9095666",
+    "Avg_Massflow(farfield_top)": "-21.98845939",
+    "Avg_Massflow(outlet)": "-798.8716184"
+  }
+}

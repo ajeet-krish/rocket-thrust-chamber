@@ -1,0 +1,33 @@
+{
+  "part": "rans",
+  "name": "b2b",
+  "order": 2,
+  "cfl": 3.0,
+  "iters": 4000,
+  "cfl_red_turb": 0.25,
+  "outfreq": 250,
+  "restart_from": "b2a",
+  "returncode": 0,
+  "elapsed_s": 1047.8,
+  "k_limit": 100000.0,
+  "k_failure": null,
+  "k_watch_last": {
+    "max_k_m2_s2": 40.43952178955078,
+    "s_mm": 2000.0,
+    "r_mm": 102.98429107666016,
+    "iter": 3750
+  },
+  "outcome": "completed",
+  "last": {
+    "Inner_Iter": "3999",
+    "rms[Rho]": "-2.171415699",
+    "rms[RhoE]": "4.014639687",
+    "rms[k]": "-0.8830203507",
+    "rms[w]": "2.955997364",
+    "Linear_Solver_Iterations": "4",
+    "Avg_Massflow(inlet_nozzle)": "5.202750727",
+    "Avg_Massflow(inlet_ambient)": "838.9095666",
+    "Avg_Massflow(farfield_top)": "-13.48261849",
+    "Avg_Massflow(outlet)": "-823.3029021"
+  }
+}

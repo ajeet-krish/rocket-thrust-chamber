@@ -1,0 +1,26 @@
+{
+  "part": "euler",
+  "name": "a1c",
+  "order": 1,
+  "cfl": 8.0,
+  "iters": 1500,
+  "cfl_red_turb": null,
+  "outfreq": 250,
+  "restart_from": "a1b",
+  "returncode": 1,
+  "elapsed_s": 865.0,
+  "k_limit": null,
+  "k_failure": null,
+  "k_watch_last": null,
+  "outcome": "failed",
+  "last": {
+    "Inner_Iter": "1070",
+    "rms[Rho]": "8.983422527",
+    "rms[RhoE]": "18.69556363",
+    "Linear_Solver_Iterations": "30",
+    "Avg_Massflow(inlet_nozzle)": "5.123418132",
+    "Avg_Massflow(inlet_ambient)": "723.2849128",
+    "Avg_Massflow(farfield_top)": "-520.8547477",
+    "Avg_Massflow(outlet)": "-960.6319654"
+  }
+}

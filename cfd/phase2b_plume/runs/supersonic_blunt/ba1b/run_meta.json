@@ -1,0 +1,26 @@
+{
+  "part": "euler",
+  "name": "ba1b",
+  "order": 1,
+  "cfl": 3.0,
+  "iters": 1000,
+  "cfl_red_turb": null,
+  "outfreq": 250,
+  "restart_from": "ba1a",
+  "returncode": 0,
+  "elapsed_s": 140.1,
+  "k_limit": null,
+  "k_failure": null,
+  "k_watch_last": null,
+  "outcome": "completed",
+  "last": {
+    "Inner_Iter": "999",
+    "rms[Rho]": "-2.140119651",
+    "rms[RhoE]": "3.886152212",
+    "Linear_Solver_Iterations": "4",
+    "Avg_Massflow(inlet_nozzle)": "5.254768494",
+    "Avg_Massflow(inlet_ambient)": "838.8791817",
+    "Avg_Massflow(farfield_top)": "-38.93798265",
+    "Avg_Massflow(outlet)": "-760.1214667"
+  }
+}

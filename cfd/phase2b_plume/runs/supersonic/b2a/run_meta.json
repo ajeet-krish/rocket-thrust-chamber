@@ -1,0 +1,33 @@
+{
+  "part": "rans",
+  "name": "b2a",
+  "order": 2,
+  "cfl": 1.5,
+  "iters": 2000,
+  "cfl_red_turb": 0.25,
+  "outfreq": 250,
+  "restart_from": "b1",
+  "returncode": 0,
+  "elapsed_s": 467.7,
+  "k_limit": 100000.0,
+  "k_failure": null,
+  "k_watch_last": {
+    "max_k_m2_s2": 3754.83642578125,
+    "s_mm": 2000.0,
+    "r_mm": 110.42819213867188,
+    "iter": 1750
+  },
+  "outcome": "completed",
+  "last": {
+    "Inner_Iter": "1999",
+    "rms[Rho]": "-1.81187784",
+    "rms[RhoE]": "4.277107207",
+    "rms[k]": "0.7521122936",
+    "rms[w]": "4.342361676",
+    "Linear_Solver_Iterations": "3",
+    "Avg_Massflow(inlet_nozzle)": "5.219904677",
+    "Avg_Massflow(inlet_ambient)": "838.9095666",
+    "Avg_Massflow(farfield_top)": "-24.74259563",
+    "Avg_Massflow(outlet)": "-801.9143982"
+  }
+}
